@@ -473,6 +473,32 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .context-remove { display: grid; place-items: center; width: 18px; height: 18px; border: 0; border-radius: 50%; color: #7c8d85; background: transparent; cursor: pointer; font-size: 16px; line-height: 1; }
 .context-remove:hover { color: var(--coral); background: #fff; }
 .context-empty, .context-help { margin: 8px 0 0; color: #9aa9a1; font-size: 9px; }
+.schedule-card { margin-top: 14px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.56); }
+.schedule-card .section-heading { margin-bottom: 7px; }
+.schedule-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+.schedule-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.schedule-controls label { color: var(--ink-soft); font-size: 10px; font-weight: 800; }
+.schedule-controls select, .schedule-row select { min-height: 34px; border: 1px solid var(--line); border-radius: 9px; padding: 0 8px; color: var(--deep); background: var(--paper-2); font-size: 11px; font-weight: 700; outline: none; }
+.schedule-controls select:focus, .schedule-row select:focus { border-color: var(--gold); }
+.schedule-list { display: grid; gap: 5px; margin-top: 10px; }
+.schedule-row { display: grid; grid-template-columns: 74px 1fr 28px; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 10px; background: #edf1eb; }
+.schedule-row strong { color: var(--deep); font: 700 11px 'DM Sans', 'Noto Sans JP', sans-serif; }
+.schedule-row select { width: 100%; min-width: 0; min-height: 31px; }
+.schedule-remove, .schedule-category-remove { width: 26px; height: 26px; border: 0; border-radius: 50%; color: #7c8d85; background: transparent; font-size: 17px; line-height: 1; cursor: pointer; }
+.schedule-remove:hover, .schedule-category-remove:hover { color: var(--coral); background: #fff; }
+.schedule-actions { display: flex; gap: 7px; margin-top: 9px; }
+.schedule-actions button { flex: 1; min-height: 35px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: var(--paper-2); font-size: 10px; font-weight: 800; cursor: pointer; }
+.schedule-actions button:first-child { color: #8a6432; background: var(--gold-soft); }
+.schedule-manager { margin-top: 10px; color: var(--ink-soft); font-size: 10px; }
+.schedule-manager summary { cursor: pointer; color: #788a82; }
+.schedule-category-add { display: flex; gap: 6px; margin-top: 8px; }
+.schedule-category-add input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; color: var(--ink); background: var(--paper-2); font: inherit; outline: none; }
+.schedule-category-add button { border: 0; border-radius: 9px; padding: 0 10px; color: var(--deep); background: var(--gold-soft); font-size: 10px; font-weight: 800; cursor: pointer; }
+.schedule-category-list { display: grid; gap: 5px; margin-top: 8px; }
+.schedule-category-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 6px 8px; border-radius: 8px; background: #edf1eb; color: var(--deep); font-size: 10px; font-weight: 700; }
+.schedule-category-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-category-edit { margin-left: auto; border: 0; color: #8a6432; background: transparent; font-size: 9px; font-weight: 800; cursor: pointer; }
+.schedule-help { margin: 8px 0 0; color: #9aa9a1; font-size: 9px; line-height: 1.5; }
 .subpage-shell { max-width: 620px; }
 .subpage-header { padding: 4px 0 18px; }
 .back-link { display: inline-block; margin-bottom: 24px; color: var(--deep); font-size: 12px; font-weight: 800; text-decoration: none; }
@@ -524,7 +550,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.6.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.7.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -566,6 +592,27 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <h2 id="quickTicketHeading">チケットを使う</h2>
       <button class="primary-button" id="smokeButton"><span class="button-icon">＋</span> 1本吸った</button>
       <button class="secondary-button" id="undoButton" disabled>直前の1本を取り消す</button>
+    </section>
+
+    <section class="schedule-card" aria-labelledby="scheduleHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">DAILY GUIDE</p><h2 id="scheduleHeading">1日の目安スケジュール</h2></div>
+        <button class="collapse-toggle" type="button" id="scheduleToggle" aria-expanded="false">開く</button>
+      </div>
+      <div id="scheduleBody" hidden>
+        <p class="schedule-summary" id="scheduleSummary">目安は記録を責めるためではなく、次の1本までの間隔を見える化するためのものです。</p>
+        <div class="schedule-controls">
+          <label for="scheduleCount">目安本数</label>
+          <select id="scheduleCount" aria-label="1日の目安本数"></select>
+        </div>
+        <div class="schedule-list" id="scheduleList"></div>
+        <div class="schedule-actions"><button type="button" id="addScheduleItem">予定を追加</button><button type="button" id="resetSchedule">選択本数で再作成</button></div>
+        <details class="schedule-manager"><summary>カテゴリを登録・編集・削除</summary>
+          <div class="schedule-category-add"><input id="scheduleCategoryInput" type="text" maxlength="30" placeholder="例：通院後" aria-label="スケジュールカテゴリ"><button type="button" id="addScheduleCategory">追加</button></div>
+          <div class="schedule-category-list" id="scheduleCategoryList"></div>
+          <p class="schedule-help">時刻は30分刻みです。10本用は平日の初期スケジュールとして登録しています。選択本数を変えると時刻と行数を自動調整できます。</p>
+        </details>
+      </div>
     </section>
 
   <div class="modal-backdrop" id="contextModal" hidden>
@@ -1085,6 +1132,12 @@ const DEFAULT_BASELINE_CIGARETTES = 20;
 const MIN_GOAL = 1;
 const MAX_GOAL = 60;
 const DEFAULT_CONTEXTS = ['食後', '職場', '寝る前', '自宅'];
+const DEFAULT_SCHEDULE_CATEGORIES = ['朝食', '午前', '作業所B休憩', '昼食後', '午後', '帰宅後', '夕食後', '夜'];
+const DEFAULT_SCHEDULE = [
+  ['08:30', '朝食'], ['10:00', '午前'], ['11:00', '作業所B休憩'], ['12:30', '昼食後'], ['14:00', '作業所B休憩'],
+  ['15:30', '午後'], ['17:00', '帰宅後'], ['18:30', '夕食後'], ['20:00', '夜'], ['21:30', '夜']
+].map(([time, category]) => ({ time, category }));
+const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 let chartPeriod = 'week';
@@ -1124,6 +1177,13 @@ const contextInput = $('#contextInput');
 const contextList = $('#contextList');
 const contextManager = $('#contextManager');
 const contextPicker = $('.context-picker');
+const scheduleToggle = $('#scheduleToggle');
+const scheduleBody = $('#scheduleBody');
+const scheduleCount = $('#scheduleCount');
+const scheduleList = $('#scheduleList');
+const scheduleSummary = $('#scheduleSummary');
+const scheduleCategoryInput = $('#scheduleCategoryInput');
+const scheduleCategoryList = $('#scheduleCategoryList');
 const contextEditNotice = $('#contextEditNotice');
 const contextModal = $('#contextModal');
 const closeContextModalButton = $('#closeContextModal');
@@ -1243,6 +1303,34 @@ function normalizeContexts(value) {
   return contexts.slice(0, 30);
 }
 
+function normalizeScheduleItems(value, categories = DEFAULT_SCHEDULE_CATEGORIES) {
+  if (!Array.isArray(value)) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
+  const items = value.map((item) => ({ time: /^\d{2}:[03]0$/.test(item?.time) ? item.time : '08:30', category: String(item?.category || '').trim() || categories[0] })).slice(0, 30);
+  return items.length ? items : DEFAULT_SCHEDULE.map((item) => ({ ...item }));
+}
+function normalizeScheduleCategories(value) {
+  const list = Array.isArray(value) ? value.map((item) => String(item).trim()).filter(Boolean) : [];
+  return [...new Set([...DEFAULT_SCHEDULE_CATEGORIES, ...list])].slice(0, 40);
+}
+function normalizeSchedule(value) {
+  const schedule = value && typeof value === 'object' ? value : {};
+  const categories = normalizeScheduleCategories(schedule.categories);
+  return { count: SCHEDULE_COUNTS.includes(Number(schedule.count)) ? Number(schedule.count) : 10, items: normalizeScheduleItems(schedule.items, categories), categories };
+}
+function generateSchedule(count) {
+  const safeCount = SCHEDULE_COUNTS.includes(Number(count)) ? Number(count) : 10;
+  if (safeCount === 10) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
+  const start = 8 * 60 + 30;
+  const end = 21 * 60 + 30;
+  const categories = ['朝食', '午前', '午前', '作業所B休憩', '昼食後', '午後', '午後', '帰宅後', '夕食後', '夜', '夜'];
+  return Array.from({ length: safeCount }, (_, index) => {
+    const minutes = Math.round((start + (end - start) * index / (safeCount - 1)) / 30) * 30;
+    const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
+    const minute = String(minutes % 60).padStart(2, '0');
+    const sourceIndex = Math.round(index * (categories.length - 1) / (safeCount - 1));
+    return { time: `${hour}:${minute}`, category: categories[sourceIndex] || 'その他' };
+  });
+}
 function normalizePlan(value) {
   const plan = value && typeof value === 'object' ? value : {};
   return { enabled: Boolean(plan.enabled), start: clampGoal(plan.start || DEFAULT_PLAN.start), target: clampGoal(plan.target || DEFAULT_PLAN.target), weeks: Math.min(52, Math.max(1, Math.round(Number(plan.weeks) || DEFAULT_PLAN.weeks))), startDate: /^\d{4}-\d{2}-\d{2}$/.test(plan.startDate || '') ? plan.startDate : dateKey() };
@@ -1267,13 +1355,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 } }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule() }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1377,6 +1465,7 @@ function render() {
   progressRing.style.background = `conic-gradient(${ringColor} 0deg ${degrees}deg, rgba(255,255,255,.14) ${degrees}deg 360deg)`;
   renderTickets(used, goal);
   renderContextControls();
+  renderSchedule();
   updateConsumeAvailability();
   renderHistory(today);
   renderMoneySummary(today);
@@ -1601,6 +1690,61 @@ function renderPersonalData() {
   }).join('');
 }
 
+function scheduleTimeOptions(selected) {
+  return Array.from({ length: 48 }, (_, index) => {
+    const hour = String(Math.floor(index / 2)).padStart(2, '0');
+    const minute = index % 2 ? '30' : '00';
+    const value = `${hour}:${minute}`;
+    return `<option value="${value}" ${value === selected ? 'selected' : ''}>${value}</option>`;
+  }).join('');
+}
+function renderSchedule() {
+  const schedule = normalizeSchedule(state.settings.schedule);
+  state.settings.schedule = schedule;
+  scheduleCount.innerHTML = SCHEDULE_COUNTS.map((count) => `<option value="${count}" ${count === schedule.count ? 'selected' : ''}>${count}本</option>`).join('');
+  const items = schedule.items;
+  scheduleList.innerHTML = items.map((item, index) => `<div class="schedule-row" data-schedule-index="${index}">
+    <strong>${index + 1}本目</strong>
+    <div><select class="schedule-time" aria-label="${index + 1}本目の時刻">${scheduleTimeOptions(item.time)}</select>
+    <select class="schedule-category" aria-label="${index + 1}本目のカテゴリ">${schedule.categories.map((category) => `<option value="${escapeHTML(category)}" ${category === item.category ? 'selected' : ''}>${escapeHTML(category)}</option>`).join('')}</select></div>
+    <button class="schedule-remove" type="button" data-schedule-remove="${index}" aria-label="${index + 1}本目を削除">×</button>
+  </div>`).join('');
+  scheduleCategoryList.innerHTML = schedule.categories.map((category, index) => `<div class="schedule-category-row"><span>${escapeHTML(category)}</span><button type="button" class="schedule-category-edit" data-schedule-category-edit="${index}">編集</button><button type="button" class="schedule-category-remove" data-schedule-category-remove="${index}" aria-label="${escapeHTML(category)}を削除">×</button></div>`).join('');
+  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+  const next = items.find((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute >= nowMinutes; });
+  scheduleSummary.textContent = next ? `次の目安：${next.time} ${next.category}。記録を責めず、間隔を確認するための目安です。` : `${schedule.count}本用の今日の目安は終了しました。明日も自分のペースで。`;
+}
+function saveScheduleFromUI() {
+  const items = [...scheduleList.querySelectorAll('.schedule-row')].map((row) => ({ time: row.querySelector('.schedule-time').value, category: row.querySelector('.schedule-category').value }));
+  state.settings.schedule.items = items;
+  state.settings.schedule.count = items.length;
+  saveState();
+  renderSchedule();
+}
+function applyScheduleTemplate(count) {
+  state.settings.schedule.count = Number(count);
+  state.settings.schedule.items = generateSchedule(Number(count));
+  saveState();
+  renderSchedule();
+  showToast(`${count}本用の目安スケジュールに変更しました`);
+}
+function addScheduleItem() {
+  const items = state.settings.schedule.items;
+  const last = items[items.length - 1];
+  let minutes = last ? Number(last.time.slice(0, 2)) * 60 + Number(last.time.slice(3)) + 30 : 8 * 60 + 30;
+  minutes = Math.min(23 * 60 + 30, minutes);
+  const time = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+  items.push({ time, category: state.settings.schedule.categories[0] || 'その他' });
+  state.settings.schedule.count = items.length;
+  saveState(); renderSchedule();
+}
+function addScheduleCategory() {
+  const name = scheduleCategoryInput.value.trim();
+  if (!name) return;
+  if (!state.settings.schedule.categories.includes(name)) state.settings.schedule.categories.push(name.slice(0, 30));
+  scheduleCategoryInput.value = '';
+  saveState(); renderSchedule();
+}
 function openConsumeContext() {
   const today = getToday();
   pendingContext = null;
@@ -2618,6 +2762,41 @@ blockGame.addEventListener('touchend', (event) => {
   if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) movePiece(dx > 0 ? 1 : -1, 0);
   else if (Math.abs(dx) < 18 && Math.abs(dy) < 18) { event.preventDefault(); rotatePiece(); }
 }, { passive: false });
+scheduleToggle.addEventListener('click', () => {
+  const opening = scheduleBody.hidden;
+  scheduleBody.hidden = !opening;
+  scheduleToggle.setAttribute('aria-expanded', String(opening));
+  scheduleToggle.textContent = opening ? '閉じる' : '開く';
+});
+scheduleCount.addEventListener('change', () => applyScheduleTemplate(Number(scheduleCount.value)));
+document.getElementById('resetSchedule').addEventListener('click', () => applyScheduleTemplate(Number(scheduleCount.value)));
+document.getElementById('addScheduleItem').addEventListener('click', addScheduleItem);
+scheduleList.addEventListener('change', (event) => { if (event.target.matches('select')) saveScheduleFromUI(); });
+scheduleList.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-schedule-remove]');
+  if (!button) return;
+  state.settings.schedule.items.splice(Number(button.dataset.scheduleRemove), 1);
+  state.settings.schedule.count = state.settings.schedule.items.length;
+  saveState(); renderSchedule();
+});
+document.getElementById('addScheduleCategory').addEventListener('click', addScheduleCategory);
+scheduleCategoryInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addScheduleCategory(); });
+scheduleCategoryList.addEventListener('click', (event) => {
+  const edit = event.target.closest('[data-schedule-category-edit]');
+  const remove = event.target.closest('[data-schedule-category-remove]');
+  const categories = state.settings.schedule.categories;
+  if (edit) {
+    const index = Number(edit.dataset.scheduleCategoryEdit);
+    const next = window.prompt('カテゴリ名を編集', categories[index]);
+    if (next && next.trim()) { const old = categories[index]; categories[index] = next.trim().slice(0, 30); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[index]; }); saveState(); renderSchedule(); }
+  } else if (remove) {
+    if (categories.length <= 1) return showToast('カテゴリは1つ以上必要です');
+    const index = Number(remove.dataset.scheduleCategoryRemove);
+    const old = categories[index];
+    if (window.confirm(`「${old}」を削除しますか？`)) { categories.splice(index, 1); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[0]; }); saveState(); renderSchedule(); }
+  }
+});
+
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
 render();
