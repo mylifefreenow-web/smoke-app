@@ -50,6 +50,7 @@ button { font: inherit; }
 .brand-mark { display: grid; place-items: center; flex: 0 0 47px; width: 47px; height: 47px; border-radius: 16px; color: var(--deep); background: var(--gold); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; box-shadow: 0 8px 18px rgba(178,137,70,.18); }
 .kicker, .eyebrow { margin: 0; color: #799087; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 10px; line-height: 1.4; letter-spacing: .16em; font-weight: 700; }
 h1 { margin: 2px 0 0; font-size: 22px; letter-spacing: .07em; line-height: 1.2; }
+.app-version { display: inline-block; margin-top: 5px; padding: 3px 7px; border-radius: 999px; color: #71847b; background: #e9eee8; font: 700 9px 'DM Sans', sans-serif; letter-spacing: .04em; }
 .icon-button { margin-left: auto; border: 0; width: 38px; height: 38px; border-radius: 14px; color: var(--deep); background: rgba(255,255,255,.7); font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(35,61,51,.07); }
 .date-strip { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
 .date-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 5px rgba(230,150,121,.16); }
@@ -92,6 +93,14 @@ h1 { margin: 2px 0 0; font-size: 22px; letter-spacing: .07em; line-height: 1.2; 
 .weekday-column i { display: block; width: 100%; min-height: 3px; border-radius: 7px 7px 3px 3px; background: var(--gold); }
 .weekday-column span { color: #8d9d96; font: 700 9px 'DM Sans', sans-serif; }
 .weekday-summary { margin: 10px 0 0; color: var(--ink-soft); font-size: 10px; }
+.time-section { margin-top: 16px; }
+.time-card { padding: 14px 14px 11px; border: 1px solid rgba(217,224,216,.85); border-radius: 19px; background: rgba(255,255,255,.54); }
+.time-bars { display: flex; align-items: end; gap: 7px; height: 126px; }
+.time-column { display: flex; flex: 1; min-width: 0; height: 100%; flex-direction: column; align-items: center; justify-content: end; gap: 5px; }
+.time-column b { min-height: 13px; color: var(--deep); font: 700 10px 'DM Sans', sans-serif; }
+.time-column i { display: block; width: 100%; min-height: 3px; border-radius: 7px 7px 3px 3px; background: var(--coral); }
+.time-column span { color: #8d9d96; font: 700 8px 'DM Sans', sans-serif; white-space: nowrap; }
+.time-summary { margin: 10px 0 0; color: var(--ink-soft); font-size: 10px; }
 .advice-section { margin-top: 22px; }
 .advice-tabs { display: flex; gap: 4px; width: fit-content; margin: 0 0 9px; padding: 3px; border-radius: 11px; background: rgba(255,255,255,.55); }
 .advice-period { border: 0; padding: 6px 12px; border-radius: 8px; color: #87978f; background: transparent; font-size: 10px; font-weight: 800; }
@@ -515,7 +524,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.6.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -710,6 +719,11 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <section class="weekday-section" aria-labelledby="weekdayHeading">
         <div class="section-heading compact"><div><p class="eyebrow">WEEKDAY PATTERN</p><h2 id="weekdayHeading">曜日別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
         <div class="weekday-card" id="weekdayChart"></div>
+      </section>
+
+      <section class="time-section" aria-labelledby="timeHeading">
+        <div class="section-heading compact"><div><p class="eyebrow">TIME PATTERN</p><h2 id="timeHeading">時間帯別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
+        <div class="time-card" id="timeChart"></div>
       </section>
 
       <section class="advice-section" aria-labelledby="adviceHeading">
@@ -941,19 +955,14 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
     </section>
 
     <section class="subpage-card">
-      <p class="eyebrow">BACKUP & REMINDERS</p>
+      <p class="eyebrow">BACKUP</p>
       <h2>データ管理</h2>
       <p>端末変更やブラウザのデータ削除に備えて、定期的にバックアップしてください。</p>
       <div class="settings-actions">
-        <button class="secondary-button" id="exportJson">JSONでバックアップ</button>
-        <button class="secondary-button" id="exportCsv">CSVで履歴を書き出す</button>
+        <button class="secondary-button" id="exportJson">JSONバックアップ（保存先を選ぶ）</button>
         <label class="secondary-button file-button">バックアップを復元<input id="importBackup" type="file" accept="application/json,.json"></label>
       </div>
       <p class="settings-status" id="backupStatus" role="status"></p>
-      <hr>
-      <p>ページを開いている間の朝・夜リマインダー通知を設定できます。iPhoneの通知許可が必要です。</p>
-      <button class="secondary-button" id="enableReminders">通知を許可する</button>
-      <p class="settings-status" id="reminderStatus" role="status"></p>
     </section>
 
     <section class="subpage-card preview-card">
@@ -1106,6 +1115,7 @@ const smokeButton = $('#smokeButton');
 const undoButton = $('#undoButton');
 const chartCard = $('#chartCard');
 const weekdayChart = $('#weekdayChart');
+const timeChart = $('#timeChart');
 const adviceCard = $('#adviceCard');
 const achievementCalendar = $('#achievementCalendar');
 const streakCount = $('#streakCount');
@@ -1375,6 +1385,7 @@ function render() {
   renderPersonalData();
   renderChart();
   renderWeekdayChart();
+  renderTimeChart();
   renderAdvice();
   renderAnalysis();
   renderCravingSummary();
@@ -1681,6 +1692,16 @@ function renderWeekdayChart() {
   const bars = counts.map((count, index) => `<div class="weekday-column"><b>${count || ''}</b><i style="height:${count ? Math.max(8, Math.round((count / max) * 100)) : 3}%"></i><span>${labels[index]}</span></div>`).join('');
   const summary = busiest ? `記録が多い曜日：${labels[counts.indexOf(busiest)]}曜日（${busiest}本）` : '喫煙を記録すると曜日ごとの傾向が表示されます';
   weekdayChart.innerHTML = `<div class="weekday-bars">${bars}</div><p class="weekday-summary">${summary}</p>`;
+}
+
+function renderTimeChart() {
+  const slots = [{ label: '0–5時', test: (h) => h < 6 }, { label: '6–9時', test: (h) => h >= 6 && h < 10 }, { label: '10–12時', test: (h) => h >= 10 && h < 13 }, { label: '13–17時', test: (h) => h >= 13 && h < 18 }, { label: '18–21時', test: (h) => h >= 18 && h < 22 }, { label: '22–24時', test: (h) => h >= 22 }];
+  const counts = Array(slots.length).fill(0);
+  allRecords().forEach((item) => { const hour = new Date(item.timestamp).getHours(); const index = slots.findIndex((slot) => slot.test(hour)); if (index >= 0) counts[index] += 1; });
+  const max = Math.max(1, ...counts); const busiest = Math.max(...counts);
+  const bars = slots.map((slot, index) => `<div class="time-column"><b>${counts[index] || ''}</b><i style="height:${counts[index] ? Math.max(8, Math.round((counts[index] / max) * 100)) : 3}%"></i><span>${slot.label}</span></div>`).join('');
+  const summary = busiest ? `記録が多い時間帯：${slots[counts.indexOf(busiest)].label}（${busiest}本）` : '喫煙を記録すると時間帯ごとの傾向が表示されます';
+  timeChart.innerHTML = `<div class="time-bars">${bars}</div><p class="time-summary">${summary}</p>`;
 }
 
 function getAdviceRecords(period) {
@@ -2630,23 +2651,39 @@ function render() { const settings = state.settings; packPrice.value = settings.
 function readMoneyFields() { state.settings.packPrice = clamp(packPrice.value, 0, 100000); state.settings.packSize = clamp(packSize.value, 20, 100, 1); state.settings.baselineCigarettes = clamp(baselineCigarettes.value, 20, 100, 1); }
 function save() { readMoneyFields(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); status.textContent = '保存しました。トップ画面の節約メモに反映されます。'; }
 function download(name, content, type) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 500); }
-function exportJson() { download(`smoke-ticket-backup-${dateKey()}.json`, JSON.stringify(state, null, 2), 'application/json'); $('#backupStatus').textContent = 'JSONバックアップを保存しました。'; }
-function csvCell(value) { return `"${String(value ?? '').replaceAll('"', '""')}"`; }
-function exportCsv() { const rows = [['日付', '時刻', '場所・きっかけ', '本数']]; Object.entries(state.days).sort().forEach(([key, day]) => (day.used || []).forEach((item) => rows.push([key, new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }), item.context || '', 1]))); download(`smoke-ticket-history-${dateKey()}.csv`, '\ufeff' + rows.map((row) => row.map(csvCell).join(',')).join('\n'), 'text/csv'); $('#backupStatus').textContent = 'CSV履歴を保存しました。'; }
-function importBackup(event) { const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const imported = JSON.parse(reader.result); if (!imported || typeof imported !== 'object' || !imported.days || !imported.settings) throw new Error('invalid'); if (!window.confirm('現在のデータをバックアップで置き換えますか？')) return; state = imported; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); $('#backupStatus').textContent = 'バックアップを復元しました。'; } catch { $('#backupStatus').textContent = '復元できませんでした。SMOKE TICKETのJSONを選んでください。'; } }; reader.readAsText(file); event.target.value = ''; }
-function savePlan() { const start = clamp(planStart.value, 20, 60, 1); const target = clamp(planTarget.value, 10, 60, 1); const weeks = clamp(planWeeks.value, 4, 52, 1); state.settings.plan = { enabled: true, start, target, weeks, startDate: dateKey() }; state.settings.goal = target; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); $('#planStatus').textContent = `今日から${weeks}週間、${start}本から${target}本へ段階的に進めます。`; }
-async function enableReminders() { const target = $('#reminderStatus'); if (!('Notification' in window)) { target.textContent = 'このブラウザは通知に対応していません。'; return; } const permission = await Notification.requestPermission(); target.textContent = permission === 'granted' ? '通知を許可しました。ページを開いている間に朝・夜の案内を表示します。' : '通知は許可されませんでした。'; if (permission === 'granted') localStorage.setItem('smoke-ticket-reminders', 'on'); }
-function maybeNotify() { if (Notification.permission !== 'granted' || localStorage.getItem('smoke-ticket-reminders') !== 'on') return; const now = new Date(); const slot = now.getHours() < 12 ? 'morning' : now.getHours() >= 20 ? 'night' : ''; if (!slot) return; const key = `${dateKey()}-${slot}`; if (localStorage.getItem('smoke-ticket-last-notification') === key) return; new Notification('SMOKE TICKET', { body: slot === 'morning' ? '今日の目標を決めて、ゆっくり始めましょう。' : '今日の記録を振り返って、明日の一歩を準備しましょう。' }); localStorage.setItem('smoke-ticket-last-notification', key); }
+async function exportJson() {
+  const filename = `smoke-ticket-backup-${dateKey()}.json`;
+  const content = JSON.stringify(state, null, 2);
+  try {
+    if (window.showDirectoryPicker) {
+      const directory = await window.showDirectoryPicker({ mode: 'readwrite' });
+      const file = await directory.getFileHandle(filename, { create: true });
+      const writable = await file.createWritable();
+      await writable.write(content);
+      await writable.close();
+      $('#backupStatus').textContent = '選択したフォルダにJSONバックアップを保存しました。';
+      return;
+    }
+    if (window.showSaveFilePicker) {
+      const handle = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'JSONバックアップ', accept: { 'application/json': ['.json'] } }] });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      $('#backupStatus').textContent = '選択した保存先にJSONバックアップを保存しました。';
+      return;
+    }
+    download(filename, content, 'application/json');
+    $('#backupStatus').textContent = 'JSONバックアップをダウンロードしました。保存先はブラウザの設定に従います。';
+  } catch (error) {
+    if (error?.name !== 'AbortError') $('#backupStatus').textContent = '保存を完了できませんでした。もう一度お試しください。';
+  }
+}
 $('#saveSettings').addEventListener('click', save);
 [packPrice, packSize, baselineCigarettes].forEach((input) => input.addEventListener('input', () => { readMoneyFields(); render(); }));
 $('#savePlan').addEventListener('click', savePlan);
 $('#exportJson').addEventListener('click', exportJson);
-$('#exportCsv').addEventListener('click', exportCsv);
 $('#importBackup').addEventListener('change', importBackup);
-$('#enableReminders').addEventListener('click', enableReminders);
 render();
-maybeNotify();
-setInterval(maybeNotify, 60000);
 
 })();
 </script>
