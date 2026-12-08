@@ -476,6 +476,9 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .schedule-card { margin-top: 14px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.56); }
 .schedule-card .section-heading { margin-bottom: 7px; }
 .schedule-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+.schedule-surface-summary { margin: 0 0 8px; color: var(--deep); font-size: 11px; line-height: 1.55; font-weight: 800; }
+.schedule-surface-summary small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 9px; font-weight: 600; }
+.advice-chat-button { width: 100%; min-height: 36px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: var(--paper-2); font-size: 10px; font-weight: 800; cursor: pointer; }
 .schedule-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .schedule-controls label { color: var(--ink-soft); font-size: 10px; font-weight: 800; }
 .schedule-controls select, .schedule-row select { min-height: 34px; border: 1px solid var(--line); border-radius: 9px; padding: 0 8px; color: var(--deep); background: var(--paper-2); font-size: 11px; font-weight: 700; outline: none; }
@@ -550,7 +553,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.7.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.8.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -599,6 +602,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
         <div><p class="eyebrow">DAILY GUIDE</p><h2 id="scheduleHeading">1日の目安スケジュール</h2></div>
         <button class="collapse-toggle" type="button" id="scheduleToggle" aria-expanded="false">開く</button>
       </div>
+      <p class="schedule-surface-summary" id="scheduleSurfaceSummary">次の目安を計算中…</p>
       <div id="scheduleBody" hidden>
         <p class="schedule-summary" id="scheduleSummary">目安は記録を責めるためではなく、次の1本までの間隔を見える化するためのものです。</p>
         <div class="schedule-controls">
@@ -1182,6 +1186,7 @@ const scheduleBody = $('#scheduleBody');
 const scheduleCount = $('#scheduleCount');
 const scheduleList = $('#scheduleList');
 const scheduleSummary = $('#scheduleSummary');
+const scheduleSurfaceSummary = $('#scheduleSurfaceSummary');
 const scheduleCategoryInput = $('#scheduleCategoryInput');
 const scheduleCategoryList = $('#scheduleCategoryList');
 const contextEditNotice = $('#contextEditNotice');
@@ -1712,7 +1717,18 @@ function renderSchedule() {
   scheduleCategoryList.innerHTML = schedule.categories.map((category, index) => `<div class="schedule-category-row"><span>${escapeHTML(category)}</span><button type="button" class="schedule-category-edit" data-schedule-category-edit="${index}">編集</button><button type="button" class="schedule-category-remove" data-schedule-category-remove="${index}" aria-label="${escapeHTML(category)}を削除">×</button></div>`).join('');
   const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
   const next = items.find((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute >= nowMinutes; });
-  scheduleSummary.textContent = next ? `次の目安：${next.time} ${next.category}。記録を責めず、間隔を確認するための目安です。` : `${schedule.count}本用の今日の目安は終了しました。明日も自分のペースで。`;
+  if (next) {
+    const [hour, minute] = next.time.split(':').map(Number);
+    const now = new Date();
+    const nextDate = new Date(now); nextDate.setHours(hour, minute, 0, 0);
+    const remaining = Math.max(0, Math.ceil((nextDate.getTime() - now.getTime()) / 60000));
+    const remainingText = remaining < 60 ? `あと約${remaining}分` : `あと約${Math.floor(remaining / 60)}時間${remaining % 60 ? `${remaining % 60}分` : ''}`;
+    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>${next.time}</strong>　${escapeHTML(next.category)}<small>${remainingText}。目安なので、吸った・吸わないはチケット記録だけで判定します。</small>`;
+    scheduleSummary.textContent = `次の目安：${next.time} ${next.category}。記録を責めず、間隔を確認するための目安です。`;
+  } else {
+    scheduleSurfaceSummary.innerHTML = `今日の目安は終了しました<small>明日の目安を確認できます。吸った・吸わないはチケット記録だけで判定します。</small>`;
+    scheduleSummary.textContent = `${schedule.count}本用の今日の目安は終了しました。明日も自分のペースで。`;
+  }
 }
 function saveScheduleFromUI() {
   const items = [...scheduleList.querySelectorAll('.schedule-row')].map((row) => ({ time: row.querySelector('.schedule-time').value, category: row.querySelector('.schedule-category').value }));
@@ -1889,7 +1905,27 @@ function renderAdvice() {
   let action = '次に吸いたくなった時は、まず場所・きっかけを記録してから、3分だけ間を置いてみましょう。';
   if (topContext?.[0]) action = `「${escapeHTML(topContext[0])}」の前後に、水を飲む・深呼吸・短い散歩など別の行動を1つ決めておくと、選択肢を作れます。`;
   if (topSlot?.[0] === '午前中') action = '午前中に吸いたくなったら、最初の1本を10分遅らせるルールを試してみましょう。';
-  adviceCard.innerHTML = `<div class="advice-observations"><b>${labels[advicePeriod]}の観察</b>${observations.map((item) => `<p>${item}</p>`).join('')}</div><div class="advice-action"><b>試せそうな対策</b><p>${action}</p></div><small class="advice-footnote">記録から見える傾向であり、診断ではありません。感じ方に合わせて無理なく試してください。</small>`;
+  const nextGuide = getNextScheduleGuide();
+  const guideNote = nextGuide ? `<p>目安スケジュールでは、次は<strong>${nextGuide.time} ${escapeHTML(nextGuide.category)}</strong>です。これは参考表示で、実際の喫煙記録や達成判定には影響しません。</p>` : '';
+  adviceCard.innerHTML = `<div class="advice-observations"><b>${labels[advicePeriod]}の観察</b>${observations.map((item) => `<p>${item}</p>`).join('')}${guideNote}</div><div class="advice-action"><b>試せそうな対策</b><p>${action}</p></div><button type="button" class="advice-chat-button" id="copyChatGPTAdvice">ChatGPTに相談する文章をコピー</button><small class="advice-footnote">記録データからの参考提案です。ChatGPTに相談する場合も、個人情報は入力せず、無理のない範囲で利用してください。</small>`;
+  const copyButton = document.getElementById('copyChatGPTAdvice');
+  if (copyButton) copyButton.addEventListener('click', copyChatGPTAdvice);
+}
+function getNextScheduleGuide() {
+  const items = normalizeSchedule(state.settings.schedule).items;
+  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+  return items.find((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute >= nowMinutes; }) || null;
+}
+function buildChatGPTAdvicePrompt() {
+  const records = getAdviceRecords(advicePeriod);
+  const contexts = [...new Set(records.map((item) => item.context).filter(Boolean))];
+  const next = getNextScheduleGuide();
+  return `節煙の記録データをもとに、責めない口調で短いアドバイスを日本語でください。医療診断はしないでください。\n期間：${advicePeriod === 'today' ? '今日' : advicePeriod === 'week' ? '今週' : '今月'}\nチケットで記録した本数：${records.length}本\n場所・きっかけ：${contexts.join('、') || 'なし'}\n次の目安：${next ? `${next.time} ${next.category}` : 'なし'}\n目安スケジュールは参考情報であり、吸った・吸わないの判定や目標本数とは連動していません。`;
+}
+async function copyChatGPTAdvice() {
+  const text = buildChatGPTAdvicePrompt();
+  try { await navigator.clipboard.writeText(text); showToast('ChatGPTに相談する文章をコピーしました'); }
+  catch { showToast('コピーできませんでした。安全な通信環境でお試しください'); }
 }
 
 function renderCalendar() {
@@ -2798,7 +2834,7 @@ scheduleCategoryList.addEventListener('click', (event) => {
 });
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
+setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); renderSchedule(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
 render();
 if (!hasBasicTobaccoData()) openInitialSetup();
 else openHashDestination();
