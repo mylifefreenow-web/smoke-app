@@ -462,22 +462,22 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .context-picker > select { width: 100%; min-height: 39px; border: 1px solid var(--line); border-radius: 11px; padding: 0 10px; color: var(--deep); background: var(--paper-2); font-size: 12px; font-weight: 700; outline: none; }
 .context-picker > select:focus { border-color: var(--gold); }
 .context-edit-notice { min-height: 15px; margin: 6px 0 0; color: #9a7a4e; font-size: 9px; font-weight: 700; }
-.context-manager { margin-top: 9px; color: var(--ink-soft); font-size: 10px; }
-.context-manager summary { cursor: pointer; color: #788a82; }
+.context-manager { margin-top: 11px; color: var(--ink-soft); font-size: 13px; }
+.context-manager summary { cursor: pointer; color: #788a82; font-size: 13px; }
 .context-add-row { display: flex; gap: 7px; margin-top: 9px; }
-.context-add-row input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; color: var(--ink); background: var(--paper-2); font: inherit; outline: none; }
+.context-add-row input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; color: var(--ink); background: var(--paper-2); font-size: 14px; outline: none; }
 .context-add-row input:focus { border-color: var(--gold); }
-.context-add-row button { border: 0; border-radius: 10px; padding: 0 12px; color: var(--deep); background: var(--gold-soft); font-size: 11px; font-weight: 800; cursor: pointer; }
+.context-add-row button { min-height: 44px; border: 0; border-radius: 12px; padding: 0 15px; color: var(--deep); background: var(--gold-soft); font-size: 14px; font-weight: 800; cursor: pointer; }
 .context-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.context-row { display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px 5px 9px; border-radius: 9px; color: var(--deep); background: #edf1eb; font-size: 10px; font-weight: 700; }
-.context-remove { display: grid; place-items: center; width: 18px; height: 18px; border: 0; border-radius: 50%; color: #7c8d85; background: transparent; cursor: pointer; font-size: 16px; line-height: 1; }
+.context-row { display: inline-flex; align-items: center; gap: 5px; padding: 8px 8px 8px 12px; border-radius: 11px; color: var(--deep); background: #edf1eb; font-size: 13px; font-weight: 700; }
+.context-remove { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; color: #7c8d85; background: transparent; cursor: pointer; font-size: 21px; line-height: 1; }
 .context-remove:hover { color: var(--coral); background: #fff; }
-.context-empty, .context-help { margin: 8px 0 0; color: #9aa9a1; font-size: 9px; }
+.context-empty, .context-help { margin: 9px 0 0; color: #9aa9a1; font-size: 11px; line-height: 1.55; }
 .schedule-card { margin-top: 14px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.56); }
 .schedule-card .section-heading { margin-bottom: 7px; }
 .schedule-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
-.schedule-surface-summary { margin: 0 0 8px; color: var(--deep); font-size: 11px; line-height: 1.55; font-weight: 800; }
-.schedule-surface-summary small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 9px; font-weight: 600; }
+.schedule-surface-summary { margin: 0 0 9px; color: var(--deep); font-size: 14px; line-height: 1.55; font-weight: 800; }
+.schedule-surface-summary small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 11px; font-weight: 600; }
 .advice-chat-button { width: 100%; min-height: 36px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: var(--paper-2); font-size: 10px; font-weight: 800; cursor: pointer; }
 .schedule-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .schedule-controls label { color: var(--ink-soft); font-size: 10px; font-weight: 800; }
@@ -485,8 +485,8 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .schedule-controls select:focus, .schedule-row select:focus { border-color: var(--gold); }
 .schedule-list { display: grid; gap: 5px; margin-top: 10px; }
 .schedule-row { display: grid; grid-template-columns: 74px 1fr 28px; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 10px; background: #edf1eb; }
-.schedule-row strong { color: var(--deep); font: 700 11px 'DM Sans', 'Noto Sans JP', sans-serif; }
-.schedule-row select { width: 100%; min-width: 0; min-height: 31px; }
+.schedule-row strong { color: var(--deep); font: 700 13px 'DM Sans', 'Noto Sans JP', sans-serif; }
+.schedule-row select { width: 100%; min-width: 0; min-height: 35px; font-size: 13px; }
 .schedule-remove, .schedule-category-remove { width: 26px; height: 26px; border: 0; border-radius: 50%; color: #7c8d85; background: transparent; font-size: 17px; line-height: 1; cursor: pointer; }
 .schedule-remove:hover, .schedule-category-remove:hover { color: var(--coral); background: #fff; }
 .schedule-actions { display: flex; gap: 7px; margin-top: 9px; }
@@ -969,7 +969,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <div id="singleSettingsView" class="single-page-panel"><main class="app-shell subpage-shell">
     <header class="subpage-header">
-      <a class="back-link" href="/">← 戻る</a>
+      <a class="back-link" href="#" data-single-view="home">← 戻る</a>
       <p class="eyebrow">SMOKE TICKET</p>
       <h1>節煙データ設定</h1>
       <p class="subpage-lead">ここで設定した価格と本数を使って、節約額を計算します。</p>
@@ -1032,7 +1032,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
   </main></div>
 <div id="singleManualView" class="single-page-panel"><main class="app-shell subpage-shell">
     <header class="subpage-header">
-      <a class="back-link" href="/">← 戻る</a>
+      <a class="back-link" href="#" data-single-view="home">← 戻る</a>
       <p class="eyebrow">SMOKE TICKET</p>
       <h1>取扱説明書</h1>
       <p class="subpage-lead">このアプリは、喫煙を責めるのではなく、まず記録して自分のペースを見える化するためのものです。</p>
@@ -1147,6 +1147,7 @@ const STORAGE_KEY = 'smoke-ticket-state-v2';
 let chartPeriod = 'week';
 let advicePeriod = 'today';
 let state = loadState();
+state.settings.contexts = normalizeContexts([...(state.settings.contexts || []), ...(state.settings.schedule?.categories || [])]);
 let toastTimer;
 let pendingContext = null;
 
@@ -1303,7 +1304,7 @@ function clampPositive(value, fallback, max = 100000) {
 
 function normalizeContexts(value) {
   if (!Array.isArray(value)) return DEFAULT_CONTEXTS.slice();
-  const contexts = [...new Set(value.map((item) => String(item).trim()).filter(Boolean))];
+  const contexts = [...new Set([...DEFAULT_SCHEDULE_CATEGORIES, ...value.map((item) => String(item).trim()).filter(Boolean)])];
   if (!contexts.includes('自宅')) contexts.push('自宅');
   return contexts.slice(0, 30);
 }
@@ -1757,9 +1758,11 @@ function addScheduleItem() {
 function addScheduleCategory() {
   const name = scheduleCategoryInput.value.trim();
   if (!name) return;
-  if (!state.settings.schedule.categories.includes(name)) state.settings.schedule.categories.push(name.slice(0, 30));
+  const category = name.slice(0, 30);
+  if (!state.settings.schedule.categories.includes(category)) state.settings.schedule.categories.push(category);
+  if (!state.settings.contexts.includes(category)) state.settings.contexts.push(category);
   scheduleCategoryInput.value = '';
-  saveState(); renderSchedule();
+  saveState(); renderSchedule(); renderContextControls();
 }
 function openConsumeContext() {
   const today = getToday();
@@ -2824,7 +2827,7 @@ scheduleCategoryList.addEventListener('click', (event) => {
   if (edit) {
     const index = Number(edit.dataset.scheduleCategoryEdit);
     const next = window.prompt('カテゴリ名を編集', categories[index]);
-    if (next && next.trim()) { const old = categories[index]; categories[index] = next.trim().slice(0, 30); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[index]; }); saveState(); renderSchedule(); }
+    if (next && next.trim()) { const old = categories[index]; categories[index] = next.trim().slice(0, 30); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[index]; }); const contextIndex = state.settings.contexts.indexOf(old); if (contextIndex >= 0 && !state.settings.contexts.includes(categories[index])) state.settings.contexts[contextIndex] = categories[index]; saveState(); renderSchedule(); renderContextControls(); }
   } else if (remove) {
     if (categories.length <= 1) return showToast('カテゴリは1つ以上必要です');
     const index = Number(remove.dataset.scheduleCategoryRemove);
