@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.14.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.15.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1389,6 +1389,16 @@ function normalizeActualPackRemaining(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.min(100, Math.max(0, Math.round(number))) : null;
 }
+function normalizeActualPackCheckedAt(value) {
+  if (!value || Number.isNaN(new Date(value).getTime())) return null;
+  return new Date(value).toISOString();
+}
+function formatActualPackCheckedAt(value) {
+  const checkedAt = normalizeActualPackCheckedAt(value);
+  if (!checkedAt) return '';
+  const date = new Date(checkedAt);
+  return `最終確認：${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
 function normalizePlan(value) {
   const plan = value && typeof value === 'object' ? value : {};
   return { enabled: Boolean(plan.enabled), start: clampGoal(plan.start || DEFAULT_PLAN.start), target: clampGoal(plan.target || DEFAULT_PLAN.target), weeks: Math.min(52, Math.max(1, Math.round(Number(plan.weeks) || DEFAULT_PLAN.weeks))), startDate: /^\d{4}-\d{2}-\d{2}$/.test(plan.startDate || '') ? plan.startDate : dateKey() };
@@ -1413,13 +1423,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule(), actualPackRemaining: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1800,6 +1810,7 @@ function categoryForPaceTime(time) {
 }
 function renderActualPackPace() {
   const remaining = normalizeActualPackRemaining(state.settings.actualPackRemaining);
+  const checkedLabel = formatActualPackCheckedAt(state.settings.actualPackCheckedAt);
   state.settings.actualPackRemaining = remaining;
   actualPackRemaining.value = remaining === null ? '' : String(remaining);
   if (remaining === null) {
@@ -1808,7 +1819,7 @@ function renderActualPackPace() {
     return;
   }
   if (remaining === 0) {
-    paceSurfaceSummary.innerHTML = '実際の箱の残り　<strong>0本</strong><small>箱の中身はありません。チケット記録とは別に表示しています。</small>';
+    paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>0本</strong><small>${checkedLabel || '箱の中身はありません。'} チケット記録とは別に表示しています。</small>`;
     paceTimeline.innerHTML = '<p class="pace-warning">吸いたくない場合や早く寝る場合は、そのままで大丈夫です。</p>';
     return;
   }
@@ -1834,11 +1845,12 @@ function renderActualPackPace() {
   const next = points[0];
   const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
   const paceLabel = nextDayReference ? '次回の参考ペース' : '次の参考ペース';
-  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>${paceLabel}　${next}頃（${intervalLabel}）</small>`;
+  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>${checkedLabel ? `${checkedLabel}。` : ''} ${paceLabel}　${next}頃（${intervalLabel}）</small>`;
   paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><div class="pace-step-count"><b>${index + 1}本</b><small>参考本数</small></div><div class="pace-step-context"><strong>${time}頃</strong><span>${escapeHTML(categoryForPaceTime(time))}</span></div></div>`).join('');
 }
 function saveActualPackPace() {
   state.settings.actualPackRemaining = normalizeActualPackRemaining(actualPackRemaining.value);
+  state.settings.actualPackCheckedAt = state.settings.actualPackRemaining === null ? null : new Date().toISOString();
   saveState();
   renderActualPackPace();
   showToast(state.settings.actualPackRemaining === null ? '箱の残りをクリアしました' : `実際の箱の残りを${state.settings.actualPackRemaining}本で保存しました`);
