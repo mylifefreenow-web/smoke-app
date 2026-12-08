@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.13.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.14.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1813,14 +1813,17 @@ function renderActualPackPace() {
     return;
   }
   const now = new Date();
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const endMinutes = getScheduleEndMinutes();
-  const available = Math.max(0, endMinutes - nowMinutes);
-  if (!available) {
-    paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>確認した実際の残数を保存しています。</small>`;
-    paceTimeline.innerHTML = '<p class="pace-warning">目標本数や今日の目安スケジュールとは別に管理しています。次の参考表示は明日の時間帯に更新されます。</p>';
-    return;
+  let nowMinutes = now.getHours() * 60 + now.getMinutes();
+  let endMinutes = getScheduleEndMinutes();
+  let nextDayReference = false;
+  if (nowMinutes >= endMinutes) {
+    const scheduleItems = normalizeSchedule(state.settings.schedule).items;
+    const firstMinutes = Math.min(...scheduleItems.map((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute; }));
+    nowMinutes = firstMinutes + 24 * 60;
+    endMinutes += 24 * 60;
+    nextDayReference = true;
   }
+  const available = Math.max(0, endMinutes - nowMinutes);
   const interval = available / remaining;
   const points = Array.from({ length: remaining }, (_, index) => {
     const minutes = Math.min(endMinutes, Math.round((nowMinutes + interval * (index + 1)) / 30) * 30);
@@ -1830,7 +1833,8 @@ function renderActualPackPace() {
   });
   const next = points[0];
   const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
-  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>次の参考ペース　${next}頃（${intervalLabel}）</small>`;
+  const paceLabel = nextDayReference ? '次回の参考ペース' : '次の参考ペース';
+  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>${paceLabel}　${next}頃（${intervalLabel}）</small>`;
   paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><div class="pace-step-count"><b>${index + 1}本</b><small>参考本数</small></div><div class="pace-step-context"><strong>${time}頃</strong><span>${escapeHTML(categoryForPaceTime(time))}</span></div></div>`).join('');
 }
 function saveActualPackPace() {
