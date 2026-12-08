@@ -517,6 +517,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .pace-step { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; color: #285746; background: rgba(255,255,255,.65); font-size: 11px; }
 .pace-step strong { font: 700 14px 'DM Sans', 'Noto Sans JP', sans-serif; }
 .pace-step span { color: #648276; font-size: 10px; text-align: right; }
+.pace-step span b { color: #285746; font-size: 12px; }
 .pace-warning { margin: 9px 0 0; color: #6a7d73; font-size: 10px; line-height: 1.6; }
 .subpage-shell { max-width: 620px; }
 .subpage-header { padding: 4px 0 18px; }
@@ -569,7 +570,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.9.1</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.10.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1781,6 +1782,15 @@ function getScheduleEndMinutes() {
   const items = normalizeSchedule(state.settings.schedule).items;
   return Math.max(...items.map((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute; }), 21 * 60 + 30);
 }
+function categoryForPaceTime(time) {
+  const [hour, minute] = time.split(':').map(Number);
+  const target = hour * 60 + minute;
+  const schedule = normalizeSchedule(state.settings.schedule);
+  return schedule.items.map((item) => {
+    const [itemHour, itemMinute] = item.time.split(':').map(Number);
+    return { category: item.category, distance: Math.abs((itemHour * 60 + itemMinute) - target) };
+  }).sort((a, b) => a.distance - b.distance)[0]?.category || 'その他';
+}
 function renderActualPackPace() {
   const remaining = normalizeActualPackRemaining(state.settings.actualPackRemaining);
   state.settings.actualPackRemaining = remaining;
@@ -1814,7 +1824,7 @@ function renderActualPackPace() {
   const next = points[0];
   const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
   paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>次の参考ペース　${next}頃（${intervalLabel}）</small>`;
-  paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><strong>${time}頃</strong><span>参考ペース ${index + 1}本目</span></div>`).join('');
+  paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><strong>${time}頃</strong><span><b>${index + 1}本</b>　${escapeHTML(categoryForPaceTime(time))}</span></div>`).join('');
 }
 function saveActualPackPace() {
   state.settings.actualPackRemaining = normalizeActualPackRemaining(actualPackRemaining.value);
@@ -2146,6 +2156,7 @@ function addContext() {
     return;
   }
   state.settings.contexts.push(value);
+  if (!state.settings.schedule.categories.includes(value)) state.settings.schedule.categories.push(value);
   contextInput.value = '';
   renderContextControls(value);
   saveState();
@@ -2156,8 +2167,14 @@ function removeContext(context) {
   const index = state.settings.contexts.indexOf(context);
   if (index < 0) return;
   const [removed] = state.settings.contexts.splice(index, 1);
+  const scheduleCategories = state.settings.schedule.categories;
+  const scheduleIndex = scheduleCategories.indexOf(removed);
+  if (scheduleIndex >= 0) scheduleCategories.splice(scheduleIndex, 1);
+  const fallback = scheduleCategories[0] || 'その他';
+  state.settings.schedule.items.forEach((item) => { if (item.category === removed) item.category = fallback; });
   renderContextControls();
   saveState();
+  renderSchedule();
   showToast(`「${removed}」を候補から削除しました`);
 }
 
