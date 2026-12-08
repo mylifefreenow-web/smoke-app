@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.12.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.13.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -3022,6 +3022,33 @@ async function exportJson() {
     $('#backupStatus').textContent = 'JSONバックアップをダウンロードしました。保存先はブラウザの設定に従います。';
   } catch (error) {
     if (error?.name !== 'AbortError') $('#backupStatus').textContent = '保存を完了できませんでした。もう一度お試しください。';
+  }
+}
+async function importBackup(event) {
+  const input = event.target;
+  const file = input.files?.[0];
+  if (!file) return;
+  const backupStatus = $('#backupStatus');
+  try {
+    const imported = JSON.parse(await file.text());
+    if (!imported || typeof imported !== 'object' || !imported.settings || typeof imported.settings !== 'object' || !imported.days || typeof imported.days !== 'object') {
+      throw new Error('invalid backup');
+    }
+    const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const restored = {
+      ...imported,
+      settings: { ...current.settings, ...imported.settings },
+      days: imported.days,
+      gameStats: imported.gameStats || current.gameStats || { othelloResults: [] },
+      lastOpenedDate: imported.lastOpenedDate || dateKey()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+    backupStatus.textContent = 'バックアップを復元しました。画面を更新します。';
+    input.value = '';
+    setTimeout(() => window.location.reload(), 250);
+  } catch (error) {
+    backupStatus.textContent = 'バックアップを復元できませんでした。JSONファイルを確認してください。';
+    input.value = '';
   }
 }
 $('#saveSettings').addEventListener('click', save);
