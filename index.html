@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.11.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.12.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1817,8 +1817,8 @@ function renderActualPackPace() {
   const endMinutes = getScheduleEndMinutes();
   const available = Math.max(0, endMinutes - nowMinutes);
   if (!available) {
-    paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>今日の目安時間を過ぎています。残りはそのまま持ち越せます。</small>`;
-    paceTimeline.innerHTML = '<p class="pace-warning">これは喫煙予定ではありません。早く寝る場合は無理に吸わず、残りをそのままにしてください。</p>';
+    paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>確認した実際の残数を保存しています。</small>`;
+    paceTimeline.innerHTML = '<p class="pace-warning">目標本数や今日の目安スケジュールとは別に管理しています。次の参考表示は明日の時間帯に更新されます。</p>';
     return;
   }
   const interval = available / remaining;
