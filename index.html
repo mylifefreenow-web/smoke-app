@@ -1148,6 +1148,9 @@ let chartPeriod = 'week';
 let advicePeriod = 'today';
 let state = loadState();
 state.settings.contexts = normalizeContexts([...(state.settings.contexts || []), ...(state.settings.schedule?.categories || [])]);
+state.settings.schedule = normalizeSchedule(state.settings.schedule);
+state.settings.goal = state.settings.schedule.count;
+if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.schedule.count;
 let toastTimer;
 let pendingContext = null;
 
@@ -1321,13 +1324,14 @@ function normalizeScheduleCategories(value) {
 function normalizeSchedule(value) {
   const schedule = value && typeof value === 'object' ? value : {};
   const categories = normalizeScheduleCategories(schedule.categories);
-  return { count: SCHEDULE_COUNTS.includes(Number(schedule.count)) ? Number(schedule.count) : 10, items: normalizeScheduleItems(schedule.items, categories), categories };
+  return { count: clampGoal(schedule.count || 10), items: normalizeScheduleItems(schedule.items, categories), categories };
 }
 function generateSchedule(count) {
-  const safeCount = SCHEDULE_COUNTS.includes(Number(count)) ? Number(count) : 10;
+  const safeCount = clampGoal(count);
   if (safeCount === 10) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
   const start = 8 * 60 + 30;
   const end = 21 * 60 + 30;
+  if (safeCount === 1) return [{ time: '08:30', category: '朝食' }];
   const categories = ['朝食', '午前', '午前', '作業所B休憩', '昼食後', '午後', '午後', '帰宅後', '夕食後', '夜', '夜'];
   return Array.from({ length: safeCount }, (_, index) => {
     const minutes = Math.round((start + (end - start) * index / (safeCount - 1)) / 30) * 30;
@@ -1707,7 +1711,8 @@ function scheduleTimeOptions(selected) {
 function renderSchedule() {
   const schedule = normalizeSchedule(state.settings.schedule);
   state.settings.schedule = schedule;
-  scheduleCount.innerHTML = SCHEDULE_COUNTS.map((count) => `<option value="${count}" ${count === schedule.count ? 'selected' : ''}>${count}本</option>`).join('');
+  const scheduleOptions = [...new Set([...SCHEDULE_COUNTS, schedule.count])].sort((a, b) => a - b);
+  scheduleCount.innerHTML = scheduleOptions.map((count) => `<option value="${count}" ${count === schedule.count ? 'selected' : ''}>${count}本</option>`).join('');
   const items = schedule.items;
   scheduleList.innerHTML = items.map((item, index) => `<div class="schedule-row" data-schedule-index="${index}">
     <strong>${index + 1}本目</strong>
@@ -1738,12 +1743,16 @@ function saveScheduleFromUI() {
   saveState();
   renderSchedule();
 }
-function applyScheduleTemplate(count) {
-  state.settings.schedule.count = Number(count);
-  state.settings.schedule.items = generateSchedule(Number(count));
+function applyLinkedScheduleCount(count) {
+  const linkedCount = clampGoal(count);
+  const today = getToday();
+  state.settings.goal = linkedCount;
+  today.goal = linkedCount;
+  state.settings.schedule.count = linkedCount;
+  state.settings.schedule.items = generateSchedule(linkedCount);
   saveState();
-  renderSchedule();
-  showToast(`${count}本用の目安スケジュールに変更しました`);
+  render();
+  showToast(`目標と目安スケジュールを${linkedCount}本に変更しました`);
 }
 function addScheduleItem() {
   const items = state.settings.schedule.items;
@@ -1752,8 +1761,11 @@ function addScheduleItem() {
   minutes = Math.min(23 * 60 + 30, minutes);
   const time = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
   items.push({ time, category: state.settings.schedule.categories[0] || 'その他' });
-  state.settings.schedule.count = items.length;
-  saveState(); renderSchedule();
+  const linkedCount = clampGoal(items.length);
+  state.settings.schedule.count = linkedCount;
+  state.settings.goal = linkedCount;
+  getToday().goal = linkedCount;
+  saveState(); render();
 }
 function addScheduleCategory() {
   const name = scheduleCategoryInput.value.trim();
@@ -1802,12 +1814,7 @@ function undo() {
 }
 
 function changeGoal(value) {
-  const goal = clampGoal(value);
-  const today = getToday();
-  state.settings.goal = goal;
-  today.goal = goal;
-  render();
-  showToast(`今日の目標を${goal}本に変更しました`);
+  applyLinkedScheduleCount(value);
 }
 
 function showToast(message) {
@@ -2807,16 +2814,19 @@ scheduleToggle.addEventListener('click', () => {
   scheduleToggle.setAttribute('aria-expanded', String(opening));
   scheduleToggle.textContent = opening ? '閉じる' : '開く';
 });
-scheduleCount.addEventListener('change', () => applyScheduleTemplate(Number(scheduleCount.value)));
-document.getElementById('resetSchedule').addEventListener('click', () => applyScheduleTemplate(Number(scheduleCount.value)));
+scheduleCount.addEventListener('change', () => applyLinkedScheduleCount(Number(scheduleCount.value)));
+document.getElementById('resetSchedule').addEventListener('click', () => applyLinkedScheduleCount(Number(scheduleCount.value)));
 document.getElementById('addScheduleItem').addEventListener('click', addScheduleItem);
 scheduleList.addEventListener('change', (event) => { if (event.target.matches('select')) saveScheduleFromUI(); });
 scheduleList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-schedule-remove]');
   if (!button) return;
   state.settings.schedule.items.splice(Number(button.dataset.scheduleRemove), 1);
-  state.settings.schedule.count = state.settings.schedule.items.length;
-  saveState(); renderSchedule();
+  const linkedCount = clampGoal(state.settings.schedule.items.length);
+  state.settings.schedule.count = linkedCount;
+  state.settings.goal = linkedCount;
+  getToday().goal = linkedCount;
+  saveState(); render();
 });
 document.getElementById('addScheduleCategory').addEventListener('click', addScheduleCategory);
 scheduleCategoryInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addScheduleCategory(); });
