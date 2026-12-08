@@ -41,6 +41,7 @@ body {
   -webkit-font-smoothing: antialiased;
   background-attachment: fixed;
   overscroll-behavior: none;
+  font-size: 17px;
 }
 body.game-lock { overflow: hidden; }
 html, body { touch-action: manipulation; }
@@ -48,7 +49,7 @@ button { font: inherit; }
 .app-shell { width: min(100%, 540px); margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 22px calc(108px + env(safe-area-inset-bottom)); }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 4px 0 20px; }
 .brand-mark { display: grid; place-items: center; flex: 0 0 47px; width: 47px; height: 47px; border-radius: 16px; color: var(--deep); background: var(--gold); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; box-shadow: 0 8px 18px rgba(178,137,70,.18); }
-.kicker, .eyebrow { margin: 0; color: #799087; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 10px; line-height: 1.4; letter-spacing: .16em; font-weight: 700; }
+.kicker, .eyebrow { margin: 0; color: #799087; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 11px; line-height: 1.4; letter-spacing: .16em; font-weight: 700; }
 h1 { margin: 2px 0 0; font-size: 22px; letter-spacing: .07em; line-height: 1.2; }
 .app-version { display: inline-block; margin-top: 5px; padding: 3px 7px; border-radius: 999px; color: #71847b; background: #e9eee8; font: 700 9px 'DM Sans', sans-serif; letter-spacing: .04em; }
 .icon-button { margin-left: auto; border: 0; width: 38px; height: 38px; border-radius: 14px; color: var(--deep); background: rgba(255,255,255,.7); font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(35,61,51,.07); }
@@ -120,9 +121,9 @@ h1 { margin: 2px 0 0; font-size: 22px; letter-spacing: .07em; line-height: 1.2; 
 .ring small { margin-top: 4px; color: #b8c9bd; font-family: 'Noto Sans JP', sans-serif; font-size: 9px; }
 .ticket-section, .history-section { margin-top: 27px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
-h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
-.tiny-note, .history-count { color: #84968e; font-size: 11px; }
-.collapse-toggle { display: block; margin: -4px 0 9px auto; border: 1px solid var(--line); border-radius: 9px; padding: 5px 10px; color: var(--deep); background: rgba(255,255,255,.7); font-size: 10px; font-weight: 800; cursor: pointer; }
+h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
+.tiny-note, .history-count { color: #84968e; font-size: 12px; }
+.collapse-toggle { display: block; margin: -4px 0 9px auto; border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; color: var(--deep); background: rgba(255,255,255,.7); font-size: 11px; font-weight: 800; cursor: pointer; }
 .section-heading-actions { display: flex; align-items: center; gap: 7px; }
 .section-heading-actions .collapse-toggle { margin: 0; white-space: nowrap; }
 .collapse-body[hidden] { display: none; }
@@ -514,11 +515,17 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .pace-input-row span { color: #648276; font-size: 12px; font-weight: 700; }
 .pace-save { min-height: 40px; margin-left: auto; border: 0; border-radius: 11px; padding: 0 12px; color: #285746; background: #d7eadb; font-size: 11px; font-weight: 800; cursor: pointer; }
 .pace-timeline { display: grid; gap: 5px; margin-top: 11px; }
-.pace-step { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; color: #285746; background: rgba(255,255,255,.65); font-size: 11px; }
-.pace-step strong { font: 700 14px 'DM Sans', 'Noto Sans JP', sans-serif; }
-.pace-step span { color: #648276; font-size: 10px; text-align: right; }
-.pace-step span b { color: #285746; font-size: 12px; }
-.pace-warning { margin: 9px 0 0; color: #6a7d73; font-size: 10px; line-height: 1.6; }
+.pace-step { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; min-height: 54px; padding: 8px 12px; border-radius: 12px; color: #285746; background: rgba(255,255,255,.72); font-size: 13px; }
+.pace-step-count { display: grid; place-items: center; min-height: 36px; border-right: 1px solid #dce9de; }
+.pace-step-count b { color: #285746; font: 700 18px 'DM Sans', 'Noto Sans JP', sans-serif; white-space: nowrap; }
+.pace-step-count small { color: #789287; font-size: 10px; font-weight: 700; }
+.pace-step-context { display: grid; gap: 2px; min-width: 0; }
+.pace-step-context strong { color: #285746; font: 700 15px 'DM Sans', 'Noto Sans JP', sans-serif; }
+.pace-step-context span { overflow: hidden; color: #648276; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.pace-warning { margin: 9px 0 0; color: #6a7d73; font-size: 12px; line-height: 1.6; }
+.pace-surface-summary { font-size: 16px; }
+.pace-surface-summary small, .pace-body-note { font-size: 12px; }
+.pace-input-row label, .pace-input-row span { font-size: 13px; }
 .subpage-shell { max-width: 620px; }
 .subpage-header { padding: 4px 0 18px; }
 .back-link { display: inline-block; margin-bottom: 24px; color: var(--deep); font-size: 12px; font-weight: 800; text-decoration: none; }
@@ -570,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.10.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.11.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1824,7 +1831,7 @@ function renderActualPackPace() {
   const next = points[0];
   const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
   paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>次の参考ペース　${next}頃（${intervalLabel}）</small>`;
-  paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><strong>${time}頃</strong><span><b>${index + 1}本</b>　${escapeHTML(categoryForPaceTime(time))}</span></div>`).join('');
+  paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><div class="pace-step-count"><b>${index + 1}本</b><small>参考本数</small></div><div class="pace-step-context"><strong>${time}頃</strong><span>${escapeHTML(categoryForPaceTime(time))}</span></div></div>`).join('');
 }
 function saveActualPackPace() {
   state.settings.actualPackRemaining = normalizeActualPackRemaining(actualPackRemaining.value);
