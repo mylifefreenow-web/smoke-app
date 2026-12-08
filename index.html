@@ -502,6 +502,22 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
 .schedule-category-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .schedule-category-edit { margin-left: auto; border: 0; color: #8a6432; background: transparent; font-size: 9px; font-weight: 800; cursor: pointer; }
 .schedule-help { margin: 8px 0 0; color: #9aa9a1; font-size: 9px; line-height: 1.5; }
+.pace-card { margin-top: 12px; padding: 15px 16px 14px; border: 1px solid #cfe0d4; border-radius: 20px; background: linear-gradient(145deg, #edf5ed, #f8fbf5); }
+.pace-card .section-heading { margin-bottom: 7px; }
+.pace-card .eyebrow { color: #5c8a73; }
+.pace-surface-summary { margin: 0 0 8px; color: #285746; font-size: 14px; line-height: 1.55; font-weight: 800; }
+.pace-surface-summary small { display: block; margin-top: 3px; color: #648276; font-size: 11px; font-weight: 600; }
+.pace-body-note { margin: 0 0 10px; color: #648276; font-size: 11px; line-height: 1.65; }
+.pace-input-row { display: flex; align-items: center; gap: 7px; }
+.pace-input-row label { color: #285746; font-size: 12px; font-weight: 800; }
+.pace-input-row input { width: 86px; min-height: 40px; border: 1px solid #bfd4c5; border-radius: 11px; padding: 6px 9px; color: #285746; background: #fffdf8; font: 700 16px 'DM Sans', 'Noto Sans JP', sans-serif; text-align: right; outline: none; }
+.pace-input-row span { color: #648276; font-size: 12px; font-weight: 700; }
+.pace-save { min-height: 40px; margin-left: auto; border: 0; border-radius: 11px; padding: 0 12px; color: #285746; background: #d7eadb; font-size: 11px; font-weight: 800; cursor: pointer; }
+.pace-timeline { display: grid; gap: 5px; margin-top: 11px; }
+.pace-step { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; color: #285746; background: rgba(255,255,255,.65); font-size: 11px; }
+.pace-step strong { font: 700 14px 'DM Sans', 'Noto Sans JP', sans-serif; }
+.pace-step span { color: #648276; font-size: 10px; text-align: right; }
+.pace-warning { margin: 9px 0 0; color: #6a7d73; font-size: 10px; line-height: 1.6; }
 .subpage-shell { max-width: 620px; }
 .subpage-header { padding: 4px 0 18px; }
 .back-link { display: inline-block; margin-bottom: 24px; color: var(--deep); font-size: 12px; font-weight: 800; text-decoration: none; }
@@ -553,7 +569,7 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.8.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.9.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -616,6 +632,20 @@ h2 { margin: 4px 0 0; font-size: 19px; letter-spacing: .04em; }
           <div class="schedule-category-list" id="scheduleCategoryList"></div>
           <p class="schedule-help">時刻は30分刻みです。10本用は平日の初期スケジュールとして登録しています。選択本数を変えると時刻と行数を自動調整できます。</p>
         </details>
+      </div>
+    </section>
+
+    <section class="pace-card" aria-labelledby="paceHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">ACTUAL PACK PACE</p><h2 id="paceHeading">実際の箱の残りから見た参考ペース</h2></div>
+        <button class="collapse-toggle" type="button" id="paceToggle" aria-expanded="false">開く</button>
+      </div>
+      <p class="pace-surface-summary" id="paceSurfaceSummary">箱の残り本数を入力すると参考ペースを表示します。</p>
+      <div id="paceBody" hidden>
+        <p class="pace-body-note">これは喫煙予定ではありません。実際に箱に残っている本数を、今日の時間の流れに置いた参考表示です。吸わない場合や早く寝る場合は、そのままで大丈夫です。</p>
+        <div class="pace-input-row"><label for="actualPackRemaining">現在の箱の残り</label><input id="actualPackRemaining" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="例：6"><span>本</span><button class="pace-save" type="button" id="saveActualPackRemaining">保存</button></div>
+        <div class="pace-timeline" id="paceTimeline"></div>
+        <p class="pace-warning">箱の残りはチケット記録とは別に管理します。チケットの「吸った」記録や目標本数、過去の分析は変更しません。</p>
       </div>
     </section>
 
@@ -1191,6 +1221,11 @@ const scheduleCount = $('#scheduleCount');
 const scheduleList = $('#scheduleList');
 const scheduleSummary = $('#scheduleSummary');
 const scheduleSurfaceSummary = $('#scheduleSurfaceSummary');
+const paceToggle = $('#paceToggle');
+const paceBody = $('#paceBody');
+const paceSurfaceSummary = $('#paceSurfaceSummary');
+const actualPackRemaining = $('#actualPackRemaining');
+const paceTimeline = $('#paceTimeline');
 const scheduleCategoryInput = $('#scheduleCategoryInput');
 const scheduleCategoryList = $('#scheduleCategoryList');
 const contextEditNotice = $('#contextEditNotice');
@@ -1341,6 +1376,11 @@ function generateSchedule(count) {
     return { time: `${hour}:${minute}`, category: categories[sourceIndex] || 'その他' };
   });
 }
+function normalizeActualPackRemaining(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.min(100, Math.max(0, Math.round(number))) : null;
+}
 function normalizePlan(value) {
   const plan = value && typeof value === 'object' ? value : {};
   return { enabled: Boolean(plan.enabled), start: clampGoal(plan.start || DEFAULT_PLAN.start), target: clampGoal(plan.target || DEFAULT_PLAN.target), weeks: Math.min(52, Math.max(1, Math.round(Number(plan.weeks) || DEFAULT_PLAN.weeks))), startDate: /^\d{4}-\d{2}-\d{2}$/.test(plan.startDate || '') ? plan.startDate : dateKey() };
@@ -1365,13 +1405,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule() }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule(), actualPackRemaining: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1476,6 +1516,7 @@ function render() {
   renderTickets(used, goal);
   renderContextControls();
   renderSchedule();
+  renderActualPackPace();
   updateConsumeAvailability();
   renderHistory(today);
   renderMoneySummary(today);
@@ -1735,6 +1776,51 @@ function renderSchedule() {
     scheduleSurfaceSummary.innerHTML = `今日の目安は終了しました<small>明日の目安を確認できます。吸った・吸わないはチケット記録だけで判定します。</small>`;
     scheduleSummary.textContent = `${schedule.count}本用の今日の目安は終了しました。明日も自分のペースで。`;
   }
+}
+function getScheduleEndMinutes() {
+  const items = normalizeSchedule(state.settings.schedule).items;
+  return Math.max(...items.map((item) => { const [hour, minute] = item.time.split(':').map(Number); return hour * 60 + minute; }), 21 * 60 + 30);
+}
+function renderActualPackPace() {
+  const remaining = normalizeActualPackRemaining(state.settings.actualPackRemaining);
+  state.settings.actualPackRemaining = remaining;
+  actualPackRemaining.value = remaining === null ? '' : String(remaining);
+  if (remaining === null) {
+    paceSurfaceSummary.innerHTML = '箱の残り本数を入力すると参考ペースを表示します。<small>吸う予定ではなく、実際の箱の残りを時間に置いた参考表示です。</small>';
+    paceTimeline.innerHTML = '<p class="pace-warning">例：箱の中に実際に6本残っている場合は「6」と入力します。</p>';
+    return;
+  }
+  if (remaining === 0) {
+    paceSurfaceSummary.innerHTML = '実際の箱の残り　<strong>0本</strong><small>箱の中身はありません。チケット記録とは別に表示しています。</small>';
+    paceTimeline.innerHTML = '<p class="pace-warning">吸いたくない場合や早く寝る場合は、そのままで大丈夫です。</p>';
+    return;
+  }
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const endMinutes = getScheduleEndMinutes();
+  const available = Math.max(0, endMinutes - nowMinutes);
+  if (!available) {
+    paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>今日の目安時間を過ぎています。残りはそのまま持ち越せます。</small>`;
+    paceTimeline.innerHTML = '<p class="pace-warning">これは喫煙予定ではありません。早く寝る場合は無理に吸わず、残りをそのままにしてください。</p>';
+    return;
+  }
+  const interval = available / remaining;
+  const points = Array.from({ length: remaining }, (_, index) => {
+    const minutes = Math.min(endMinutes, Math.round((nowMinutes + interval * (index + 1)) / 30) * 30);
+    const hour = Math.floor(minutes / 60) % 24;
+    const minute = minutes % 60;
+    return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+  });
+  const next = points[0];
+  const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
+  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>次の参考ペース　${next}頃（${intervalLabel}）</small>`;
+  paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><strong>${time}頃</strong><span>参考ペース ${index + 1}本目</span></div>`).join('');
+}
+function saveActualPackPace() {
+  state.settings.actualPackRemaining = normalizeActualPackRemaining(actualPackRemaining.value);
+  saveState();
+  renderActualPackPace();
+  showToast(state.settings.actualPackRemaining === null ? '箱の残りをクリアしました' : `実際の箱の残りを${state.settings.actualPackRemaining}本で保存しました`);
 }
 function saveScheduleFromUI() {
   const items = [...scheduleList.querySelectorAll('.schedule-row')].map((row) => ({ time: row.querySelector('.schedule-time').value, category: row.querySelector('.schedule-category').value }));
@@ -2808,6 +2894,14 @@ blockGame.addEventListener('touchend', (event) => {
   if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) movePiece(dx > 0 ? 1 : -1, 0);
   else if (Math.abs(dx) < 18 && Math.abs(dy) < 18) { event.preventDefault(); rotatePiece(); }
 }, { passive: false });
+paceToggle.addEventListener('click', () => {
+  const opening = paceBody.hidden;
+  paceBody.hidden = !opening;
+  paceToggle.setAttribute('aria-expanded', String(opening));
+  paceToggle.textContent = opening ? '閉じる' : '開く';
+});
+document.getElementById('saveActualPackRemaining').addEventListener('click', saveActualPackPace);
+actualPackRemaining.addEventListener('keydown', (event) => { if (event.key === 'Enter') saveActualPackPace(); });
 scheduleToggle.addEventListener('click', () => {
   const opening = scheduleBody.hidden;
   scheduleBody.hidden = !opening;
@@ -2847,7 +2941,7 @@ scheduleCategoryList.addEventListener('click', (event) => {
 });
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); renderSchedule(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
+setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); renderSchedule(); renderActualPackPace(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
 render();
 if (!hasBasicTobaccoData()) openInitialSetup();
 else openHashDestination();
