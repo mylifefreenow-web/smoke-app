@@ -300,8 +300,14 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .othello-level-choice { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 4px 0 6px; color: var(--ink-soft); font-size: 10px; }
 .othello-level-choice button { border: 1px solid var(--line); border-radius: 9px; padding: 5px 8px; color: var(--deep); background: #fffdf7; font-size: 10px; font-weight: 800; }
 .othello-level-choice button.selected { border-color: var(--gold); background: var(--gold-soft); }
-.othello-stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 7px; color: var(--ink-soft); font-size: 11px; }
-.othello-stats span { padding: 5px 8px; border-radius: 9px; background: rgba(234,241,232,.8); }
+.othello-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 9px; color: var(--ink-soft); font-size: 13px; }
+.othello-stat-card { display: grid; gap: 3px; min-height: 67px; align-content: center; padding: 9px 10px; border: 1px solid rgba(217,224,216,.9); border-radius: 12px; background: rgba(234,241,232,.8); }
+.othello-stat-card small { color: #789087; font-size: 11px; font-weight: 800; }
+.othello-stat-card strong { color: var(--deep); font: 800 18px/1.2 'DM Sans', 'Noto Sans JP', sans-serif; }
+.othello-stat-card span { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+.othello-stat-card.current { border-color: #d9b66f; background: var(--gold-soft); }
+.othello-stat-card.next { border-color: #c8dcca; background: #edf5ed; }
+.othello-stat-card.perfect { border-color: #cfe0d4; background: #e3f0e5; }
 .othello-result-actions { margin-top: 7px; padding: 9px 10px; border-radius: 13px; background: var(--gold-soft); }
 .othello-result-actions[hidden] { display: none; }
 .othello-result-actions p { margin: 0; color: var(--deep); font-size: 15px; font-weight: 800; line-height: 1.55; }
@@ -524,7 +530,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .pace-step-context span { overflow: hidden; color: #648276; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .pace-warning { margin: 9px 0 0; color: #6a7d73; font-size: 12px; line-height: 1.6; }
 .pace-surface-summary { font-size: 16px; }
-.pace-surface-summary small, .pace-body-note { font-size: 12px; }
+.pace-surface-summary small { font-size: 15px; }
+.pace-body-note { font-size: 12px; }
 .pace-input-row label, .pace-input-row span { font-size: 13px; }
 .subpage-shell { max-width: 620px; }
 .subpage-header { padding: 4px 0 18px; }
@@ -577,7 +584,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.17.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.18.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -623,7 +630,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 
     <section class="schedule-card" aria-labelledby="scheduleHeading">
       <div class="section-heading compact">
-        <div><p class="eyebrow">DAILY GUIDE</p><h2 id="scheduleHeading">1日の目安スケジュール</h2></div>
+      <div><p class="eyebrow">DAILY GUIDE</p><h2 id="scheduleHeading">1日の目安本数</h2></div>
         <button class="collapse-toggle" type="button" id="scheduleToggle" aria-expanded="false">開く</button>
       </div>
       <p class="schedule-surface-summary" id="scheduleSurfaceSummary">次の目安を計算中…</p>
@@ -2428,7 +2435,7 @@ function renderOthelloStats() {
   const stats = getOthelloStats();
   const streak = state.gameStats?.othelloWinStreak || 0;
   const target = othelloWinsToLevelUp(stats.currentLevel);
-  othelloStats.innerHTML = `<span>現在：Lv${stats.currentLevel} ${othelloTitle(stats.currentLevel)}</span><span>あと${Math.max(0, target - streak)}連勝でLv${Math.min(10, stats.currentLevel + 1)}</span><span>最高：今日Lv${Math.max(stats.currentLevel, stats.today.highestLevel)}・今週Lv${Math.max(stats.currentLevel, stats.week.highestLevel)}・今月Lv${Math.max(stats.currentLevel, stats.month.highestLevel)}</span><span>今日：${stats.today.streak}連勝・${stats.today.wins}勝 ${stats.today.losses}敗</span><span>今週：${stats.week.streak}連勝・${stats.week.wins}勝 ${stats.week.losses}敗</span><span>完全勝利：今日${stats.today.perfectWins}回・今週${stats.week.perfectWins}回</span>`;
+  othelloStats.innerHTML = `<div class="othello-stat-card current"><small>現在のレベル</small><strong>Lv${stats.currentLevel}</strong><span>${othelloTitle(stats.currentLevel)}</span></div><div class="othello-stat-card next"><small>次のレベルまで</small><strong>あと${Math.max(0, target - streak)}連勝</strong><span>Lv${Math.min(10, stats.currentLevel + 1)}へ</span></div><div class="othello-stat-card"><small>最高レベル</small><span>今日　<strong>Lv${Math.max(stats.currentLevel, stats.today.highestLevel)}</strong></span><span>今週　<strong>Lv${Math.max(stats.currentLevel, stats.week.highestLevel)}</strong></span><span>今月　<strong>Lv${Math.max(stats.currentLevel, stats.month.highestLevel)}</strong></span></div><div class="othello-stat-card"><small>今日の戦績</small><strong>${stats.today.streak}連勝中</strong><span>${stats.today.wins}勝　${stats.today.losses}敗</span></div><div class="othello-stat-card"><small>今週の戦績</small><strong>${stats.week.streak}連勝中</strong><span>${stats.week.wins}勝　${stats.week.losses}敗</span></div><div class="othello-stat-card perfect"><small>完全勝利</small><strong>今日 ${stats.today.perfectWins}回</strong><span>今週 ${stats.week.perfectWins}回</span></div>`;
 }
 function recordOthelloResult(result, perfect = false, perfectAgainst = false) {
   if (othelloMatchRecorded) return;
