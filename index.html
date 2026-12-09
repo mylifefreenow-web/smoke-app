@@ -477,8 +477,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .schedule-card { margin-top: 14px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.56); }
 .schedule-card .section-heading { margin-bottom: 7px; }
 .schedule-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
-.schedule-surface-summary { margin: 0 0 9px; color: var(--deep); font-size: 14px; line-height: 1.55; font-weight: 800; }
-.schedule-surface-summary small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 11px; font-weight: 600; }
+.schedule-surface-summary { margin: 0 0 11px; color: var(--deep); font-size: 17px; line-height: 1.55; font-weight: 800; }
+.schedule-surface-summary small { display: block; width: fit-content; max-width: 100%; margin-top: 7px; padding: 7px 10px; border-radius: 10px; color: var(--deep); background: var(--gold-soft); font-size: 15px; line-height: 1.45; font-weight: 800; }
 .advice-chat-button { width: 100%; min-height: 36px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: var(--paper-2); font-size: 10px; font-weight: 800; cursor: pointer; }
 .schedule-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .schedule-controls label { color: var(--ink-soft); font-size: 10px; font-weight: 800; }
@@ -507,7 +507,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .pace-card .section-heading { margin-bottom: 7px; }
 .pace-card .eyebrow { color: #5c8a73; }
 .pace-surface-summary { margin: 0 0 8px; color: #285746; font-size: 14px; line-height: 1.55; font-weight: 800; }
-.pace-surface-summary small { display: block; margin-top: 3px; color: #648276; font-size: 11px; font-weight: 600; }
+.pace-surface-summary small { display: block; width: fit-content; max-width: 100%; margin-top: 7px; padding: 7px 10px; border-radius: 10px; color: #285746; background: #dcecdf; font-size: 15px; line-height: 1.45; font-weight: 800; }
 .pace-body-note { margin: 0 0 10px; color: #648276; font-size: 11px; line-height: 1.65; }
 .pace-input-row { display: flex; align-items: center; gap: 7px; }
 .pace-input-row label { color: #285746; font-size: 12px; font-weight: 800; }
@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.15.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.16.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1791,8 +1791,16 @@ function renderSchedule() {
     scheduleSurfaceSummary.innerHTML = `次の目安　<strong>${next.time}</strong>　${escapeHTML(next.category)}<small>${remainingText}。目安なので、吸った・吸わないはチケット記録だけで判定します。</small>`;
     scheduleSummary.textContent = `次の目安：${next.time} ${next.category}。記録を責めず、間隔を確認するための目安です。`;
   } else {
-    scheduleSurfaceSummary.innerHTML = `今日の目安は終了しました<small>明日の目安を確認できます。吸った・吸わないはチケット記録だけで判定します。</small>`;
-    scheduleSummary.textContent = `${schedule.count}本用の今日の目安は終了しました。明日も自分のペースで。`;
+    const first = items[0];
+    const [firstHour, firstMinute] = first.time.split(':').map(Number);
+    const now = new Date();
+    const nextDate = new Date(now);
+    nextDate.setDate(nextDate.getDate() + 1);
+    nextDate.setHours(firstHour, firstMinute, 0, 0);
+    const remaining = Math.max(0, Math.ceil((nextDate.getTime() - now.getTime()) / 60000));
+    const remainingText = remaining < 60 ? `あと約${remaining}分` : `あと約${Math.floor(remaining / 60)}時間${remaining % 60 ? `${remaining % 60}分` : ''}`;
+    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>明日 ${first.time}</strong>　${escapeHTML(first.category)}<small>${remainingText}。目安なので、吸った・吸わないはチケット記録だけで判定します。</small>`;
+    scheduleSummary.textContent = `次の目安は明日 ${first.time} ${first.category}。記録を責めず、間隔を確認するための目安です。`;
   }
 }
 function getScheduleEndMinutes() {
