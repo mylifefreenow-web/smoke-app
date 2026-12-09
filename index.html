@@ -577,7 +577,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="brand-mark" aria-hidden="true"><span>10</span></div>
       <div>
         <p class="kicker">SMOKE LESS, ONE TICKET AT A TIME</p>
-        <h1>SMOKE TICKET</h1><span class="app-version">v2.16.0</span>
+        <h1>SMOKE TICKET</h1><span class="app-version">v2.17.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1788,7 +1788,7 @@ function renderSchedule() {
     const nextDate = new Date(now); nextDate.setHours(hour, minute, 0, 0);
     const remaining = Math.max(0, Math.ceil((nextDate.getTime() - now.getTime()) / 60000));
     const remainingText = remaining < 60 ? `あと約${remaining}分` : `あと約${Math.floor(remaining / 60)}時間${remaining % 60 ? `${remaining % 60}分` : ''}`;
-    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>${next.time}</strong>　${escapeHTML(next.category)}<small>${remainingText}。目安なので、吸った・吸わないはチケット記録だけで判定します。</small>`;
+    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>${next.time}</strong>　${escapeHTML(next.category)}<small>${remainingText}</small>`;
     scheduleSummary.textContent = `次の目安：${next.time} ${next.category}。記録を責めず、間隔を確認するための目安です。`;
   } else {
     const first = items[0];
@@ -1799,7 +1799,7 @@ function renderSchedule() {
     nextDate.setHours(firstHour, firstMinute, 0, 0);
     const remaining = Math.max(0, Math.ceil((nextDate.getTime() - now.getTime()) / 60000));
     const remainingText = remaining < 60 ? `あと約${remaining}分` : `あと約${Math.floor(remaining / 60)}時間${remaining % 60 ? `${remaining % 60}分` : ''}`;
-    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>明日 ${first.time}</strong>　${escapeHTML(first.category)}<small>${remainingText}。目安なので、吸った・吸わないはチケット記録だけで判定します。</small>`;
+    scheduleSurfaceSummary.innerHTML = `次の目安　<strong>明日 ${first.time}</strong>　${escapeHTML(first.category)}<small>${remainingText}</small>`;
     scheduleSummary.textContent = `次の目安は明日 ${first.time} ${first.category}。記録を責めず、間隔を確認するための目安です。`;
   }
 }
@@ -1851,9 +1851,15 @@ function renderActualPackPace() {
     return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
   });
   const next = points[0];
-  const intervalLabel = interval >= 60 ? `約${Math.floor(interval / 60)}時間${Math.round(interval % 60) ? `${Math.round(interval % 60)}分` : ''}おき` : `約${Math.round(interval)}分おき`;
-  const paceLabel = nextDayReference ? '次回の参考ペース' : '次の参考ペース';
-  paceSurfaceSummary.innerHTML = `実際の箱の残り　<strong>${remaining}本</strong><small>${checkedLabel ? `${checkedLabel}。` : ''} ${paceLabel}　${next}頃（${intervalLabel}）</small>`;
+  const nextCategory = categoryForPaceTime(next);
+  const nextDate = new Date(now);
+  const [nextHour, nextMinute] = next.split(':').map(Number);
+  nextDate.setHours(nextHour, nextMinute, 0, 0);
+  if (nextDayReference || nextDate.getTime() <= now.getTime()) nextDate.setDate(nextDate.getDate() + 1);
+  const minutesUntilNext = Math.max(0, Math.ceil((nextDate.getTime() - now.getTime()) / 60000));
+  const nextRemainingText = minutesUntilNext >= 60 ? `あと約${Math.floor(minutesUntilNext / 60)}時間${minutesUntilNext % 60 ? `${minutesUntilNext % 60}分` : ''}` : `あと約${minutesUntilNext}分`;
+  const nextDayPrefix = nextDayReference ? '明日 ' : '';
+  paceSurfaceSummary.innerHTML = `次の目安　<strong>${nextDayPrefix}${next}</strong>　${escapeHTML(nextCategory)}<small>${nextRemainingText}${checkedLabel ? `　${checkedLabel}` : ''}</small>`;
   paceTimeline.innerHTML = points.map((time, index) => `<div class="pace-step"><div class="pace-step-count"><b>${index + 1}本</b><small>参考本数</small></div><div class="pace-step-context"><strong>${time}頃</strong><span>${escapeHTML(categoryForPaceTime(time))}</span></div></div>`).join('');
 }
 function saveActualPackPace() {
