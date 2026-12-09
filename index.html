@@ -628,7 +628,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.23.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.24.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -691,7 +691,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <details class="schedule-manager"><summary>カテゴリを登録・編集・削除</summary>
           <div class="schedule-category-add"><input id="scheduleCategoryInput" type="text" maxlength="30" placeholder="例：通院後" aria-label="スケジュールカテゴリ"><button type="button" id="addScheduleCategory">追加</button></div>
           <div class="schedule-category-list" id="scheduleCategoryList"></div>
-          <p class="schedule-help">時刻は30分刻みです。10本用は平日の初期スケジュールとして登録しています。選択本数を変えると時刻と行数を自動調整できます。</p>
+          <p class="schedule-help">通常は30分刻みです。40本など本数が多い場合は15分刻みに自動切替し、同じ時刻の重複を避けます。選択本数を変えると時刻と行数を自動調整できます。</p>
         </details>
       </div>
     </section>
@@ -1247,14 +1247,14 @@ const DEFAULT_PACK_PRICE = 0;
 const DEFAULT_PACK_SIZE = 20;
 const DEFAULT_BASELINE_CIGARETTES = 20;
 const MIN_GOAL = 1;
-const MAX_GOAL = 60;
+const MAX_GOAL = 40;
 const DEFAULT_CONTEXTS = ['食後', '職場', '寝る前', '自宅'];
 const DEFAULT_SCHEDULE_CATEGORIES = ['朝食', '午前', '作業所B休憩', '昼食後', '午後', '帰宅後', '夕食後', '夜'];
 const DEFAULT_SCHEDULE = [
   ['08:30', '朝食'], ['10:00', '午前'], ['11:00', '作業所B休憩'], ['12:30', '昼食後'], ['14:00', '作業所B休憩'],
   ['15:30', '午後'], ['17:00', '帰宅後'], ['18:30', '夕食後'], ['20:00', '夜'], ['21:30', '夜']
 ].map(([time, category]) => ({ time, category }));
-const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18];
+const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 let chartPeriod = 'week';
@@ -1452,7 +1452,7 @@ function hasTimeSettings() {
 }
 function normalizeScheduleItems(value, categories = DEFAULT_SCHEDULE_CATEGORIES) {
   if (!Array.isArray(value)) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
-  const items = value.map((item) => ({ time: /^\d{2}:[03]0$/.test(item?.time) ? item.time : '08:30', category: String(item?.category || '').trim() || categories[0] })).slice(0, 30);
+  const items = value.map((item) => ({ time: /^\d{2}:(?:00|15|30|45)$/.test(item?.time) ? item.time : '08:30', category: String(item?.category || '').trim() || categories[0] })).slice(0, 40);
   return items.length ? items : DEFAULT_SCHEDULE.map((item) => ({ ...item }));
 }
 function normalizeScheduleCategories(value) {
@@ -1500,8 +1500,8 @@ function getWorkWindowForDate(date = new Date()) {
   if (day === 1 || day === 4) return { start: 10 * 60, end: 12 * 60 + 30 };
   return { start: 10 * 60, end: 15 * 60 };
 }
-function formatScheduleMinutes(minutes) {
-  const normalized = Math.max(0, Math.min(24 * 60, Math.round(minutes / 30) * 30));
+function formatScheduleMinutes(minutes, step = 30) {
+  const normalized = Math.max(0, Math.min(24 * 60, Math.round(minutes / step) * step));
   return `${String(Math.floor(normalized / 60) % 24).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}`;
 }
 function scheduleCategoryForTime(minutes, date = new Date()) {
@@ -1529,17 +1529,18 @@ function generateSchedule(count, date = new Date()) {
   if (end <= start) end += 24 * 60;
   if (safeCount === 1) return [{ time: formatScheduleMinutes(start + 30), category: '朝食' }];
   const work = getWorkWindowForDate(date);
+  const slotStep = safeCount > Math.floor((end - start) / 30) ? 15 : 30;
   const anchors = [start + 30, 12 * 60 + 30, 18 * 60 + 30, 20 * 60 + 30];
   if (work) anchors.push(11 * 60, work.end >= 15 * 60 ? 14 * 60 : 12 * 60);
   const values = new Set();
-  anchors.filter((value) => value > start && value < end).forEach((value) => values.add(Math.round(value / 30) * 30));
+  anchors.filter((value) => value >= start && value <= end).forEach((value) => values.add(Math.round(value / slotStep) * slotStep));
   for (let index = 0; values.size < safeCount && index < safeCount * 12; index += 1) {
-    const value = Math.round((start + (end - start) * (index + 1) / (safeCount + 1)) / 30) * 30;
-    if (value > start && value < end) values.add(value);
+    const value = Math.round((start + (end - start) * (index + 1) / (safeCount + 1)) / slotStep) * slotStep;
+    if (value >= start && value <= end) values.add(value);
   }
   const sorted = [...values].sort((a, b) => a - b).slice(0, safeCount);
-  while (sorted.length < safeCount) sorted.push(Math.round((start + (end - start) * (sorted.length + 1) / (safeCount + 1)) / 30) * 30);
-  return sorted.sort((a, b) => a - b).slice(0, safeCount).map((minutes) => ({ time: formatScheduleMinutes(minutes), category: scheduleCategoryForTime(minutes % (24 * 60), date) }));
+  while (sorted.length < safeCount) sorted.push(Math.round((start + (end - start) * (sorted.length + 1) / (safeCount + 1)) / slotStep) * slotStep);
+  return sorted.sort((a, b) => a - b).slice(0, safeCount).map((minutes) => ({ time: formatScheduleMinutes(minutes, slotStep), category: scheduleCategoryForTime(minutes % (24 * 60), date) }));
 }
 function normalizeActualPackRemaining(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -1942,9 +1943,9 @@ function renderPersonalData() {
 }
 
 function scheduleTimeOptions(selected) {
-  return Array.from({ length: 48 }, (_, index) => {
-    const hour = String(Math.floor(index / 2)).padStart(2, '0');
-    const minute = index % 2 ? '30' : '00';
+  return Array.from({ length: 96 }, (_, index) => {
+    const hour = String(Math.floor(index / 4)).padStart(2, '0');
+    const minute = String((index % 4) * 15).padStart(2, '0');
     const value = `${hour}:${minute}`;
     return `<option value="${value}" ${value === selected ? 'selected' : ''}>${value}</option>`;
   }).join('');
