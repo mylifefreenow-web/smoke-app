@@ -1464,9 +1464,39 @@ function normalizeSchedule(value) {
   const categories = normalizeScheduleCategories(schedule.categories);
   return { count: clampGoal(schedule.count || 10), items: normalizeScheduleItems(schedule.items, categories), categories, generatedDate: /^\d{4}-\d{2}-\d{2}$/.test(schedule.generatedDate || '') ? schedule.generatedDate : null };
 }
+function holidayKey(date) {
+  return `${date.getMonth() + 1}-${date.getDate()}`;
+}
+function japaneseHolidayBase(date) {
+  const monthDay = holidayKey(date);
+  const fixed = new Set(['1-1', '2-11', '2-23', '4-29', '5-3', '5-4', '5-5', '8-11', '11-3', '11-23']);
+  if (fixed.has(monthDay)) return true;
+  const day = date.getDay();
+  const nthMonday = (month, nth) => date.getMonth() === month - 1 && day === 1 && Math.ceil(date.getDate() / 7) === nth;
+  if (nthMonday(1, 2) || nthMonday(7, 3) || nthMonday(9, 3) || nthMonday(10, 2)) return true;
+  const year = date.getFullYear();
+  const vernal = Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+  const autumn = Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+  if (date.getMonth() === 2 && date.getDate() === vernal) return true;
+  if (date.getMonth() === 8 && date.getDate() === autumn) return true;
+  return false;
+}
+function isJapaneseHoliday(date = new Date()) {
+  if (japaneseHolidayBase(date)) return true;
+  // 日曜の祝日の翌平日は振替休日として扱う（連続祝日も考慮）。
+  if (date.getDay() === 1) {
+    for (let offset = 1; offset <= 3; offset += 1) {
+      const previous = new Date(date);
+      previous.setDate(date.getDate() - offset);
+      if (previous.getDay() === 0 && japaneseHolidayBase(previous)) return true;
+      if (previous.getDay() !== 0) break;
+    }
+  }
+  return false;
+}
 function getWorkWindowForDate(date = new Date()) {
   const day = date.getDay();
-  if (day === 0 || day === 6) return null;
+  if (day === 0 || day === 6 || isJapaneseHoliday(date)) return null;
   if (day === 1 || day === 4) return { start: 10 * 60, end: 12 * 60 + 30 };
   return { start: 10 * 60, end: 15 * 60 };
 }
