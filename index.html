@@ -197,6 +197,17 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .advice-chat-button { font-size: 13px; }
 .schedule-summary, .schedule-controls label, .schedule-manager { font-size: 12px; }
 .settings-status, .small-note { font-size: 12px !important; }
+.time-settings-card { border-color: rgba(40,72,64,.24); background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(237,241,235,.72)); }
+.time-settings-card.required { box-shadow: 0 0 0 2px rgba(228,185,120,.35), 0 10px 24px rgba(40,72,64,.08); }
+.time-settings-lead { margin: 7px 0 14px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.time-choice-group { margin-top: 14px; }
+.time-choice-group > label { display: block; margin-bottom: 8px; color: var(--deep); font-size: 15px; font-weight: 900; }
+.time-choice-buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.time-choice { min-height: 44px; border: 1px solid var(--line); border-radius: 11px; color: var(--deep); background: var(--paper-2); font-size: 16px; font-weight: 900; cursor: pointer; }
+.time-choice.active { border-color: var(--deep); color: #fffdf7; background: var(--deep); box-shadow: 0 5px 12px rgba(40,72,64,.18); }
+.time-choice:focus-visible { outline: 3px solid rgba(228,185,120,.8); outline-offset: 2px; }
+.time-settings-status { margin: 13px 0 0; color: #9a624f; font-size: 14px; font-weight: 800; line-height: 1.6; }
+
 @media (min-width: 560px) { body { padding: 24px 0; } .app-shell { padding-top: 0; padding-bottom: 108px; } }
 @media (max-width: 365px) { .app-shell { padding-left: 16px; padding-right: 16px; } .hero-card { padding-left: 19px; padding-right: 19px; } .ring { flex-basis: 88px; width: 88px; height: 88px; } .remaining-line strong { font-size: 55px; } .ticket-grid { gap: 6px; } .ticket { padding-left: 4px; padding-right: 4px; } }
 
@@ -617,7 +628,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.22.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.23.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -1081,6 +1092,21 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="settings-status" id="settingsStatus" role="status"></p>
     </section>
 
+    <section class="subpage-card time-settings-card" id="timeSettingsCard">
+      <p class="eyebrow">DAILY RHYTHM</p>
+      <h2>起床・就寝時間</h2>
+      <p class="time-settings-lead">起きている時間に合わせて、1日の目安本数と実際の残り本数の参考時刻を自動で組み立てます。</p>
+      <div class="time-choice-group">
+        <label>起床時間</label>
+        <div class="time-choice-buttons" id="wakeHourChoices" role="group" aria-label="起床時間"></div>
+      </div>
+      <div class="time-choice-group">
+        <label>就寝時間</label>
+        <div class="time-choice-buttons" id="sleepHourChoices" role="group" aria-label="就寝時間"></div>
+      </div>
+      <p class="time-settings-status" id="timeSettingsStatus" role="status"></p>
+    </section>
+
     <section class="subpage-card">
       <p class="eyebrow">STEP PLAN</p>
       <h2>段階的な目標</h2>
@@ -1234,10 +1260,17 @@ const STORAGE_KEY = 'smoke-ticket-state-v2';
 let chartPeriod = 'week';
 let advicePeriod = 'today';
 let state = loadState();
+state.settings.wakeHour = normalizeHour(state.settings.wakeHour, null, 6, 10);
+state.settings.sleepHour = normalizeHour(state.settings.sleepHour, null, 20, 24);
 state.settings.contexts = normalizeContexts([...(state.settings.contexts || []), ...(state.settings.schedule?.categories || [])]);
 state.settings.schedule = normalizeSchedule(state.settings.schedule);
 state.settings.goal = state.settings.schedule.count;
 if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.schedule.count;
+if (hasTimeSettings() && state.settings.schedule.generatedDate !== dateKey()) {
+  state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
+  state.settings.schedule.generatedDate = dateKey();
+  saveState();
+}
 let toastTimer;
 let pendingContext = null;
 
@@ -1370,6 +1403,10 @@ const setupPackPrice = $('#setupPackPrice');
 const setupPackSize = $('#setupPackSize');
 const setupBaseline = $('#setupBaseline');
 const setupStatus = $('#setupStatus');
+const wakeHourChoices = $('#wakeHourChoices');
+const sleepHourChoices = $('#sleepHourChoices');
+const timeSettingsCard = $('#timeSettingsCard');
+const timeSettingsStatus = $('#timeSettingsStatus');
 
 function dateKey(date = new Date()) {
   const y = date.getFullYear();
@@ -1406,6 +1443,13 @@ function normalizeContexts(value) {
   return contexts.slice(0, 30);
 }
 
+function normalizeHour(value, fallback, min, max) {
+  const number = Number(value);
+  return Number.isInteger(number) && number >= min && number <= max ? number : fallback;
+}
+function hasTimeSettings() {
+  return Number.isInteger(state.settings.wakeHour) && Number.isInteger(state.settings.sleepHour);
+}
 function normalizeScheduleItems(value, categories = DEFAULT_SCHEDULE_CATEGORIES) {
   if (!Array.isArray(value)) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
   const items = value.map((item) => ({ time: /^\d{2}:[03]0$/.test(item?.time) ? item.time : '08:30', category: String(item?.category || '').trim() || categories[0] })).slice(0, 30);
@@ -1418,22 +1462,54 @@ function normalizeScheduleCategories(value) {
 function normalizeSchedule(value) {
   const schedule = value && typeof value === 'object' ? value : {};
   const categories = normalizeScheduleCategories(schedule.categories);
-  return { count: clampGoal(schedule.count || 10), items: normalizeScheduleItems(schedule.items, categories), categories };
+  return { count: clampGoal(schedule.count || 10), items: normalizeScheduleItems(schedule.items, categories), categories, generatedDate: /^\d{4}-\d{2}-\d{2}$/.test(schedule.generatedDate || '') ? schedule.generatedDate : null };
 }
-function generateSchedule(count) {
+function getWorkWindowForDate(date = new Date()) {
+  const day = date.getDay();
+  if (day === 0 || day === 6) return null;
+  if (day === 1 || day === 4) return { start: 10 * 60, end: 12 * 60 + 30 };
+  return { start: 10 * 60, end: 15 * 60 };
+}
+function formatScheduleMinutes(minutes) {
+  const normalized = Math.max(0, Math.min(24 * 60, Math.round(minutes / 30) * 30));
+  return `${String(Math.floor(normalized / 60) % 24).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}`;
+}
+function scheduleCategoryForTime(minutes, date = new Date()) {
+  const wake = Number(state?.settings?.wakeHour);
+  const work = getWorkWindowForDate(date);
+  if (Number.isFinite(wake) && Math.abs(minutes - (wake * 60 + 30)) <= 15) return '朝食';
+  if (minutes === 12 * 60 + 30) return '昼食後';
+  if (work && minutes >= work.start && minutes <= work.end) {
+    if (minutes === 12 * 60 + 30) return '昼食後';
+    return '作業所B休憩';
+  }
+  if (work && minutes > work.end && minutes <= work.end + 90) return '帰宅後';
+  if (minutes >= 18 * 60 && minutes < 20 * 60) return '夕食後';
+  if (minutes >= 20 * 60) return '夜';
+  if (minutes < 12 * 60) return '午前';
+  return '午後';
+}
+function generateSchedule(count, date = new Date()) {
   const safeCount = clampGoal(count);
-  if (safeCount === 10) return DEFAULT_SCHEDULE.map((item) => ({ ...item }));
-  const start = 8 * 60 + 30;
-  const end = 21 * 60 + 30;
-  if (safeCount === 1) return [{ time: '08:30', category: '朝食' }];
-  const categories = ['朝食', '午前', '午前', '作業所B休憩', '昼食後', '午後', '午後', '帰宅後', '夕食後', '夜', '夜'];
-  return Array.from({ length: safeCount }, (_, index) => {
-    const minutes = Math.round((start + (end - start) * index / (safeCount - 1)) / 30) * 30;
-    const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
-    const minute = String(minutes % 60).padStart(2, '0');
-    const sourceIndex = Math.round(index * (categories.length - 1) / (safeCount - 1));
-    return { time: `${hour}:${minute}`, category: categories[sourceIndex] || 'その他' };
-  });
+  const wakeHour = Number(state?.settings?.wakeHour);
+  const sleepHour = Number(state?.settings?.sleepHour);
+  const hasTimes = Number.isFinite(wakeHour) && Number.isFinite(sleepHour);
+  const start = hasTimes ? wakeHour * 60 : 8 * 60;
+  let end = hasTimes ? sleepHour * 60 : 22 * 60;
+  if (end <= start) end += 24 * 60;
+  if (safeCount === 1) return [{ time: formatScheduleMinutes(start + 30), category: '朝食' }];
+  const work = getWorkWindowForDate(date);
+  const anchors = [start + 30, 12 * 60 + 30, 18 * 60 + 30, 20 * 60 + 30];
+  if (work) anchors.push(11 * 60, work.end >= 15 * 60 ? 14 * 60 : 12 * 60);
+  const values = new Set();
+  anchors.filter((value) => value > start && value < end).forEach((value) => values.add(Math.round(value / 30) * 30));
+  for (let index = 0; values.size < safeCount && index < safeCount * 12; index += 1) {
+    const value = Math.round((start + (end - start) * (index + 1) / (safeCount + 1)) / 30) * 30;
+    if (value > start && value < end) values.add(value);
+  }
+  const sorted = [...values].sort((a, b) => a - b).slice(0, safeCount);
+  while (sorted.length < safeCount) sorted.push(Math.round((start + (end - start) * (sorted.length + 1) / (safeCount + 1)) / 30) * 30);
+  return sorted.sort((a, b) => a - b).slice(0, safeCount).map((minutes) => ({ time: formatScheduleMinutes(minutes), category: scheduleCategoryForTime(minutes % (24 * 60), date) }));
 }
 function normalizeActualPackRemaining(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -1474,13 +1550,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, wakeHour: null, sleepHour: null, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1494,6 +1570,31 @@ function hasBasicTobaccoData() {
   return state.settings.packPrice > 0 && state.settings.packSize > 0 && state.settings.baselineCigarettes > 0;
 }
 
+function renderTimeChoices() {
+  const make = (values, selected, type) => values.map((value) => `<button type="button" class="time-choice ${selected === value ? 'active' : ''}" data-time-type="${type}" data-time-value="${value}" aria-pressed="${selected === value}">${value}</button>`).join('');
+  wakeHourChoices.innerHTML = make([6, 7, 8, 9, 10], state.settings.wakeHour, 'wakeHour');
+  sleepHourChoices.innerHTML = make([20, 21, 22, 23, 24], state.settings.sleepHour, 'sleepHour');
+  const ready = hasTimeSettings();
+  timeSettingsCard.classList.toggle('required', !ready);
+  timeSettingsStatus.textContent = ready ? `起床 ${state.settings.wakeHour}:00 ／ 就寝 ${state.settings.sleepHour}:00。変更すると目安時刻を自動更新します。` : '最初に起床時間と就寝時間を選択してください。選択するまでホーム画面には戻れません。';
+}
+function forceTimeSettings() {
+  const settingsView = document.getElementById('singleSettingsView');
+  const appView = document.querySelector('main.app-shell:not(.subpage-shell)');
+  appView.style.display = 'none'; settingsView.classList.add('active');
+  history.replaceState(null, '', '#settings');
+  renderTimeChoices();
+  setTimeout(() => timeSettingsCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+}
+function saveTimeSetting(type, value) {
+  state.settings[type] = Number(value);
+  if (hasTimeSettings()) {
+    state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
+    state.settings.schedule.generatedDate = dateKey();
+    saveState(); renderTimeChoices(); render();
+    showToast('起床・就寝時間を保存し、目安を更新しました');
+  } else { renderTimeChoices(); }
+}
 function openInitialSetup() {
   setupPackPrice.value = state.settings.packPrice || '';
   setupPackSize.value = state.settings.packSize || '';
@@ -1517,7 +1618,7 @@ function saveInitialSettings() {
   saveState();
   setupModal.hidden = true;
   render();
-  showToast('たばこの基本データを保存しました');
+  showToast('たばこの基本データを保存しました'); if (!hasTimeSettings()) forceTimeSettings();
 }
 
 function planGoalFor(key) {
@@ -1935,7 +2036,8 @@ function applyLinkedScheduleCount(count) {
   state.settings.goal = linkedCount;
   today.goal = linkedCount;
   state.settings.schedule.count = linkedCount;
-  state.settings.schedule.items = generateSchedule(linkedCount);
+  state.settings.schedule.items = generateSchedule(linkedCount, new Date());
+  state.settings.schedule.generatedDate = dateKey();
   saveState();
   render();
   showToast(`目標と目安スケジュールを${linkedCount}本に変更しました`);
@@ -3002,15 +3104,17 @@ blockGame.addEventListener('touchend', (event) => {
   else if (Math.abs(dx) < 18 && Math.abs(dy) < 18) { event.preventDefault(); rotatePiece(); }
 }, { passive: false });
 paceToggle.addEventListener('click', () => {
+  if (!hasTimeSettings()) { forceTimeSettings(); return; }
   const opening = paceBody.hidden;
   paceBody.hidden = !opening;
   paceToggle.setAttribute('aria-expanded', String(opening));
   paceToggle.textContent = opening ? '閉じる' : '開く';
 });
-document.getElementById('saveActualPackRemaining').addEventListener('click', saveActualPackPace);
+document.getElementById('saveActualPackRemaining').addEventListener('click', () => { if (!hasTimeSettings()) return forceTimeSettings(); saveActualPackPace(); });
 actualPackRemaining.addEventListener('input', (event) => { const value = normalizeActualPackRemaining(event.target.value); paceHeading.textContent = `実際の残り${value === null ? '未設定' : `${value}本`}`; });
 actualPackRemaining.addEventListener('keydown', (event) => { if (event.key === 'Enter') saveActualPackPace(); });
 scheduleToggle.addEventListener('click', () => {
+  if (!hasTimeSettings()) { forceTimeSettings(); return; }
   const opening = scheduleBody.hidden;
   scheduleBody.hidden = !opening;
   scheduleToggle.setAttribute('aria-expanded', String(opening));
@@ -3048,10 +3152,16 @@ scheduleCategoryList.addEventListener('click', (event) => {
   }
 });
 
+[wakeHourChoices, sleepHourChoices].forEach((container) => container.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-time-type]');
+  if (button) saveTimeSetting(button.dataset.timeType, button.dataset.timeValue);
+}));
+
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); renderSchedule(); renderActualPackPace(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
 render();
 if (!hasBasicTobaccoData()) openInitialSetup();
+else if (!hasTimeSettings()) forceTimeSettings();
 else openHashDestination();
 
 
@@ -3071,13 +3181,16 @@ const previewGoal = $('#previewGoal');
 const planStart = $('#planStart');
 const planTarget = $('#planTarget');
 const planWeeks = $('#planWeeks');
+const wakeHourChoices = $('#wakeHourChoices');
+const sleepHourChoices = $('#sleepHourChoices');
 
 function clamp(value, fallback, max, min = 0) { const number = Number(value); if (!Number.isFinite(number)) return fallback; return Math.min(max, Math.max(min, Math.round(number))); }
 function dateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
 function readState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { ...saved, settings: { ...saved.settings, ...DEFAULTS, packPrice: clamp(saved.settings?.packPrice, 0, 100000), packSize: clamp(saved.settings?.packSize, 20, 100, 1), baselineCigarettes: clamp(saved.settings?.baselineCigarettes, 20, 100, 1), plan: saved.settings?.plan || { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: saved.days && typeof saved.days === 'object' ? saved.days : {} }; } catch { return { settings: { ...DEFAULTS, plan: { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: {} }; } }
 let state = readState();
 function yen(value) { return `${Math.round(value).toLocaleString('ja-JP')}円`; }
-function render() { const settings = state.settings; packPrice.value = settings.packPrice || ''; packSize.value = settings.packSize; baselineCigarettes.value = settings.baselineCigarettes; planStart.value = settings.plan.start; planTarget.value = settings.plan.target; planWeeks.value = settings.plan.weeks; if (!settings.packPrice || !settings.packSize) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; } const unit = settings.packPrice / settings.packSize; previewUnit.textContent = yen(unit); previewBaseline.textContent = yen(unit * settings.baselineCigarettes); previewGoal.textContent = yen(Math.max(0, settings.baselineCigarettes - 10) * unit) + '節約'; }
+function renderTimeButtons() { const settings = state.settings; const make = (values, selected, type) => values.map((value) => `<button type=\"button\" class=\"time-choice ${selected === value ? 'active' : ''}\" data-time-type=\"${type}\" data-time-value=\"${value}\" aria-pressed=\"${selected === value}\">${value}</button>`).join(''); wakeHourChoices.innerHTML = make([6,7,8,9,10], settings.wakeHour, 'wakeHour'); sleepHourChoices.innerHTML = make([20,21,22,23,24], settings.sleepHour, 'sleepHour'); }
+function render() { const settings = state.settings; renderTimeButtons(); packPrice.value = settings.packPrice || ''; packSize.value = settings.packSize; baselineCigarettes.value = settings.baselineCigarettes; planStart.value = settings.plan.start; planTarget.value = settings.plan.target; planWeeks.value = settings.plan.weeks; if (!settings.packPrice || !settings.packSize) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; } const unit = settings.packPrice / settings.packSize; previewUnit.textContent = yen(unit); previewBaseline.textContent = yen(unit * settings.baselineCigarettes); previewGoal.textContent = yen(Math.max(0, settings.baselineCigarettes - 10) * unit) + '節約'; }
 function readMoneyFields() { state.settings.packPrice = clamp(packPrice.value, 0, 100000); state.settings.packSize = clamp(packSize.value, 20, 100, 1); state.settings.baselineCigarettes = clamp(baselineCigarettes.value, 20, 100, 1); }
 function save() { readMoneyFields(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); status.textContent = '保存しました。トップ画面の節約メモに反映されます。'; }
 function download(name, content, type) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 500); }
