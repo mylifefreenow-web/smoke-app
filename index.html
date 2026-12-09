@@ -49,8 +49,8 @@ button { font: inherit; }
 .app-shell { width: min(100%, 540px); margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 22px calc(108px + env(safe-area-inset-bottom)); }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 4px 0 20px; }
 .kicker, .eyebrow { margin: 0; color: #54796d; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.4; letter-spacing: .11em; font-weight: 800; }
-h1 { margin: 2px 0 0; color: var(--deep); font-family: ui-rounded, 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold', 'Noto Sans JP', sans-serif; font-size: 25px; font-weight: 800; letter-spacing: .02em; line-height: 1.2; }
-.app-version { display: inline-block; margin-top: 5px; padding: 3px 7px; border-radius: 999px; color: #71847b; background: #e9eee8; font: 700 11px 'DM Sans', sans-serif; letter-spacing: .04em; }
+h1 { margin: 0; color: #163a31; font-family: ui-rounded, 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold', 'Noto Sans JP', sans-serif; font-size: 27px; font-weight: 900; letter-spacing: .01em; line-height: 1.08; }
+.app-version { display: inline-block; margin-top: 2px; padding: 2px 7px; border-radius: 999px; color: #5d7169; background: #e9eee8; font: 700 11px/1.25 'DM Sans', sans-serif; letter-spacing: .04em; }
 .icon-button { margin-left: auto; border: 0; width: 38px; height: 38px; border-radius: 14px; color: var(--deep); background: rgba(255,255,255,.7); font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(35,61,51,.07); }
 .date-strip { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
 .date-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 5px rgba(230,150,121,.16); }
@@ -79,7 +79,7 @@ h1 { margin: 2px 0 0; color: var(--deep); font-family: ui-rounded, 'Hiragino Mar
 .smoke-clock-card { margin-top: 14px; padding: 16px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: linear-gradient(145deg, #edf5ed, #fffaf0); }
 .smoke-clock-card .section-heading { margin-bottom: 7px; }
 .smoke-clock-elapsed { display: block; color: var(--deep); font: 800 17px/1.55 'DM Sans', 'Noto Sans JP', sans-serif; letter-spacing: 0; }
-.smoke-clock-message { margin: 4px 0 11px; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+.smoke-clock-message { margin: 4px 0 11px; color: var(--ink-soft); font-size: 13px; line-height: 1.7; white-space: pre-line; }
 .smoke-clock-track { height: 12px; overflow: hidden; border-radius: 99px; background: #dfe9df; box-shadow: inset 0 1px 2px rgba(40,72,64,.1); }
 .smoke-clock-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9fc7ad, #e4b978); transition: width .3s ease; }
 .smoke-clock-scale { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; color: #6d837a; font-size: 12px; }
@@ -458,7 +458,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .idea-row small { color: #7f9189; font-size: 11px; }
 .idea-row b { color: #8a6432; font-size: 11px; text-align: right; }
 .craving-card { margin-top: 19px; padding: 16px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.54); }
-.craving-lead { margin: -2px 0 9px; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
+.craving-lead { margin: -2px 0 9px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
 .craving-button { margin-top: 8px; }
 .analysis-section { margin-top: 28px; }
 .analysis-card { padding: 15px 14px 13px; border: 1px solid rgba(217,224,216,.85); border-radius: 19px; background: rgba(255,255,255,.54); }
@@ -595,13 +595,29 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .single-page-panel{display:none}
 .single-page-panel.active{display:block}
 #singleAppView.active{display:block}
+
+/* 読みやすさ優先の補助文字サイズ */
+.tiny-note, .history-count { font-size: 13px; }
+.date-strip, .goal-control { font-size: 13px; }
+.data-shortcuts button, .collapse-toggle, .period-tab { font-size: 13px; }
+.empty-state, .footer-note, .rights-note, .schedule-summary, .schedule-manager, .schedule-help { font-size: 13px; }
+.chart-summary, .bar-column > span, .chart-bars.month .bar-column > span, .weekday-row, .calendar-legend { font-size: 12px; }
+.craving-insight-main, .craving-insight-detail, .craving-insight-interval, .craving-options button { font-size: 13px; }
+.urge-labels, .urge-labels small, .urge-disclaimer { font-size: 12px; }
+.simple-game-picker > p, .simple-game-choice, .simple-game-top, .simple-game-top button, .simple-game-instruction { font-size: 13px; }
+.othello-order-choice, .othello-order-choice button, .othello-level-choice, .othello-level-choice button { font-size: 13px; }
+.game-score, .score-note, .spending-note, .reward-note, .personal-stats-note, .ideas-note { font-size: 13px; }
+.spending-grid span, .spending-grid small, .reward-progress-values, .personal-stat span, .personal-stat small, .idea-row small, .idea-row b { font-size: 12px; }
+.context-modal-lead, .context-heading, .context-heading small, .context-edit-notice, .context-empty, .context-help { font-size: 13px; }
+.schedule-controls label, .schedule-controls select, .schedule-actions button, .schedule-category-add button, .schedule-category-row, .schedule-category-edit { font-size: 13px; }
+.pace-body-note, .pace-save, .settings-status, .small-note { font-size: 13px !important; }
 </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.21.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.22.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -809,7 +825,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         </div>
         <span class="tiny-note" id="cravingSummary">我慢できた回数 0</span>
       </div>
-      <p class="craving-lead">吸いたい波を記録して、タイマーとゲームで少しだけ間を置きます。</p>
+      <p class="craving-lead">タイマーとゲームで少しだけ間を置きます。</p>
       <button class="primary-button craving-button" id="cravingButton">吸いたい</button>
     </section>
 
@@ -1609,7 +1625,7 @@ function renderSmokeClock() {
   const remainingLabel = formatDuration(remaining);
   smokeClockElapsed.textContent = hours ? `${hours}時間${minutes ? `${minutes}分` : ''}` : `${minutes}分`;
   smokeClockDay.textContent = `${day}日目`;
-  smokeClockMessage.textContent = day <= 3 ? `最初の3日間チャレンジ：${day}日目。まずはこの24時間を積み重ねよう。` : `${day}日目。24時間ごとの積み重ねを続けています。`;
+  smokeClockMessage.textContent = day <= 3 ? `最初の3日間チャレンジ：${day}日目！\nまずはこの24時間を積み重ねよう。` : `${day}日目。24時間ごとの積み重ねを続けています。`;
   smokeClockBar.style.width = `${Math.min(100, Math.round((withinDay / 1440) * 100))}%`;
   smokeClockNext.textContent = `24時間まであと${remainingLabel}`;
 }
