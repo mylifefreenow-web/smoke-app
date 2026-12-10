@@ -296,13 +296,13 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .simple-game-choice { cursor: pointer; }
 .arcade-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; }
 .arcade-options[hidden] { display: none !important; }
-.arcade-option { min-width: 74px; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; color: var(--deep); font-weight: 800; }
+.arcade-option { min-width: 110px; min-height: 56px; padding: 10px 14px; border: 2px solid #f0c56e; border-radius: 14px; background: #fff1bd; color: #17352f; font-size: 17px; font-weight: 900; box-shadow: 0 4px 0 #b88638; cursor: pointer; }
 .arcade-option:active { transform: scale(.97); }
 .game-resource { margin: 6px 0; color: var(--deep); font-size: 14px; font-weight: 800; text-align: center; }
 .simple-game-shell { width: min(82vw, 310px); margin: 8px auto; }
-.simple-game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--deep); font-size: 11px; font-weight: 800; }
-.simple-game-top button { border: 1px solid #e2c5ba; border-radius: 8px; padding: 5px 8px; color: #9b5f4d; background: #fff2ed; font-size: 11px; font-weight: 800; }
-.simple-game-instruction { margin: 4px 0; color: var(--ink-soft); font-size: 11px; }
+.simple-game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--deep); font-size: 15px; font-weight: 900; }
+.simple-game-top button { border: 2px solid #e2b2a1; border-radius: 10px; padding: 8px 11px; color: #7c4030; background: #fff0e9; font-size: 14px; font-weight: 900; cursor: pointer; }
+.simple-game-instruction { margin: 7px 0; color: var(--ink-soft); font-size: 15px; font-weight: 800; line-height: 1.45; }
 .color-swatch { display: inline-block; width: 12px; height: 12px; margin: 0 3px; border-radius: 50%; vertical-align: -2px; }
 .simple-game-board { position: relative; height: min(46vh, 250px); min-height: 180px; overflow: hidden; border-radius: 18px; background: linear-gradient(145deg, #e9f0e8, #f9f1df); box-shadow: inset 0 0 0 1px rgba(217,224,216,.85); }
 .simple-target { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 72px; height: 72px; border: 0; border-radius: 50%; color: #fffdf7; background: var(--coral); box-shadow: 0 7px 15px rgba(180,102,74,.25); transform: translate(-50%, -50%); font-size: 12px; font-weight: 800; }
@@ -334,6 +334,24 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .othello-cell.white::after { background: #fff8e9; box-shadow: inset -3px -3px 4px rgba(0,0,0,.12), 2px 3px 4px rgba(0,0,0,.18); transform: scale(1); }
 .othello-cell.legal::before { content: ''; position: absolute; inset: 39%; border-radius: 50%; background: rgba(255,244,185,.85); }
 .simple-game-message { min-height: 24px; margin: 6px 0 0; color: #8a6432; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.arcade-visual { display: grid; place-items: center; min-height: 128px; margin: 12px; padding: 12px; border: 2px solid #3e7567; border-radius: 16px; color: #fffdf7; background: #17352f; overflow: hidden; }
+.arcade-visual[hidden] { display: none; }
+.simple-game-shell[data-mode="matchstick"] .simple-game-board, .simple-game-shell[data-mode="baba"] .simple-game-board, .simple-game-shell[data-mode="blackjack"] .simple-game-board, .simple-game-shell[data-mode="pachinko"] .simple-game-board, .simple-game-shell[data-mode="slot"] .simple-game-board { height: auto; min-height: 300px; overflow: visible; display: flex; flex-direction: column; background: #102b27; box-shadow: inset 0 0 0 2px #35675d; }
+.simple-game-shell[data-mode="matchstick"] .color-options, .simple-game-shell[data-mode="baba"] .color-options, .simple-game-shell[data-mode="blackjack"] .color-options, .simple-game-shell[data-mode="pachinko"] .color-options, .simple-game-shell[data-mode="slot"] .color-options { position: static; inset: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px; }
+.simple-game-shell[data-mode="matchstick"] .simple-game-instruction, .simple-game-shell[data-mode="baba"] .simple-game-instruction, .simple-game-shell[data-mode="blackjack"] .simple-game-instruction, .simple-game-shell[data-mode="pachinko"] .simple-game-instruction, .simple-game-shell[data-mode="slot"] .simple-game-instruction { color: #17352f; }
+.arcade-match-figure { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 16px; border-radius: 12px; background: #28584e; }
+.arcade-match-stick { display: block; width: 11px; height: 76px; border-radius: 8px; background: linear-gradient(90deg, #f3c56d 0 68%, #c9824d 69%); transform: rotate(45deg); box-shadow: 1px 2px 0 #0c201d; }
+.arcade-match-stick:nth-child(2n) { transform: rotate(-45deg); }
+.arcade-cards { display: flex; gap: 9px; align-items: center; }
+.arcade-card { display: grid; place-items: center; width: 62px; height: 86px; border: 3px solid #f8e9c8; border-radius: 9px; color: #b73545; background: #fffdf7; box-shadow: 3px 4px 0 rgba(0,0,0,.22); font: 900 23px/1 'DM Sans', sans-serif; }
+.arcade-card.back { color: #fffdf7; background: repeating-linear-gradient(45deg, #c45155 0 5px, #8e2f43 5px 10px); }
+.arcade-blackjack-table { display: flex; gap: 14px; align-items: center; }
+.arcade-blackjack-table .arcade-card { color: #17352f; }
+.arcade-pachinko { position: relative; width: 190px; height: 122px; border: 7px solid #e0ae54; border-radius: 18px 18px 30px 30px; background: radial-gradient(circle at 20% 25%, #e8c46e 0 3px, transparent 4px), radial-gradient(circle at 55% 42%, #e8c46e 0 3px, transparent 4px), radial-gradient(circle at 78% 67%, #e8c46e 0 3px, transparent 4px), #255b50; background-size: 42px 35px; }
+.arcade-pachinko::after { content: '●  ●  ●'; position: absolute; left: 20px; right: 20px; bottom: 8px; padding: 5px; border-radius: 8px; color: #17352f; background: #f5d37e; letter-spacing: 7px; text-align: center; }
+.arcade-slot { display: flex; gap: 8px; padding: 13px; border: 5px solid #e0ae54; border-radius: 14px; background: #ad4651; box-shadow: 0 7px 0 #672d3b; }
+.arcade-reel { display: grid; place-items: center; width: 60px; height: 76px; border: 3px solid #17352f; border-radius: 8px; color: #17352f; background: #fffdf7; font-size: 23px; font-weight: 900; }
+.simple-game-shell[data-mode="matchstick"] .arcade-visual, .simple-game-shell[data-mode="baba"] .arcade-visual, .simple-game-shell[data-mode="blackjack"] .arcade-visual, .simple-game-shell[data-mode="pachinko"] .arcade-visual, .simple-game-shell[data-mode="slot"] .arcade-visual { flex: 0 0 auto; }
 .othello-order-choice { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 7px 0 5px; color: var(--ink-soft); font-size: 12px; }
 .othello-order-choice button { border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; color: var(--deep); background: #fffdf7; font-size: 12px; font-weight: 800; }
 .othello-order-choice button.selected { border-color: var(--gold); background: var(--gold-soft); }
@@ -660,13 +678,20 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .context-modal-lead, .context-heading, .context-heading small, .context-edit-notice, .context-empty, .context-help { font-size: 13px; }
 .schedule-controls label, .schedule-controls select, .schedule-actions button, .schedule-category-add button, .schedule-category-row, .schedule-category-edit { font-size: 13px; }
 .pace-body-note, .pace-save, .settings-status, .small-note { font-size: 13px !important; }
+.simple-game-picker > p { margin-bottom: 9px; font-size: 16px !important; }
+.simple-game-choice { min-height: 44px; padding: 9px 13px; font-size: 15px !important; }
+.simple-game-top, .simple-game-top button, .simple-game-instruction { font-size: 15px !important; }
+.simple-game-top button { min-height: 44px; }
+.simple-game-message { font-size: 19px; }
+.game-resource { font-size: 17px; }
+.othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.31.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.31.1</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -1088,6 +1113,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <p class="simple-game-instruction" id="simpleGameInstruction">あなたは黒。黄色い印のマスに置いてください</p>
         <div class="simple-game-board" id="simpleGameBoard">
           <button type="button" class="simple-target" id="simpleTarget">TAP</button>
+          <div class="arcade-visual" id="arcadeVisual" hidden aria-label="ゲームのイメージ"></div>
           <div class="color-options" id="colorOptions" hidden></div>
           <div class="othello-board" id="othelloBoard" hidden></div>
         </div>
@@ -1449,6 +1475,7 @@ const simpleGameTitle = $('#simpleGameTitle');
 const simpleGameScoreLabel = $('#simpleGameScore');
 const simpleGameInstruction = $('#simpleGameInstruction');
 const simpleGameBoard = $('#simpleGameBoard');
+const arcadeVisual = $('#arcadeVisual');
 const gameResource = $('#gameResource');
 const othelloOrderChoice = $('#othelloOrderChoice');
 const othelloStats = $('#othelloStats');
@@ -2764,12 +2791,12 @@ function resetArcadeRound(mode) {
 }
 function renderArcadeGame() {
   const mode = simpleGameMode; const config = simpleGames[mode]; const profile = arcadeProfile(mode);
-  simpleGameShell.dataset.mode = mode; simpleGameTitle.textContent = config.title; simpleGameInstruction.textContent = config.instruction; simpleTarget.hidden = true; othelloBoardElement.hidden = true; colorOptions.hidden = false; gameResource.hidden = !['pachinko', 'slot'].includes(mode); othelloOrderChoice.hidden = true; simpleGameScoreLabel.textContent = `Lv${profile.level} ・ ${profile.wins}連勝中`; renderArcadeStats(mode);
-  if (mode === 'matchstick') { simpleGameInstruction.textContent = `${arcadeRound.shape}を${arcadeRound.correct}本で作る。正しい答えを選択`; colorOptions.innerHTML = [arcadeRound.correct - 1, arcadeRound.correct, arcadeRound.correct + 1, arcadeRound.correct + 2].map((n) => `<button type="button" class="arcade-option" data-arcade-action="matchstick" data-value="${n}">${n}本</button>`).join(''); }
-  if (mode === 'baba') { simpleGameInstruction.textContent = 'ババではないカードを引けたら勝ち'; colorOptions.innerHTML = arcadeRound.cards.map((card, index) => `<button type="button" class="arcade-option" data-arcade-action="baba" data-value="${index}">${card}</button>`).join(''); }
-  if (mode === 'blackjack') { const total = arcadeRound.player.reduce((a, b) => a + b, 0); simpleGameInstruction.textContent = `あなた：${arcadeRound.player.join(' ＋ ')} ＝ ${total} ／ ディーラー：${arcadeRound.dealer[0]}＋？`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="blackjack-hit">ヒット</button><button type="button" class="arcade-option" data-arcade-action="blackjack-stand">スタンド</button>'; }
-  if (mode === 'pachinko') { gameResource.textContent = `残り玉：${profile.resource}玉`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="pachinko-shot">玉を打つ</button><button type="button" class="arcade-option" data-arcade-action="pachinko-add">玉を追加＋20</button>'; }
-  if (mode === 'slot') { gameResource.textContent = `残りメダル：${profile.resource}枚`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="slot-spin">スロットを回す</button><button type="button" class="arcade-option" data-arcade-action="slot-add">メダルを追加＋20</button>'; }
+  simpleGameShell.dataset.mode = mode; simpleGameTitle.textContent = config.title; simpleGameInstruction.textContent = config.instruction; simpleTarget.hidden = true; othelloBoardElement.hidden = true; colorOptions.hidden = false; arcadeVisual.hidden = false; gameResource.hidden = !['pachinko', 'slot'].includes(mode); othelloOrderChoice.hidden = true; simpleGameScoreLabel.textContent = `Lv${profile.level} ・ ${profile.wins}連勝中`; renderArcadeStats(mode);
+  if (mode === 'matchstick') { simpleGameInstruction.textContent = `${arcadeRound.shape}を${arcadeRound.correct}本で作る。正しい本数を選択`; arcadeVisual.innerHTML = `<div class="arcade-match-figure" aria-label="マッチ棒で作った${arcadeRound.shape}">${Array.from({ length: arcadeRound.correct }, () => '<i class="arcade-match-stick"></i>').join('')}</div>`; colorOptions.innerHTML = [arcadeRound.correct - 1, arcadeRound.correct, arcadeRound.correct + 1, arcadeRound.correct + 2].map((n) => `<button type="button" class="arcade-option" data-arcade-action="matchstick" data-value="${n}">${n}本</button>`).join(''); }
+  if (mode === 'baba') { simpleGameInstruction.textContent = 'カードを1枚選んで引きます。ババを避けよう'; arcadeVisual.innerHTML = `<div class="arcade-cards" aria-label="トランプのカード"><span class="arcade-card back">?</span><span class="arcade-card back">?</span><span class="arcade-card back">?</span><span class="arcade-card back">?</span></div>`; colorOptions.innerHTML = arcadeRound.cards.map((card, index) => `<button type="button" class="arcade-option" data-arcade-action="baba" data-value="${index}">カード${index + 1}</button>`).join(''); }
+  if (mode === 'blackjack') { const total = arcadeRound.player.reduce((a, b) => a + b, 0); simpleGameInstruction.textContent = `あなた：${total}点。21に近づけてスタンド`; arcadeVisual.innerHTML = `<div class="arcade-blackjack-table" aria-label="ブラックジャックのトランプ"><span class="arcade-card">${arcadeRound.player[0]}</span><span class="arcade-card">${arcadeRound.player[1]}</span><span class="arcade-card back">?</span></div>`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="blackjack-hit">ヒット</button><button type="button" class="arcade-option" data-arcade-action="blackjack-stand">スタンド</button>'; }
+  if (mode === 'pachinko') { gameResource.textContent = `残り玉：${profile.resource}玉`; arcadeVisual.innerHTML = '<div class="arcade-pachinko" aria-label="パチンコ台のイラスト"></div>'; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="pachinko-shot">玉を打つ</button><button type="button" class="arcade-option" data-arcade-action="pachinko-add">玉を追加＋20</button>'; }
+  if (mode === 'slot') { gameResource.textContent = `残りメダル：${profile.resource}枚`; arcadeVisual.innerHTML = '<div class="arcade-slot" aria-label="スロット台のイラスト"><span class="arcade-reel">7</span><span class="arcade-reel">★</span><span class="arcade-reel">BAR</span></div>'; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="slot-spin">スロットを回す</button><button type="button" class="arcade-option" data-arcade-action="slot-add">メダルを追加＋20</button>'; }
 }
 
 function updateSimpleLevel() {
@@ -2787,6 +2814,7 @@ function renderSimpleGame() {
   simpleGameScoreLabel.textContent = `スコア ${simpleGameScore} ・ LEVEL ${simpleGameLevel}`;
   if (isArcadeMode()) { renderArcadeGame(); return; }
   colorOptions.hidden = simpleGameMode !== 'shape';
+  arcadeVisual.hidden = true;
   othelloBoardElement.hidden = simpleGameMode !== 'othello';
   simpleTarget.hidden = simpleGameMode === 'shape' || simpleGameMode === 'othello';
   simpleTarget.classList.toggle('balloon', simpleGameMode === 'balloon');
@@ -3069,7 +3097,7 @@ function handleArcadeAction(action, value) {
   const profile = arcadeProfile();
   if (action === 'matchstick') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? '図形が完成しました' : `正解は${arcadeRound.correct}本でした`); return; }
   if (action === 'baba') { const card = arcadeRound.cards[Number(value)]; finishArcade(card === '🃏' ? 'loss' : 'win', card === '🃏' ? 'ババを引きました' : '勝ちました！', card === '🃏' ? '次のゲームでリトライできます' : `${card}を引きました`); return; }
-  if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('バースト。負けました', `合計${total}でした`, 'loss'); else renderArcadeGame(); return; }
+  if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('loss', 'バースト。負けました', `合計${total}でした`); else renderArcadeGame(); return; }
   if (action === 'blackjack-stand') { const player = arcadeRound.player.reduce((a, b) => a + b, 0); const dealer = arcadeRound.dealer[0] + 2 + Math.floor(Math.random() * 9); const result = player >= dealer ? 'win' : 'loss'; finishArcade(result === 'win' ? '勝ちました！' : '負けました', `あなた${player} ／ ディーラー${dealer}`, result); return; }
   if (action === 'pachinko-add' || action === 'slot-add') { const mode = simpleGameMode; state.gameStats.arcadeResources[mode] = (state.gameStats.arcadeResources[mode] || 0) + 20; saveState(); renderArcadeGame(); simpleGameMessage.textContent = mode === 'pachinko' ? '玉を20個追加しました' : 'メダルを20枚追加しました'; return; }
   if (action === 'pachinko-shot') { if (profile.resource <= 0) { simpleGameMessage.textContent = '玉がありません。追加ボタンで補充できます'; return; } state.gameStats.arcadeResources.pachinko = profile.resource - 1 + (Math.random() < .18 ? 3 : 0); const hit = Math.random() < (.22 + simpleGameLevel * .02); saveState(); renderArcadeGame(); simpleGameMessage.textContent = hit ? '入賞！玉が戻りました' : 'もう一度狙ってみましょう'; if (hit && Math.random() < .2) finishArcade('win', '大当たり！', 'win'); return; }
