@@ -633,7 +633,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.26.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.27.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -699,7 +699,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
             <option value="15:00">15:00まで</option>
           </select>
         </div>
-        <p class="workday-override-help" id="todayWorkHelp">変更がある日だけ選ぶと、今日の目安に反映されます。</p>
+        <p class="workday-override-help" id="todayWorkHelp">月・木は通常12:30まで。午後も仕事の日は14:00／15:00までから選べます。火・水・金は通常15:00までで、早退は14:00までです。</p>
       </div>
       <div id="scheduleBody" hidden>
         <p class="schedule-summary" id="scheduleSummary">目安は記録を責めるためではなく、次の1本までの間隔を見える化するためのものです。</p>
@@ -1995,9 +1995,7 @@ function scheduleTimeOptions(selected) {
 }
 function renderTodayWorkOverride() {
   if (!todayWorkMode || !todayWorkEnd) return;
-  const today = new Date();
-  const standardEnd = [1, 4].includes(today.getDay()) ? '14:00' : '15:00';
-  const override = state.settings.workOverrides?.[dateKey()] || { mode: 'default', end: standardEnd };
+  const override = state.settings.workOverrides?.[dateKey()] || { mode: 'default', end: '15:00' };
   todayWorkMode.value = override.mode;
   todayWorkEnd.value = override.end || '15:00';
   todayWorkEnd.hidden = override.mode !== 'afternoon';
@@ -2006,10 +2004,9 @@ function renderTodayWorkOverride() {
 function saveTodayWorkOverride() {
   const mode = todayWorkMode.value;
   const key = dateKey();
-  const standardEnd = [1, 4].includes(new Date().getDay()) ? '14:00' : '15:00';
   state.settings.workOverrides = normalizeWorkOverrides(state.settings.workOverrides);
   if (mode === 'default') delete state.settings.workOverrides[key];
-  else state.settings.workOverrides[key] = { mode, end: todayWorkEnd.value || standardEnd };
+  else state.settings.workOverrides[key] = { mode, end: todayWorkEnd.value || '15:00' };
   state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
   state.settings.schedule.generatedDate = key;
   saveState();
