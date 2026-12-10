@@ -375,6 +375,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .othello-result-actions { margin-top: 7px; padding: 9px 10px; border-radius: 13px; background: var(--gold-soft); }
 .othello-result-actions[hidden] { display: none; }
 .othello-result-actions p { margin: 0; color: var(--deep); font-size: 15px; font-weight: 800; line-height: 1.55; }
+.calculation-explanation { display: grid; gap: 5px; margin: 7px 0; padding: 10px 12px; border-radius: 11px; color: #41584e; background: #fffdf2; font-size: 15px; line-height: 1.55; }
+.calculation-explanation strong { color: var(--deep); font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 38px; margin-top: 7px; font-size: 11px; }
 .simple-retry-game[hidden] { display: none !important; }
 .abstinence-card { margin-top: 12px; padding: 16px; border: 1px solid #dce5dc; border-radius: 18px; background: linear-gradient(145deg, #f4f8f1, #fffaf0); box-shadow: 0 8px 22px rgba(61,83,64,.06); }
@@ -2813,6 +2815,24 @@ function makeCalculationRound(level) {
   if (operation === '÷') { b = 2 + Math.floor(Math.random() * 8); const quotient = 2 + Math.floor(Math.random() * (4 + difficulty)); a = b * quotient; correct = quotient; }
   return { problem: `${a} ${operation} ${b}`, correct, choices: calculationChoices(correct) };
 }
+function calculationExplanation(problem, answer) {
+  const [left, operation, right] = String(problem).split(' ');
+  const a = Number(left); const b = Number(right); const result = Number(answer);
+  let lines = [];
+  if (operation === '＋') {
+    if (b <= 10) { let current = a; lines = Array.from({ length: b }, () => { current += 1; return current; }); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}から1ずつ足します。<br>${a} → ${lines.join(' → ')}<br>${a}＋${b}＝${result}</span>`; }
+    const tens = Math.floor(b / 10) * 10; const ones = b % 10; const middle = a + tens;
+    return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}＋${tens}＝${middle}<br>${middle}＋${ones}＝${result}<br>${a}＋${b}＝${result}</span>`;
+  }
+  if (operation === '−') {
+    if (b <= 10) { let current = a; lines = Array.from({ length: b }, () => { current -= 1; return current; }); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}から1ずつ戻します。<br>${a} → ${lines.join(' → ')}<br>${a}−${b}＝${result}</span>`; }
+    const tens = Math.floor(b / 10) * 10; const ones = b % 10; const middle = a - tens;
+    return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}−${tens}＝${middle}<br>${middle}−${ones}＝${result}<br>${a}−${b}＝${result}</span>`;
+  }
+  if (operation === '×') { const terms = Array.from({ length: b }, () => a).join('＋'); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}を${b}回足します。<br>${terms}＝${result}</span>`; }
+  if (operation === '÷') { const multiples = Array.from({ length: result }, (_, index) => `${b}×${index + 1}＝${b * (index + 1)}`).join(' → '); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${multiples}<br>${b}×${result}＝${a}なので、答えは${result}</span>`; }
+  return `<span class="calculation-explanation"><strong>答え</strong>${result}</span>`;
+}
 function resetArcadeRound(mode) {
   arcadeRound = { finished: false };
   if (mode === 'calculation') {
@@ -3130,7 +3150,7 @@ function hitSimpleTarget(shape = '') {
 function handleArcadeAction(action, value) {
   if (!simpleGameActive || !isArcadeMode() || arcadeRound.finished) return;
   const profile = arcadeProfile();
-  if (action === 'calculation') { const selected = Number(value); const correct = selected === Number(arcadeRound.correct) && hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices); finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : `正解は${arcadeRound.correct}でした`); return; }
+  if (action === 'calculation') { const selected = Number(value); const correct = selected === Number(arcadeRound.correct) && hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices); finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : 'おしい！解き方を確認しよう', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : calculationExplanation(arcadeRound.problem, arcadeRound.correct)); return; }
   if (action === 'matchstick') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? '図形が完成しました' : `正解は${arcadeRound.correct}本でした`); return; }
   if (action === 'baba') { const card = arcadeRound.cards[Number(value)]; finishArcade(card === '🃏' ? 'loss' : 'win', card === '🃏' ? 'ババを引きました' : '勝ちました！', card === '🃏' ? '次のゲームでリトライできます' : `${card}を引きました`); return; }
   if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('loss', 'バースト。負けました', `合計${total}でした`); else renderArcadeGame(); return; }
