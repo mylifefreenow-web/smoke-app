@@ -697,7 +697,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.31.3</span>
+        <h1>smoke-app</h1><span class="app-version">v2.31.4</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -2786,20 +2786,38 @@ function recordArcadeResult(result, detail = '') {
   saveState(); renderArcadeStats(mode);
 }
 function finishArcade(result, message, detail = '') { if (arcadeRound.finished) return; arcadeRound.finished = true; recordArcadeResult(result, detail); simpleGameMessage.textContent = message; othelloResultSummary.innerHTML = `${detail ? `${detail}<br>` : ''}現在：Lv${arcadeProfile().level} ${othelloTitle(arcadeProfile().level)}<br>次のゲームに進みますか？`; othelloResultActions.hidden = false; }
+function calculationChoices(correct) {
+  const answer = Number(correct);
+  const candidates = [answer + 1, answer - 1, answer + 2, answer - 2, answer + 3, answer - 3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 20, 24];
+  const choices = [answer];
+  candidates.forEach((candidate) => {
+    if (choices.length < 4 && Number.isInteger(candidate) && candidate !== answer && !choices.includes(candidate)) choices.push(candidate);
+  });
+  while (choices.length < 4) {
+    const fallback = answer + choices.length + 10;
+    if (!choices.includes(fallback) && fallback !== answer) choices.push(fallback);
+  }
+  choices.sort(() => Math.random() - 0.5);
+  const correctCount = choices.filter((choice) => choice === answer).length;
+  if (correctCount !== 1 || choices.length !== 4) return [answer, answer + 1, answer - 1, answer + 2];
+  return choices;
+}
+function makeCalculationRound(level) {
+  const difficulty = Math.max(1, Number(level) || 1);
+  const operations = difficulty >= 3 ? ['＋', '−', '×', '÷'] : ['＋', '−'];
+  const operation = operations[Math.floor(Math.random() * operations.length)];
+  let a; let b; let correct;
+  if (operation === '＋') { a = 2 + Math.floor(Math.random() * (8 + difficulty * 2)); b = 2 + Math.floor(Math.random() * (8 + difficulty * 2)); correct = a + b; }
+  if (operation === '−') { b = 2 + Math.floor(Math.random() * (6 + difficulty)); a = b + 2 + Math.floor(Math.random() * (8 + difficulty * 2)); correct = a - b; }
+  if (operation === '×') { a = 2 + Math.floor(Math.random() * (4 + difficulty)); b = 2 + Math.floor(Math.random() * (4 + difficulty)); correct = a * b; }
+  if (operation === '÷') { b = 2 + Math.floor(Math.random() * 8); const quotient = 2 + Math.floor(Math.random() * (4 + difficulty)); a = b * quotient; correct = quotient; }
+  return { problem: `${a} ${operation} ${b}`, correct, choices: calculationChoices(correct) };
+}
 function resetArcadeRound(mode) {
   arcadeRound = { finished: false };
   if (mode === 'calculation') {
-    const level = Math.max(1, simpleGameLevel);
-    const a = 2 + Math.floor(Math.random() * (8 + level * 2));
-    const b = 2 + Math.floor(Math.random() * (8 + level * 2));
-    const multiply = level >= 3 && Math.random() < .35;
-    const correct = multiply ? a * b : a + b;
-    const symbol = multiply ? '×' : '＋';
-    const offsets = [0, -1, 2, 4, 1, 3, 5];
-    arcadeRound.problem = `${a} ${symbol} ${b}`;
-    arcadeRound.correct = correct;
-    arcadeRound.choices = [...new Set(offsets.map((offset) => Math.max(0, correct + offset)))].slice(0, 4);
-    arcadeRound.choices = arcadeRound.choices.sort(() => Math.random() - .5);
+    const round = makeCalculationRound(simpleGameLevel);
+    arcadeRound.problem = round.problem; arcadeRound.correct = round.correct; arcadeRound.choices = round.choices;
   }
   if (mode === 'matchstick') { const correct = Math.min(8, 3 + Math.floor(Math.random() * 4) + Math.floor((simpleGameLevel - 1) / 3)); arcadeRound.correct = correct; arcadeRound.shape = simpleGameLevel >= 4 ? '星' : simpleGameLevel >= 2 ? '四角' : '三角'; }
   if (mode === 'baba') { arcadeRound.cards = ['♠7', '♥3', '♦K', '🃏']; arcadeRound.cards.sort(() => Math.random() - .5); }
