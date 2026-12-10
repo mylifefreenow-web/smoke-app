@@ -354,6 +354,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .arcade-calculation-question { display: grid; gap: 8px; min-width: 230px; padding: 18px 24px; border: 3px solid #e0ae54; border-radius: 16px; color: #fffdf7; background: #28584e; text-align: center; }
 .arcade-calculation-question small { color: #f5d37e; font-size: 16px; font-weight: 900; }
 .arcade-calculation-question strong { font-size: 30px; letter-spacing: .04em; }
+.simple-game-shell[data-mode="calculation"] .arcade-option { min-height: 82px; font-size: 30px !important; line-height: 1; }
 .simple-game-shell[data-mode="calculation"] .simple-game-board, .simple-game-shell[data-mode="matchstick"] .simple-game-board, .simple-game-shell[data-mode="baba"] .simple-game-board, .simple-game-shell[data-mode="blackjack"] .simple-game-board, .simple-game-shell[data-mode="pachinko"] .simple-game-board, .simple-game-shell[data-mode="slot"] .simple-game-board { height: auto; min-height: 300px; overflow: visible; display: flex; flex-direction: column; background: #102b27; box-shadow: inset 0 0 0 2px #35675d; }
 .simple-game-shell[data-mode="calculation"] .color-options { position: static; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
 .simple-game-shell[data-mode="calculation"] .arcade-visual { flex: 0 0 auto; }
@@ -696,7 +697,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.31.2</span>
+        <h1>smoke-app</h1><span class="app-version">v2.31.3</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -1120,12 +1121,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         </div>
         <p class="game-resource" id="gameResource" hidden></p>
         <p class="simple-game-message" id="simpleGameMessage">タップしてスタート</p>
-        <div class="othello-stats" id="othelloStats" aria-live="polite"></div>
         <div class="othello-result-actions" id="othelloResultActions" hidden>
           <p id="othelloResultSummary"></p>
           <button type="button" class="primary-button" id="othelloNextGame">次のゲームへ</button>
           <button type="button" class="secondary-button" id="othelloQuitGame">やめる</button>
         </div>
+        <div class="othello-stats" id="othelloStats" aria-live="polite"></div>
         <button type="button" class="secondary-button simple-retry-game" id="simpleRetryGame" hidden>リトライ</button>
       </div>
       <div class="game-stage legacy-game-ui">
@@ -2784,7 +2785,7 @@ function recordArcadeResult(result, detail = '') {
   state.gameStats.arcadeResults = state.gameStats.arcadeResults.slice(-1000);
   saveState(); renderArcadeStats(mode);
 }
-function finishArcade(result, message, detail = '') { if (arcadeRound.finished) return; arcadeRound.finished = true; recordArcadeResult(result, detail); simpleGameMessage.textContent = message; othelloResultSummary.innerHTML = `${message}<br>${detail ? `${detail}<br>` : ''}現在：Lv${arcadeProfile().level} ${othelloTitle(arcadeProfile().level)}<br>次のゲームに進みますか？`; othelloResultActions.hidden = false; }
+function finishArcade(result, message, detail = '') { if (arcadeRound.finished) return; arcadeRound.finished = true; recordArcadeResult(result, detail); simpleGameMessage.textContent = message; othelloResultSummary.innerHTML = `${detail ? `${detail}<br>` : ''}現在：Lv${arcadeProfile().level} ${othelloTitle(arcadeProfile().level)}<br>次のゲームに進みますか？`; othelloResultActions.hidden = false; }
 function resetArcadeRound(mode) {
   arcadeRound = { finished: false };
   if (mode === 'calculation') {
@@ -2794,11 +2795,10 @@ function resetArcadeRound(mode) {
     const multiply = level >= 3 && Math.random() < .35;
     const correct = multiply ? a * b : a + b;
     const symbol = multiply ? '×' : '＋';
-    const offsets = [-3, -1, 2, 4];
+    const offsets = [0, -1, 2, 4, 1, 3, 5];
     arcadeRound.problem = `${a} ${symbol} ${b}`;
     arcadeRound.correct = correct;
-    arcadeRound.choices = [...new Set(offsets.map((offset) => Math.max(0, correct + offset)))];
-    while (arcadeRound.choices.length < 4) arcadeRound.choices.push(correct + arcadeRound.choices.length + 1);
+    arcadeRound.choices = [...new Set(offsets.map((offset) => Math.max(0, correct + offset)))].slice(0, 4);
     arcadeRound.choices = arcadeRound.choices.sort(() => Math.random() - .5);
   }
   if (mode === 'matchstick') { const correct = Math.min(8, 3 + Math.floor(Math.random() * 4) + Math.floor((simpleGameLevel - 1) / 3)); arcadeRound.correct = correct; arcadeRound.shape = simpleGameLevel >= 4 ? '星' : simpleGameLevel >= 2 ? '四角' : '三角'; }
