@@ -1096,6 +1096,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <p>ゲームを選択</p>
         <div>
           <button type="button" class="simple-game-choice selected" data-simple-game="othello">オセロ</button>
+          <button type="button" class="simple-game-choice" data-simple-game="calculation">計算早押し</button>
         </div>
       </div>
       <div class="othello-order-choice" id="othelloOrderChoice">
@@ -1291,7 +1292,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <section class="subpage-card">
       <p class="eyebrow">CRAVING BREAK</p>
       <h2>吸いたい時の5分</h2>
-      <p>ホーム画面の「吸いたい」を押すと、タイマーとオセロが始まります。レベル、勝敗、連勝、最高レベル、次のゲーム、リトライを表示します。ゲームの成績は禁煙の成否とは別に記録され、吸いたい波を少しやり過ごすために使います。</p>
+      <p>ホーム画面の「吸いたい」を押すと、タイマーとゲームが始まります。オセロと計算早押しから選べます。どちらもレベル、勝敗、連勝、最高レベル、次のゲーム、リトライを共通表示します。ゲームの成績は禁煙の成否とは別に記録され、吸いたい波を少しやり過ごすために使います。</p>
     </section>
 
     <section class="subpage-card">
@@ -2748,7 +2749,7 @@ const SHAPE_CHOICES = [
   { key: 'star', name: '星' }, { key: 'triangle', name: '三角' },
   { key: 'diamond', name: 'ひし形' }, { key: 'heart', name: 'ハート' }
 ];
-const ARCADE_MODES = [];
+const ARCADE_MODES = ['calculation'];
 let arcadeRound = {};
 function isArcadeMode(mode = simpleGameMode) { return ARCADE_MODES.includes(mode); }
 function arcadeProfile(mode = simpleGameMode) {
