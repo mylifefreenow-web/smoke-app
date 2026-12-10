@@ -293,6 +293,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .simple-game-picker > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; }
 .simple-game-choice { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; color: var(--ink-soft); background: #fff; font-size: 12px; font-weight: 800; }
 .simple-game-choice.selected { color: var(--deep); background: var(--gold-soft); border-color: #ead0a4; }
+.simple-game-choice { cursor: pointer; }
+.arcade-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; }
+.arcade-options[hidden] { display: none !important; }
+.arcade-option { min-width: 74px; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; color: var(--deep); font-weight: 800; }
+.arcade-option:active { transform: scale(.97); }
+.game-resource { margin: 6px 0; color: var(--deep); font-size: 14px; font-weight: 800; text-align: center; }
 .simple-game-shell { width: min(82vw, 310px); margin: 8px auto; }
 .simple-game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--deep); font-size: 11px; font-weight: 800; }
 .simple-game-top button { border: 1px solid #e2c5ba; border-radius: 8px; padding: 5px 8px; color: #9b5f4d; background: #fff2ed; font-size: 11px; font-weight: 800; }
@@ -660,7 +666,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.30.1</span>
+        <h1>smoke-app</h1><span class="app-version">v2.31.0</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -1055,8 +1061,16 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <div class="urge-labels"><span>1分<br><small>まだ強い</small></span><span>3分<br><small>少し落ち着く</small></span><span>5分<br><small>弱まり始める</small></span><span>10分<br><small>かなり落ち着く</small></span><span>15分<br><small>波を越えることも</small></span></div>
       </div>
       <p class="urge-disclaimer">一般的な目安です。感じ方には個人差があります。</p>
-      <div class="simple-game-picker" id="simpleGamePicker" aria-label="ゲームを選択" hidden>
-        <p>オセロ対戦</p>
+      <div class="simple-game-picker" id="simpleGamePicker" aria-label="ゲームを選択">
+        <p>ゲームを選択</p>
+        <div>
+          <button type="button" class="simple-game-choice selected" data-simple-game="othello">オセロ</button>
+          <button type="button" class="simple-game-choice" data-simple-game="matchstick">マッチ棒</button>
+          <button type="button" class="simple-game-choice" data-simple-game="baba">ババ抜き</button>
+          <button type="button" class="simple-game-choice" data-simple-game="blackjack">ブラックジャック</button>
+          <button type="button" class="simple-game-choice" data-simple-game="pachinko">パチンコ</button>
+          <button type="button" class="simple-game-choice" data-simple-game="slot">スロット</button>
+        </div>
       </div>
       <div class="othello-order-choice" id="othelloOrderChoice">
         <span>先手・後手</span>
@@ -1077,6 +1091,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
           <div class="color-options" id="colorOptions" hidden></div>
           <div class="othello-board" id="othelloBoard" hidden></div>
         </div>
+        <p class="game-resource" id="gameResource" hidden></p>
         <p class="simple-game-message" id="simpleGameMessage">タップしてスタート</p>
         <div class="othello-stats" id="othelloStats" aria-live="polite"></div>
         <div class="othello-result-actions" id="othelloResultActions" hidden>
@@ -1249,7 +1264,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <section class="subpage-card">
       <p class="eyebrow">CRAVING BREAK</p>
       <h2>吸いたい時の5分</h2>
-      <p>ホーム画面の「吸いたい」を押すと、3分・5分・10分のタイマーとオセロ対戦が始まります。あなたは黒、コンピューターは白です。8×8盤面の黄色い印が付いた合法手をタップすると、相手の石を挟んで反転できます。置ける場所がない場合はパスになり、最後に石が多い側が勝ちです。勝つと次の対戦が自動で始まり、負けるとGAME OVERとリトライボタンが表示されます。「我慢できた」または「やっぱり吸った」を選ぶと欲求ログに残ります。タイマーが終わるとゲームは停止します。これは禁煙の成否を判定するものではなく、吸いたい波と対処方法を見える化する機能です。</p>
+      <p>ホーム画面の「吸いたい」を押すと、タイマーとゲームが始まります。オセロ、マッチ棒、ババ抜き、ブラックジャック、パチンコ、スロットから選べます。全ゲームでレベル、勝敗、連勝、最高レベル、次のゲーム、リトライを共通表示します。パチンコの玉とスロットのメダルは禁煙補助用として追加でき、玉切れで遊べなくならない設計です。ゲームの成績は禁煙の成否とは別に記録され、吸いたい波を少しやり過ごすために使います。</p>
     </section>
 
     <section class="subpage-card">
@@ -1434,6 +1449,7 @@ const simpleGameTitle = $('#simpleGameTitle');
 const simpleGameScoreLabel = $('#simpleGameScore');
 const simpleGameInstruction = $('#simpleGameInstruction');
 const simpleGameBoard = $('#simpleGameBoard');
+const gameResource = $('#gameResource');
 const othelloOrderChoice = $('#othelloOrderChoice');
 const othelloStats = $('#othelloStats');
 const othelloLevelChoice = $('#othelloLevelChoice');
@@ -1677,7 +1693,12 @@ function normalizePurchaseHistory(value) {
 function normalizeGameStats(value) {
   const stats = value && typeof value === 'object' ? value : {};
   const results = Array.isArray(stats.othelloResults) ? stats.othelloResults : [];
-  return { othelloResults: results.filter((item) => item && ['win', 'loss', 'draw'].includes(item.result) && !Number.isNaN(new Date(item.timestamp).getTime())).map((item) => ({ ...item, perfect: Boolean(item.perfect), perfectAgainst: Boolean(item.perfectAgainst), levelAfter: clampLevel(item.levelAfter || 1) })).slice(-365), othelloLevel: clampLevel(stats.othelloLevel || 1), othelloWinStreak: Math.max(0, Number(stats.othelloWinStreak) || 0), othelloLossStreak: Math.max(0, Number(stats.othelloLossStreak) || 0) };
+  const arcadeResults = Array.isArray(stats.arcadeResults) ? stats.arcadeResults : [];
+  const arcadeLevels = stats.arcadeLevels && typeof stats.arcadeLevels === 'object' ? stats.arcadeLevels : {};
+  const arcadeWinStreaks = stats.arcadeWinStreaks && typeof stats.arcadeWinStreaks === 'object' ? stats.arcadeWinStreaks : {};
+  const arcadeLossStreaks = stats.arcadeLossStreaks && typeof stats.arcadeLossStreaks === 'object' ? stats.arcadeLossStreaks : {};
+  const arcadeResources = stats.arcadeResources && typeof stats.arcadeResources === 'object' ? stats.arcadeResources : {};
+  return { othelloResults: results.filter((item) => item && ['win', 'loss', 'draw'].includes(item.result) && !Number.isNaN(new Date(item.timestamp).getTime())).map((item) => ({ ...item, perfect: Boolean(item.perfect), perfectAgainst: Boolean(item.perfectAgainst), levelAfter: clampLevel(item.levelAfter || 1) })).slice(-365), othelloLevel: clampLevel(stats.othelloLevel || 1), othelloWinStreak: Math.max(0, Number(stats.othelloWinStreak) || 0), othelloLossStreak: Math.max(0, Number(stats.othelloLossStreak) || 0), arcadeResults: arcadeResults.filter((item) => item && item.game && ['win', 'loss', 'draw'].includes(item.result) && !Number.isNaN(new Date(item.timestamp).getTime())).slice(-1000), arcadeLevels: Object.fromEntries(Object.entries(arcadeLevels).map(([key, value]) => [key, clampLevel(value)])), arcadeWinStreaks: Object.fromEntries(Object.entries(arcadeWinStreaks).map(([key, value]) => [key, Math.max(0, Number(value) || 0)])), arcadeLossStreaks: Object.fromEntries(Object.entries(arcadeLossStreaks).map(([key, value]) => [key, Math.max(0, Number(value) || 0)])), arcadeResources: Object.fromEntries(Object.entries(arcadeResources).map(([key, value]) => [key, Math.max(0, Math.round(Number(value) || 0))])) };
 }
 
 function clampLevel(value) { return Math.min(10, Math.max(1, Math.round(Number(value) || 1))); }
@@ -2686,13 +2707,70 @@ const OTHELLO_DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 const simpleGames = {
   reaction: { title: '1タップ反射神経', instruction: '「TAP!」が出るまで待ってからタップ', target: '待って' },
   shape: { title: '同じ形タップ', instruction: '指定された形と同じ形をタップ', target: '' },
-  othello: { title: 'オセロ対戦', instruction: '8×8盤面で黒い石を置く', target: '' }
+  othello: { title: 'オセロ対戦', instruction: '8×8盤面で黒い石を置く', target: '' },
+  matchstick: { title: 'マッチ棒パズル', instruction: '指定された本数を動かして正しい図形にする', target: '' },
+  baba: { title: 'ババ抜き', instruction: 'カードを1枚引いて、最後にババを持たないようにする', target: '' },
+  blackjack: { title: 'ブラックジャック', instruction: '21に近づけて、コンピューターに勝つ', target: '' },
+  pachinko: { title: '禁煙パチンコ', instruction: '玉を打って入賞を目指す。玉はいつでも追加できます', target: '' },
+  slot: { title: '禁煙スロット', instruction: 'メダルを使って回し、絵柄をそろえる', target: '' }
 };
 const SHAPE_CHOICES = [
   { key: 'circle', name: '丸' }, { key: 'square', name: '四角' },
   { key: 'star', name: '星' }, { key: 'triangle', name: '三角' },
   { key: 'diamond', name: 'ひし形' }, { key: 'heart', name: 'ハート' }
 ];
+const ARCADE_MODES = ['matchstick', 'baba', 'blackjack', 'pachinko', 'slot'];
+let arcadeRound = {};
+function isArcadeMode(mode = simpleGameMode) { return ARCADE_MODES.includes(mode); }
+function arcadeProfile(mode = simpleGameMode) {
+  if (!state.gameStats.arcadeLevels) state.gameStats.arcadeLevels = {};
+  if (!state.gameStats.arcadeWinStreaks) state.gameStats.arcadeWinStreaks = {};
+  if (!state.gameStats.arcadeLossStreaks) state.gameStats.arcadeLossStreaks = {};
+  if (!state.gameStats.arcadeResources) state.gameStats.arcadeResources = {};
+  if (!state.gameStats.arcadeLevels[mode]) state.gameStats.arcadeLevels[mode] = 1;
+  if (['pachinko', 'slot'].includes(mode) && !state.gameStats.arcadeResources[mode]) state.gameStats.arcadeResources[mode] = 20;
+  return { level: clampLevel(state.gameStats.arcadeLevels[mode]), wins: state.gameStats.arcadeWinStreaks[mode] || 0, losses: state.gameStats.arcadeLossStreaks[mode] || 0, resource: state.gameStats.arcadeResources[mode] || 0 };
+}
+function arcadeResults(mode) { return (state.gameStats.arcadeResults || []).filter((item) => item.game === mode); }
+function renderArcadeStats(mode) {
+  const results = arcadeResults(mode);
+  const today = results.filter((item) => dateKey(new Date(item.timestamp)) === dateKey());
+  const weekStart = new Date(); weekStart.setHours(0, 0, 0, 0); weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+  const week = results.filter((item) => new Date(item.timestamp) >= weekStart);
+  const wins = (items) => items.filter((item) => item.result === 'win').length;
+  const losses = (items) => items.filter((item) => item.result === 'loss').length;
+  const best = Math.max(1, ...results.map((item) => item.levelAfter || 1));
+  const profile = arcadeProfile(mode);
+  othelloStats.innerHTML = `<div class="othello-stat-card current"><small>現在のレベル</small><strong>Lv${profile.level}</strong><span>${othelloTitle(profile.level)}</span></div><div class="othello-stat-card next"><small>次のレベルまで</small><strong>あと${Math.max(0, 2 - profile.wins)}連勝</strong><span>Lv${Math.min(10, profile.level + 1)}へ</span></div><div class="othello-stat-card"><small>最高レベル</small><span>今回　<strong>Lv${best}</strong></span><span>今日　<strong>Lv${Math.max(profile.level, Math.max(1, ...today.map((item) => item.levelAfter || 1)))}</strong></span></div><div class="othello-stat-card"><small>今日の戦績</small><strong>${wins(today)}勝　${losses(today)}敗</strong><span>${profile.wins}連勝中</span></div><div class="othello-stat-card"><small>今週の戦績</small><strong>${wins(week)}勝　${losses(week)}敗</strong><span>このゲームの記録</span></div>`;
+}
+function recordArcadeResult(result, detail = '') {
+  const mode = simpleGameMode;
+  const profile = arcadeProfile(mode);
+  if (result === 'win') { profile.wins += 1; profile.losses = 0; }
+  if (result === 'loss') { profile.losses += 1; profile.wins = 0; }
+  if (profile.wins >= 2) { profile.level = Math.min(10, profile.level + 1); profile.wins = 0; }
+  if (profile.losses >= 2) { profile.level = Math.max(1, profile.level - 1); profile.losses = 0; }
+  state.gameStats.arcadeLevels[mode] = profile.level; state.gameStats.arcadeWinStreaks[mode] = profile.wins; state.gameStats.arcadeLossStreaks[mode] = profile.losses;
+  state.gameStats.arcadeResults.push({ game: mode, result, detail, timestamp: new Date().toISOString(), levelAfter: profile.level });
+  state.gameStats.arcadeResults = state.gameStats.arcadeResults.slice(-1000);
+  saveState(); renderArcadeStats(mode);
+}
+function finishArcade(result, message, detail = '') { if (arcadeRound.finished) return; arcadeRound.finished = true; recordArcadeResult(result, detail); simpleGameMessage.textContent = message; othelloResultSummary.innerHTML = `${message}<br>${detail ? `${detail}<br>` : ''}現在：Lv${arcadeProfile().level} ${othelloTitle(arcadeProfile().level)}<br>次のゲームに進みますか？`; othelloResultActions.hidden = false; }
+function resetArcadeRound(mode) {
+  arcadeRound = { finished: false };
+  if (mode === 'matchstick') { const correct = Math.min(8, 3 + Math.floor(Math.random() * 4) + Math.floor((simpleGameLevel - 1) / 3)); arcadeRound.correct = correct; arcadeRound.shape = simpleGameLevel >= 4 ? '星' : simpleGameLevel >= 2 ? '四角' : '三角'; }
+  if (mode === 'baba') { arcadeRound.cards = ['♠7', '♥3', '♦K', '🃏']; arcadeRound.cards.sort(() => Math.random() - .5); }
+  if (mode === 'blackjack') { const draw = () => 2 + Math.floor(Math.random() * 9); arcadeRound.player = [draw(), 2 + Math.floor(Math.random() * 8)]; arcadeRound.dealer = [draw()]; arcadeRound.stood = false; }
+}
+function renderArcadeGame() {
+  const mode = simpleGameMode; const config = simpleGames[mode]; const profile = arcadeProfile(mode);
+  simpleGameShell.dataset.mode = mode; simpleGameTitle.textContent = config.title; simpleGameInstruction.textContent = config.instruction; simpleTarget.hidden = true; othelloBoardElement.hidden = true; colorOptions.hidden = false; gameResource.hidden = !['pachinko', 'slot'].includes(mode); othelloOrderChoice.hidden = true; simpleGameScoreLabel.textContent = `Lv${profile.level} ・ ${profile.wins}連勝中`; renderArcadeStats(mode);
+  if (mode === 'matchstick') { simpleGameInstruction.textContent = `${arcadeRound.shape}を${arcadeRound.correct}本で作る。正しい答えを選択`; colorOptions.innerHTML = [arcadeRound.correct - 1, arcadeRound.correct, arcadeRound.correct + 1, arcadeRound.correct + 2].map((n) => `<button type="button" class="arcade-option" data-arcade-action="matchstick" data-value="${n}">${n}本</button>`).join(''); }
+  if (mode === 'baba') { simpleGameInstruction.textContent = 'ババではないカードを引けたら勝ち'; colorOptions.innerHTML = arcadeRound.cards.map((card, index) => `<button type="button" class="arcade-option" data-arcade-action="baba" data-value="${index}">${card}</button>`).join(''); }
+  if (mode === 'blackjack') { const total = arcadeRound.player.reduce((a, b) => a + b, 0); simpleGameInstruction.textContent = `あなた：${arcadeRound.player.join(' ＋ ')} ＝ ${total} ／ ディーラー：${arcadeRound.dealer[0]}＋？`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="blackjack-hit">ヒット</button><button type="button" class="arcade-option" data-arcade-action="blackjack-stand">スタンド</button>'; }
+  if (mode === 'pachinko') { gameResource.textContent = `残り玉：${profile.resource}玉`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="pachinko-shot">玉を打つ</button><button type="button" class="arcade-option" data-arcade-action="pachinko-add">玉を追加＋20</button>'; }
+  if (mode === 'slot') { gameResource.textContent = `残りメダル：${profile.resource}枚`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="slot-spin">スロットを回す</button><button type="button" class="arcade-option" data-arcade-action="slot-add">メダルを追加＋20</button>'; }
+}
 
 function updateSimpleLevel() {
   simpleGameLevel = Math.floor(simpleGameScore / 5) + 1;
@@ -2707,12 +2785,15 @@ function renderSimpleGame() {
   simpleGameTitle.textContent = config.title;
   simpleGameInstruction.textContent = config.instruction;
   simpleGameScoreLabel.textContent = `スコア ${simpleGameScore} ・ LEVEL ${simpleGameLevel}`;
+  if (isArcadeMode()) { renderArcadeGame(); return; }
   colorOptions.hidden = simpleGameMode !== 'shape';
   othelloBoardElement.hidden = simpleGameMode !== 'othello';
   simpleTarget.hidden = simpleGameMode === 'shape' || simpleGameMode === 'othello';
   simpleTarget.classList.toggle('balloon', simpleGameMode === 'balloon');
   if (simpleGameMode === 'othello') {
     simpleGameInstruction.textContent = `あなたは${othelloUserColor === 'black' ? '黒' : '白'}。黄色い印のマスに置いてください`;
+    gameResource.hidden = true;
+    othelloOrderChoice.hidden = false;
     renderOthello();
     return;
   }
@@ -2937,14 +3018,17 @@ function startSimpleGame() {
   clearInterval(simpleMotionInterval);
   simpleGameActive = true;
   simpleGameScore = 0;
-  simpleGameLevel = 1;
+  simpleGameLevel = isArcadeMode() ? arcadeProfile(simpleGameMode).level : 1;
   reactionReady = false;
   simpleTarget.disabled = false;
   simpleTarget.classList.remove('pop');
   simpleTarget.style.opacity = '';
   simpleTarget.style.transform = '';
   simpleGameMessage.textContent = 'タップしてスタート';
+  othelloResultActions.hidden = true;
+  simpleRetryGame.hidden = true;
   if (simpleGameMode === 'othello') { othelloLevel = clampLevel(state.gameStats?.othelloLevel || othelloLevel || 1); initOthello(); return; }
+  if (isArcadeMode()) { resetArcadeRound(simpleGameMode); renderSimpleGame(); return; }
   renderSimpleGame();
   if (simpleGameMode === 'reaction') scheduleReaction();
   if (simpleGameMode === 'balloon') startBalloonMotion();
@@ -2952,6 +3036,7 @@ function startSimpleGame() {
 function hitSimpleTarget(shape = '') {
   if (!simpleGameActive) return;
   if (simpleGameMode === 'othello') return;
+  if (isArcadeMode()) return;
   if (simpleGameMode === 'reaction' && !reactionReady) {
     simpleGameScore = Math.max(0, simpleGameScore - 1);
     updateSimpleLevel();
@@ -2978,6 +3063,17 @@ function hitSimpleTarget(shape = '') {
   renderSimpleGame();
   if (simpleGameMode === 'reaction') scheduleReaction();
   if (simpleGameMode === 'balloon') startBalloonMotion();
+}
+function handleArcadeAction(action, value) {
+  if (!simpleGameActive || !isArcadeMode() || arcadeRound.finished) return;
+  const profile = arcadeProfile();
+  if (action === 'matchstick') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? '図形が完成しました' : `正解は${arcadeRound.correct}本でした`); return; }
+  if (action === 'baba') { const card = arcadeRound.cards[Number(value)]; finishArcade(card === '🃏' ? 'loss' : 'win', card === '🃏' ? 'ババを引きました' : '勝ちました！', card === '🃏' ? '次のゲームでリトライできます' : `${card}を引きました`); return; }
+  if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('バースト。負けました', `合計${total}でした`, 'loss'); else renderArcadeGame(); return; }
+  if (action === 'blackjack-stand') { const player = arcadeRound.player.reduce((a, b) => a + b, 0); const dealer = arcadeRound.dealer[0] + 2 + Math.floor(Math.random() * 9); const result = player >= dealer ? 'win' : 'loss'; finishArcade(result === 'win' ? '勝ちました！' : '負けました', `あなた${player} ／ ディーラー${dealer}`, result); return; }
+  if (action === 'pachinko-add' || action === 'slot-add') { const mode = simpleGameMode; state.gameStats.arcadeResources[mode] = (state.gameStats.arcadeResources[mode] || 0) + 20; saveState(); renderArcadeGame(); simpleGameMessage.textContent = mode === 'pachinko' ? '玉を20個追加しました' : 'メダルを20枚追加しました'; return; }
+  if (action === 'pachinko-shot') { if (profile.resource <= 0) { simpleGameMessage.textContent = '玉がありません。追加ボタンで補充できます'; return; } state.gameStats.arcadeResources.pachinko = profile.resource - 1 + (Math.random() < .18 ? 3 : 0); const hit = Math.random() < (.22 + simpleGameLevel * .02); saveState(); renderArcadeGame(); simpleGameMessage.textContent = hit ? '入賞！玉が戻りました' : 'もう一度狙ってみましょう'; if (hit && Math.random() < .2) finishArcade('win', '大当たり！', 'win'); return; }
+  if (action === 'slot-spin') { if (profile.resource <= 0) { simpleGameMessage.textContent = 'メダルがありません。追加ボタンで補充できます'; return; } const symbols = ['7', 'BAR', '★', '●']; const reels = [0, 1, 2].map(() => symbols[Math.floor(Math.random() * symbols.length)]); const win = reels.every((symbol) => symbol === reels[0]); state.gameStats.arcadeResources.slot = profile.resource - 1 + (win ? 8 : 0); saveState(); renderArcadeGame(); simpleGameMessage.textContent = `${reels.join(' ｜ ')} ${win ? '当たり！' : 'もう一度！'}`; if (win) finishArcade('win', 'スロットで勝ちました', 'win'); }
 }
 function stopSimpleGame() {
   clearTimeout(reactionTimeout);
@@ -3240,7 +3336,7 @@ simpleGamePicker.querySelectorAll('.simple-game-choice').forEach((button) => but
   startSimpleGame();
 }));
 simpleTarget.addEventListener('click', () => hitSimpleTarget());
-colorOptions.addEventListener('click', (event) => { const button = event.target.closest('[data-shape]'); if (button) hitSimpleTarget(button.dataset.shape); });
+colorOptions.addEventListener('click', (event) => { const button = event.target.closest('[data-shape], [data-arcade-action]'); if (!button) return; if (button.dataset.arcadeAction) handleArcadeAction(button.dataset.arcadeAction, button.dataset.value); else hitSimpleTarget(button.dataset.shape); });
 othelloBoardElement.addEventListener('click', (event) => { const cell = event.target.closest('.othello-cell'); if (cell) hitOthello(Number(cell.dataset.row), Number(cell.dataset.col)); });
 othelloOrderChoice.addEventListener('click', (event) => {
   const button = event.target.closest('[data-othello-order]');
@@ -3262,8 +3358,8 @@ othelloLevelChoice.addEventListener('click', (event) => {
   if (simpleGameActive && simpleGameMode === 'othello') initOthello();
 });
 simpleStopGame.addEventListener('click', closeCraving);
-simpleRetryGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? 'リトライ。あなたの番です' : 'リトライ。コンピューターが先手です'; } });
-othelloNextGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? '次のゲーム。あなたの番です' : '次のゲーム。コンピューターが先手です'; } });
+simpleRetryGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? 'リトライ。あなたの番です' : 'リトライ。コンピューターが先手です'; } else if (isArcadeMode()) startSimpleGame(); });
+othelloNextGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? '次のゲーム。あなたの番です' : 'コンピューターが先手です'; } else if (isArcadeMode()) startSimpleGame(); });
 othelloQuitGame.addEventListener('click', closeCraving);
 retryGame.addEventListener('click', restartCurrentGame);
 overlayRetry.addEventListener('click', restartCurrentGame);
