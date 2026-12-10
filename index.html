@@ -436,6 +436,25 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .spending-grid strong { display: block; color: var(--deep); font: 700 19px 'DM Sans', sans-serif; }
 .spending-grid span, .spending-grid small { display: block; color: #7f9189; font-size: 11px; }
 .spending-grid small { margin-top: 4px; color: #9a7a4e; font-weight: 800; }
+.purchase-summary { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+.purchase-summary > div { min-width: 0; padding: 10px 7px; border-radius: 13px; background: #edf1eb; text-align: center; }
+.purchase-summary strong { display: block; color: var(--deep); font: 700 16px 'DM Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.purchase-summary span { display: block; margin-top: 3px; color: #7f9189; font-size: 11px; line-height: 1.35; }
+.purchase-summary .last-purchase strong { font-size: 14px; }
+.purchase-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; }
+.purchase-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 12px; }
+.purchase-form label { display: grid; gap: 5px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+.purchase-form input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid rgba(40,72,64,.2); border-radius: 11px; background: #fff; color: var(--ink); font: inherit; }
+.purchase-form button { min-height: 42px; padding: 8px 12px; border: 0; border-radius: 11px; background: var(--deep); color: #fff; font-weight: 800; white-space: nowrap; }
+.purchase-list { display: grid; gap: 7px; margin-top: 12px; }
+.purchase-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 11px; background: rgba(237,241,235,.78); font-size: 13px; }
+.purchase-row button { padding: 5px 8px; border: 1px solid rgba(154,98,79,.28); border-radius: 8px; background: transparent; color: #9a624f; font-size: 12px; }
+.purchase-empty { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; }
+.purchase-quick-card { margin-top: 12px; padding: 13px 15px; border: 1px solid rgba(217,224,216,.9); border-radius: 18px; background: rgba(255,255,255,.58); }
+.purchase-quick-card h2 { margin: 0 0 7px; font-size: 16px; }
+.purchase-quick-line { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.purchase-quick-line b { color: var(--deep); font-size: 15px; }
+@media (max-width: 480px) { .purchase-summary { grid-template-columns: 1.25fr repeat(3, 1fr); } .purchase-summary strong { font-size: 14px; } .purchase-summary .last-purchase strong { font-size: 12px; } .purchase-form { grid-template-columns: 1fr 1fr; } .purchase-form button { grid-column: 1 / -1; } }
 .personal-stats-card, .ideas-card { margin-top: 12px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 19px; background: rgba(255,255,255,.54); }
 .personal-stats-card .section-heading, .ideas-card .section-heading { margin-bottom: 6px; }
 .reward-card { margin-top: 12px; padding: 15px 16px 14px; border: 1px solid rgba(217,224,216,.9); border-radius: 19px; background: rgba(255,255,255,.54); }
@@ -641,7 +660,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.29.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.30.0</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -686,6 +705,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="primary-button" id="smokeButton"><span class="button-icon">＋</span> 1本吸った</button>
         <button class="secondary-button" id="undoButton" disabled>1本取消</button>
       </div>
+    </section>
+
+    <section class="purchase-quick-card" aria-labelledby="purchaseQuickHeading">
+      <h2 id="purchaseQuickHeading">タバコ購入状況</h2>
+      <div class="purchase-quick-line"><span>最後に買った日 <b id="quickLastPurchase">未記録</b></span><span>7日 <b id="quickWeekPurchase">0円</b></span><span>1か月 <b id="quickMonthPurchase">0円</b></span><span>3か月 <b id="quickQuarterPurchase">0円</b></span></div>
     </section>
 
     <section class="schedule-card" aria-labelledby="scheduleHeading">
@@ -821,7 +845,9 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
             <button class="collapse-toggle" type="button" data-collapse-target="spendingBody" aria-expanded="false">開く</button>
           </div>
           <div class="collapse-body" id="spendingBody" hidden>
-            <p class="spending-note">実際に記録した本数 × 1本あたりの価格で計算します。</p>
+            <p class="spending-note">購入記録から、最後に買った日と期間ごとの合計を表示します。</p>
+            <div class="purchase-summary" aria-label="購入状況"><div class="last-purchase"><strong id="lastPurchaseLabel">—</strong><span>最後に買った日</span></div><div><strong id="weekPurchaseTotal">—</strong><span>7日間</span></div><div><strong id="monthPurchaseTotal">—</strong><span>1か月</span></div><div><strong id="quarterPurchaseTotal">—</strong><span>3か月</span></div></div>
+            <p class="purchase-note" id="purchaseRecordCount">購入記録はまだありません。</p>
             <div class="spending-grid"><div><strong id="monthSpent">—</strong><span>今月のタバコ代</span><small id="monthCount">0本</small></div><div><strong id="yearSpent">—</strong><span>今年のタバコ代</span><small id="yearCount">0本</small></div></div>
           </div>
         </section>
@@ -1123,6 +1149,19 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="settings-status" id="settingsStatus" role="status"></p>
     </section>
 
+    <section class="subpage-card">
+      <p class="eyebrow">PURCHASE LOG</p>
+      <h2>タバコを買った日・金額</h2>
+      <p>購入した日と合計金額を記録すると、最後に買った日と期間ごとの支出を確認できます。</p>
+      <div class="purchase-form">
+        <label for="purchaseDate">購入日<input id="purchaseDate" type="date"></label>
+        <label for="purchaseAmount">金額<input id="purchaseAmount" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="例：600"></label>
+        <button type="button" id="addPurchase">購入を記録</button>
+      </div>
+      <p class="settings-status" id="purchaseStatus" role="status"></p>
+      <div class="purchase-list" id="purchaseList"></div>
+    </section>
+
     <section class="subpage-card time-settings-card" id="timeSettingsCard">
       <p class="eyebrow">DAILY RHYTHM</p>
       <h2>起床・就寝時間</h2>
@@ -1416,6 +1455,15 @@ const monthSpent = $('#monthSpent');
 const yearSpent = $('#yearSpent');
 const monthCount = $('#monthCount');
 const yearCount = $('#yearCount');
+const lastPurchaseLabel = $('#lastPurchaseLabel');
+const weekPurchaseTotal = $('#weekPurchaseTotal');
+const monthPurchaseTotal = $('#monthPurchaseTotal');
+const quarterPurchaseTotal = $('#quarterPurchaseTotal');
+const purchaseRecordCount = $('#purchaseRecordCount');
+const quickLastPurchase = $('#quickLastPurchase');
+const quickWeekPurchase = $('#quickWeekPurchase');
+const quickMonthPurchase = $('#quickMonthPurchase');
+const quickQuarterPurchase = $('#quickQuarterPurchase');
 const personalStats = $('#personalStats');
 const savingIdeas = $('#savingIdeas');
 const ideasHeading = $('#ideasHeading');
@@ -1621,6 +1669,11 @@ function normalizeReward(value) {
   const reward = value && typeof value === 'object' ? value : {};
   return { name: String(reward.name || '').trim().slice(0, 40), amount: clampPositive(reward.amount, 0, 10000000) };
 }
+function normalizePurchaseHistory(value) {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(item?.date || '') ? item.date : '', amount: clampPositive(item?.amount, 0, 100000), timestamp: item?.timestamp && !Number.isNaN(new Date(item.timestamp).getTime()) ? new Date(item.timestamp).toISOString() : null }))
+    .filter((item) => item.date && item.amount > 0).slice(-3650);
+}
 function normalizeGameStats(value) {
   const stats = value && typeof value === 'object' ? value : {};
   const results = Array.isArray(stats.othelloResults) ? stats.othelloResults : [];
@@ -1637,13 +1690,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), purchaseHistory: normalizePurchaseHistory(saved.settings?.purchaseHistory), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, wakeHour: null, sleepHour: null, workOverrides: {}, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, purchaseHistory: [], wakeHour: null, sleepHour: null, workOverrides: {}, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1778,6 +1831,7 @@ function render() {
   renderHistory(today);
   renderMoneySummary(today);
   renderSpendingSummary();
+  renderPurchaseSummary();
   renderReward();
   renderPersonalData();
   renderChart();
@@ -1927,6 +1981,33 @@ function renderSpendingSummary() {
   yearCount.textContent = `${yearTotal}本`;
   monthSpent.textContent = unit ? formatYen(monthTotal * unit) : '価格未設定';
   yearSpent.textContent = unit ? formatYen(yearTotal * unit) : '価格未設定';
+}
+function purchaseDateLabel(value) {
+  const today = dateKey();
+  const yesterday = dateOffsetKey(-1);
+  if (value === today) return '今日';
+  if (value === yesterday) return '昨日';
+  const parts = value.split('-').map(Number);
+  return parts.length === 3 ? `${parts[1]}月${parts[2]}日` : '—';
+}
+function purchaseTotalWithin(days) {
+  const start = dateOffsetKey(-(days - 1));
+  const end = dateKey();
+  return normalizePurchaseHistory(state.settings.purchaseHistory).filter((item) => item.date >= start && item.date <= end).reduce((sum, item) => sum + item.amount, 0);
+}
+function renderPurchaseSummary() {
+  const records = normalizePurchaseHistory(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp)));
+  state.settings.purchaseHistory = records;
+  const last = records[0];
+  lastPurchaseLabel.textContent = last ? purchaseDateLabel(last.date) : '未記録';
+  weekPurchaseTotal.textContent = formatYen(purchaseTotalWithin(7));
+  monthPurchaseTotal.textContent = formatYen(purchaseTotalWithin(30));
+  quarterPurchaseTotal.textContent = formatYen(purchaseTotalWithin(90));
+  quickLastPurchase.textContent = last ? purchaseDateLabel(last.date) : '未記録';
+  quickWeekPurchase.textContent = formatYen(purchaseTotalWithin(7));
+  quickMonthPurchase.textContent = formatYen(purchaseTotalWithin(30));
+  quickQuarterPurchase.textContent = formatYen(purchaseTotalWithin(90));
+  purchaseRecordCount.textContent = records.length ? `購入記録 ${records.length}件。設定画面から追加・削除できます。` : '購入記録はまだありません。設定画面から記録できます。';
 }
 function renderReward() {
   const reward = state.settings.reward || { name: '', amount: 0 };
@@ -3301,18 +3382,26 @@ const previewGoal = $('#previewGoal');
 const planStart = $('#planStart');
 const planTarget = $('#planTarget');
 const planWeeks = $('#planWeeks');
+const purchaseDate = $('#purchaseDate');
+const purchaseAmount = $('#purchaseAmount');
+const purchaseList = $('#purchaseList');
+const purchaseStatus = $('#purchaseStatus');
 const wakeHourChoices = $('#wakeHourChoices');
 const sleepHourChoices = $('#sleepHourChoices');
 
 function clamp(value, fallback, max, min = 0) { const number = Number(value); if (!Number.isFinite(number)) return fallback; return Math.min(max, Math.max(min, Math.round(number))); }
 function dateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-function readState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { ...saved, settings: { ...saved.settings, ...DEFAULTS, packPrice: clamp(saved.settings?.packPrice, 0, 100000), packSize: clamp(saved.settings?.packSize, 20, 100, 1), baselineCigarettes: clamp(saved.settings?.baselineCigarettes, 20, 100, 1), plan: saved.settings?.plan || { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: saved.days && typeof saved.days === 'object' ? saved.days : {} }; } catch { return { settings: { ...DEFAULTS, plan: { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: {} }; } }
+function normalizePurchases(value) { return Array.isArray(value) ? value.map((item) => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(item?.date || '') ? item.date : '', amount: clamp(item?.amount, 0, 100000), timestamp: item?.timestamp || null })).filter((item) => item.date && item.amount > 0).slice(-3650) : []; }
+function readState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { ...saved, settings: { ...saved.settings, ...DEFAULTS, packPrice: clamp(saved.settings?.packPrice, 0, 100000), packSize: clamp(saved.settings?.packSize, 20, 100, 1), baselineCigarettes: clamp(saved.settings?.baselineCigarettes, 20, 100, 1), purchaseHistory: normalizePurchases(saved.settings?.purchaseHistory), plan: saved.settings?.plan || { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: saved.days && typeof saved.days === 'object' ? saved.days : {} }; } catch { return { settings: { ...DEFAULTS, purchaseHistory: [], plan: { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: {} }; } }
 let state = readState();
 function yen(value) { return `${Math.round(value).toLocaleString('ja-JP')}円`; }
 function renderTimeButtons() { const settings = state.settings; const make = (values, selected, type) => values.map((value) => `<button type=\"button\" class=\"time-choice ${selected === value ? 'active' : ''}\" data-time-type=\"${type}\" data-time-value=\"${value}\" aria-pressed=\"${selected === value}\">${value}</button>`).join(''); wakeHourChoices.innerHTML = make([6,7,8,9,10], settings.wakeHour, 'wakeHour'); sleepHourChoices.innerHTML = make([20,21,22,23,24], settings.sleepHour, 'sleepHour'); }
-function render() { const settings = state.settings; renderTimeButtons(); packPrice.value = settings.packPrice || ''; packSize.value = settings.packSize; baselineCigarettes.value = settings.baselineCigarettes; planStart.value = settings.plan.start; planTarget.value = settings.plan.target; planWeeks.value = settings.plan.weeks; if (!settings.packPrice || !settings.packSize) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; } const unit = settings.packPrice / settings.packSize; previewUnit.textContent = yen(unit); previewBaseline.textContent = yen(unit * settings.baselineCigarettes); previewGoal.textContent = yen(Math.max(0, settings.baselineCigarettes - 10) * unit) + '節約'; }
+function renderPurchaseLog() { const records = normalizePurchases(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp))); state.settings.purchaseHistory = records; if (!purchaseDate.value) purchaseDate.value = dateKey(); purchaseList.innerHTML = records.length ? records.map((item, index) => `<div class="purchase-row"><span>${item.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日')}</span><strong>${yen(item.amount)}</strong><button type="button" data-purchase-remove="${index}">削除</button></div>`).join('') : '<p class="purchase-empty">購入記録はまだありません。</p>'; }
+function render() { const settings = state.settings; renderTimeButtons(); renderPurchaseLog(); packPrice.value = settings.packPrice || ''; packSize.value = settings.packSize; baselineCigarettes.value = settings.baselineCigarettes; planStart.value = settings.plan.start; planTarget.value = settings.plan.target; planWeeks.value = settings.plan.weeks; if (!settings.packPrice || !settings.packSize) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; } const unit = settings.packPrice / settings.packSize; previewUnit.textContent = yen(unit); previewBaseline.textContent = yen(unit * settings.baselineCigarettes); previewGoal.textContent = yen(Math.max(0, settings.baselineCigarettes - 10) * unit) + '節約'; }
 function readMoneyFields() { state.settings.packPrice = clamp(packPrice.value, 0, 100000); state.settings.packSize = clamp(packSize.value, 20, 100, 1); state.settings.baselineCigarettes = clamp(baselineCigarettes.value, 20, 100, 1); }
 function save() { readMoneyFields(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); status.textContent = '保存しました。トップ画面の節約メモに反映されます。'; }
+function addPurchase() { const date = purchaseDate.value || dateKey(); const amount = clamp(purchaseAmount.value, 0, 100000); if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || amount <= 0) { purchaseStatus.textContent = '購入日と金額を入力してください。'; return; } state.settings.purchaseHistory = normalizePurchases([...state.settings.purchaseHistory, { date, amount, timestamp: new Date().toISOString() }]); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); purchaseAmount.value = ''; purchaseStatus.textContent = '購入記録を保存しました。'; render(); }
+function removePurchase(index) { const records = normalizePurchases(state.settings.purchaseHistory); if (!records[index]) return; if (!window.confirm(`${records[index].date}の購入記録を削除しますか？`)) return; records.splice(index, 1); state.settings.purchaseHistory = records; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); purchaseStatus.textContent = '購入記録を削除しました。'; render(); }
 function download(name, content, type) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 500); }
 async function exportJson() {
   const filename = `smoke-ticket-backup-${dateKey()}.json`;
@@ -3385,6 +3474,9 @@ async function importBackup(event) {
   }
 }
 $('#saveSettings').addEventListener('click', save);
+$('#addPurchase').addEventListener('click', addPurchase);
+purchaseAmount.addEventListener('keydown', (event) => { if (event.key === 'Enter') addPurchase(); });
+purchaseList.addEventListener('click', (event) => { const button = event.target.closest('[data-purchase-remove]'); if (button) removePurchase(Number(button.dataset.purchaseRemove)); });
 [packPrice, packSize, baselineCigarettes].forEach((input) => input.addEventListener('input', () => { readMoneyFields(); render(); }));
 $('#savePlan').addEventListener('click', savePlan);
 $('#exportJson').addEventListener('click', exportJson);
