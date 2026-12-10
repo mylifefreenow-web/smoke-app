@@ -789,8 +789,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         </div>
         <span class="tiny-note">タップで1本</span>
       </div>
-      <button class="collapse-toggle" type="button" data-collapse-target="ticketBody" aria-expanded="true">閉じる</button>
-      <div class="collapse-body" id="ticketBody">
+      <button class="collapse-toggle" type="button" data-collapse-target="ticketBody" aria-expanded="false">開く</button>
+      <div class="collapse-body" id="ticketBody" hidden>
       <div class="ticket-grid" id="ticketGrid" role="list" aria-label="今日のチケット"></div>
       </div>
     </section>
@@ -917,8 +917,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         </div>
         <span class="history-count" id="historyCount">0本</span>
       </div>
-      <button class="collapse-toggle" type="button" data-collapse-target="historyBody" aria-expanded="true">閉じる</button>
-      <div class="collapse-body" id="historyBody">
+      <button class="collapse-toggle" type="button" data-collapse-target="historyBody" aria-expanded="false">開く</button>
+      <div class="collapse-body" id="historyBody" hidden>
       <div class="history-card" id="historyList">
         <p class="empty-state">まだ記録はありません。最初の1本を記録するとここに表示されます。</p>
       </div>
@@ -936,8 +936,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
           <button class="period-tab" data-period="month" role="tab">月間</button>
         </div>
       </div>
-      <button class="collapse-toggle" type="button" data-collapse-target="chartBody" aria-expanded="true">閉じる</button>
-      <div class="collapse-body" id="chartBody">
+      <button class="collapse-toggle" type="button" data-collapse-target="chartBody" aria-expanded="false">開く</button>
+      <div class="collapse-body" id="chartBody" hidden>
       <div class="chart-card" id="chartCard"></div>
       </div>
     </section>
