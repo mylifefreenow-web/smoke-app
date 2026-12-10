@@ -517,6 +517,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .schedule-surface-summary small { display: block; width: fit-content; max-width: 100%; margin-top: 7px; padding: 7px 10px; border-radius: 10px; color: var(--deep); background: var(--gold-soft); font-size: 15px; line-height: 1.45; font-weight: 800; }
 .workday-override { margin: 10px 0 12px; padding: 10px 11px; border-radius: 12px; background: rgba(237,241,235,.82); }
 .workday-override-label { display: block; margin-bottom: 6px; color: var(--deep); font-size: 13px; font-weight: 800; }
+.workday-current { margin: 0 0 8px; color: var(--deep); font-size: 17px; line-height: 1.35; font-weight: 900; }
 .workday-override-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .workday-override select { min-height: 35px; border: 1px solid var(--line); border-radius: 9px; padding: 0 8px; color: var(--deep); background: var(--paper-2); font-size: 13px; font-weight: 700; }
 .workday-override-help { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
@@ -633,7 +634,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.27.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.28.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -687,6 +688,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="schedule-surface-summary" id="scheduleSurfaceSummary">次の目安を計算中…</p>
       <div class="workday-override" aria-label="今日の勤務予定">
         <label class="workday-override-label" for="todayWorkMode">今日の勤務予定</label>
+        <p class="workday-current" id="todayWorkCurrent">今日の勤務：確認中</p>
         <div class="workday-override-controls">
           <select id="todayWorkMode">
             <option value="default">いつも通り</option>
@@ -1337,6 +1339,7 @@ const scheduleSurfaceSummary = $('#scheduleSurfaceSummary');
 const todayWorkMode = $('#todayWorkMode');
 const todayWorkEnd = $('#todayWorkEnd');
 const todayWorkHelp = $('#todayWorkHelp');
+const todayWorkCurrent = $('#todayWorkCurrent');
 const paceToggle = $('#paceToggle');
 const paceBody = $('#paceBody');
 const paceHeading = $('#paceHeading');
@@ -1994,11 +1997,14 @@ function scheduleTimeOptions(selected) {
   }).join('');
 }
 function renderTodayWorkOverride() {
-  if (!todayWorkMode || !todayWorkEnd) return;
+  if (!todayWorkMode || !todayWorkEnd || !todayWorkCurrent) return;
   const override = state.settings.workOverrides?.[dateKey()] || { mode: 'default', end: '15:00' };
   todayWorkMode.value = override.mode;
   todayWorkEnd.value = override.end || '15:00';
   todayWorkEnd.hidden = override.mode !== 'afternoon';
+  const defaultWindow = getWorkWindowForDate(new Date());
+  const currentEnd = override.mode === 'off' ? '定休' : override.mode === 'morning' ? '12:30' : override.mode === 'afternoon' ? (override.end || '15:00') : defaultWindow ? formatScheduleMinutes(defaultWindow.end) : '定休';
+  todayWorkCurrent.textContent = currentEnd === '定休' ? '今日の勤務：定休' : `今日の勤務：${currentEnd}まで`;
   todayWorkHelp.textContent = override.mode === 'default' ? '変更がある日だけ選ぶと、今日の目安に反映されます。' : override.mode === 'morning' ? '今日は午前のみとして、午後の作業所B休憩を目安から外しています。' : override.mode === 'afternoon' ? `今日は${override.end || '15:00'}まで仕事として目安を組み立てています。` : '今日は作業所B休みとして目安を組み立てています。';
 }
 function saveTodayWorkOverride() {
