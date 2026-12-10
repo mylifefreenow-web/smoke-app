@@ -2785,6 +2785,7 @@ function recordArcadeResult(result, detail = '') {
   saveState(); renderArcadeStats(mode);
 }
 function finishArcade(result, message, detail = '') { if (arcadeRound.finished) return; arcadeRound.finished = true; recordArcadeResult(result, detail); simpleGameMessage.textContent = message; othelloResultSummary.innerHTML = `${detail ? `${detail}<br>` : ''}現在：Lv${arcadeProfile().level} ${othelloTitle(arcadeProfile().level)}<br>次のゲームに進みますか？`; othelloResultActions.hidden = false; }
+function hasValidCalculationChoices(answer, choices) { return Array.isArray(choices) && choices.length === 4 && new Set(choices).size === 4 && choices.filter((choice) => Number(choice) === Number(answer)).length === 1; }
 function calculationChoices(correct) {
   const answer = Number(correct);
   const candidates = [answer + 1, answer - 1, answer + 2, answer - 2, answer + 3, answer - 3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 20, 24];
@@ -2797,8 +2798,7 @@ function calculationChoices(correct) {
     if (!choices.includes(fallback) && fallback !== answer) choices.push(fallback);
   }
   choices.sort(() => Math.random() - 0.5);
-  const correctCount = choices.filter((choice) => choice === answer).length;
-  if (correctCount !== 1 || choices.length !== 4) return [answer, answer + 1, answer - 1, answer + 2];
+  if (!hasValidCalculationChoices(answer, choices)) return [answer, answer + 1, answer - 1, answer + 2];
   return choices;
 }
 function makeCalculationRound(level) {
@@ -2825,7 +2825,7 @@ function resetArcadeRound(mode) {
 function renderArcadeGame() {
   const mode = simpleGameMode; const config = simpleGames[mode]; const profile = arcadeProfile(mode);
   simpleGameShell.dataset.mode = mode; simpleGameTitle.textContent = config.title; simpleGameInstruction.textContent = config.instruction; simpleTarget.hidden = true; othelloBoardElement.hidden = true; colorOptions.hidden = false; arcadeVisual.hidden = false; gameResource.hidden = !['pachinko', 'slot'].includes(mode); othelloOrderChoice.hidden = true; simpleGameScoreLabel.textContent = `Lv${profile.level} ・ ${profile.wins}連勝中`; renderArcadeStats(mode);
-  if (mode === 'calculation') { simpleGameInstruction.textContent = '答えをすばやくタップ。正解すると次の問題へ'; arcadeVisual.innerHTML = `<div class="arcade-calculation-question" aria-label="計算問題"><small>問題</small><strong>${arcadeRound.problem} ＝？</strong></div>`; colorOptions.innerHTML = arcadeRound.choices.map((choice) => `<button type="button" class="arcade-option" data-arcade-action="calculation" data-value="${choice}">${choice}</button>`).join(''); return; }
+  if (mode === 'calculation') { simpleGameInstruction.textContent = '答えをすばやくタップ。正解すると次の問題へ'; if (!hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices)) arcadeRound.choices = calculationChoices(arcadeRound.correct); arcadeVisual.innerHTML = `<div class="arcade-calculation-question" aria-label="計算問題"><small>問題</small><strong>${arcadeRound.problem} ＝？</strong></div>`; colorOptions.innerHTML = arcadeRound.choices.map((choice) => `<button type="button" class="arcade-option" data-arcade-action="calculation" data-value="${choice}">${choice}</button>`).join(''); return; }
   if (mode === 'matchstick') { simpleGameInstruction.textContent = `${arcadeRound.shape}を${arcadeRound.correct}本で作る。正しい本数を選択`; arcadeVisual.innerHTML = `<div class="arcade-match-figure" aria-label="マッチ棒で作った${arcadeRound.shape}">${Array.from({ length: arcadeRound.correct }, () => '<i class="arcade-match-stick"></i>').join('')}</div>`; colorOptions.innerHTML = [arcadeRound.correct - 1, arcadeRound.correct, arcadeRound.correct + 1, arcadeRound.correct + 2].map((n) => `<button type="button" class="arcade-option" data-arcade-action="matchstick" data-value="${n}">${n}本</button>`).join(''); }
   if (mode === 'baba') { simpleGameInstruction.textContent = 'カードを1枚選んで引きます。ババを避けよう'; arcadeVisual.innerHTML = `<div class="arcade-cards" aria-label="トランプのカード"><span class="arcade-card back">?</span><span class="arcade-card back">?</span><span class="arcade-card back">?</span><span class="arcade-card back">?</span></div>`; colorOptions.innerHTML = arcadeRound.cards.map((card, index) => `<button type="button" class="arcade-option" data-arcade-action="baba" data-value="${index}">カード${index + 1}</button>`).join(''); }
   if (mode === 'blackjack') { const total = arcadeRound.player.reduce((a, b) => a + b, 0); simpleGameInstruction.textContent = `あなた：${total}点。21に近づけてスタンド`; arcadeVisual.innerHTML = `<div class="arcade-blackjack-table" aria-label="ブラックジャックのトランプ"><span class="arcade-card">${arcadeRound.player[0]}</span><span class="arcade-card">${arcadeRound.player[1]}</span><span class="arcade-card back">?</span></div>`; colorOptions.innerHTML = '<button type="button" class="arcade-option" data-arcade-action="blackjack-hit">ヒット</button><button type="button" class="arcade-option" data-arcade-action="blackjack-stand">スタンド</button>'; }
@@ -3129,7 +3129,7 @@ function hitSimpleTarget(shape = '') {
 function handleArcadeAction(action, value) {
   if (!simpleGameActive || !isArcadeMode() || arcadeRound.finished) return;
   const profile = arcadeProfile();
-  if (action === 'calculation') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : `正解は${arcadeRound.correct}でした`); return; }
+  if (action === 'calculation') { const selected = Number(value); const correct = selected === Number(arcadeRound.correct) && hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices); finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : `正解は${arcadeRound.correct}でした`); return; }
   if (action === 'matchstick') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? '図形が完成しました' : `正解は${arcadeRound.correct}本でした`); return; }
   if (action === 'baba') { const card = arcadeRound.cards[Number(value)]; finishArcade(card === '🃏' ? 'loss' : 'win', card === '🃏' ? 'ババを引きました' : '勝ちました！', card === '🃏' ? '次のゲームでリトライできます' : `${card}を引きました`); return; }
   if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('loss', 'バースト。負けました', `合計${total}でした`); else renderArcadeGame(); return; }
