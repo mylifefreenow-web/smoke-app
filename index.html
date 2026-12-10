@@ -515,6 +515,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .schedule-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
 .schedule-surface-summary { margin: 0 0 11px; color: var(--deep); font-size: 17px; line-height: 1.55; font-weight: 800; }
 .schedule-surface-summary small { display: block; width: fit-content; max-width: 100%; margin-top: 7px; padding: 7px 10px; border-radius: 10px; color: var(--deep); background: var(--gold-soft); font-size: 15px; line-height: 1.45; font-weight: 800; }
+.workday-override { margin: 10px 0 12px; padding: 10px 11px; border-radius: 12px; background: rgba(237,241,235,.82); }
+.workday-override-label { display: block; margin-bottom: 6px; color: var(--deep); font-size: 13px; font-weight: 800; }
+.workday-override-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.workday-override select { min-height: 35px; border: 1px solid var(--line); border-radius: 9px; padding: 0 8px; color: var(--deep); background: var(--paper-2); font-size: 13px; font-weight: 700; }
+.workday-override-help { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
 .advice-chat-button { width: 100%; min-height: 36px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: var(--paper-2); font-size: 12px; font-weight: 800; cursor: pointer; }
 .schedule-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .schedule-controls label { color: var(--ink-soft); font-size: 12px; font-weight: 800; }
@@ -628,7 +633,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.24.0</span>
+        <h1>smoke-app</h1><span class="app-version">v2.25.0</span>
       </div>
       <button class="icon-button" id="installInfo" aria-label="ホーム画面への追加方法">＋</button>
     </header>
@@ -680,6 +685,24 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="collapse-toggle" type="button" id="scheduleToggle" aria-expanded="false">開く</button>
       </div>
       <p class="schedule-surface-summary" id="scheduleSurfaceSummary">次の目安を計算中…</p>
+      <div class="workday-override" aria-label="今日の勤務予定">
+        <label class="workday-override-label" for="todayWorkMode">今日の勤務予定</label>
+        <div class="workday-override-controls">
+          <select id="todayWorkMode">
+            <option value="default">いつも通り</option>
+            <option value="morning">午前のみ（12:30まで）</option>
+            <option value="afternoon">午後も仕事</option>
+            <option value="off">今日は休み</option>
+          </select>
+          <select id="todayWorkEnd" aria-label="今日の勤務終了時刻">
+            <option value="15:00">15:00まで</option>
+            <option value="16:00">16:00まで</option>
+            <option value="17:00">17:00まで</option>
+            <option value="18:00">18:00まで</option>
+          </select>
+        </div>
+        <p class="workday-override-help" id="todayWorkHelp">変更がある日だけ選ぶと、今日の目安に反映されます。</p>
+      </div>
       <div id="scheduleBody" hidden>
         <p class="schedule-summary" id="scheduleSummary">目安は記録を責めるためではなく、次の1本までの間隔を見える化するためのものです。</p>
         <div class="schedule-controls">
@@ -1263,6 +1286,7 @@ let state = loadState();
 state.settings.wakeHour = normalizeHour(state.settings.wakeHour, null, 6, 10);
 state.settings.sleepHour = normalizeHour(state.settings.sleepHour, null, 20, 24);
 state.settings.contexts = normalizeContexts([...(state.settings.contexts || []), ...(state.settings.schedule?.categories || [])]);
+state.settings.workOverrides = normalizeWorkOverrides(state.settings.workOverrides);
 state.settings.schedule = normalizeSchedule(state.settings.schedule);
 state.settings.goal = state.settings.schedule.count;
 if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.schedule.count;
@@ -1312,6 +1336,9 @@ const scheduleList = $('#scheduleList');
 const scheduleHeading = $('#scheduleHeading');
 const scheduleSummary = $('#scheduleSummary');
 const scheduleSurfaceSummary = $('#scheduleSurfaceSummary');
+const todayWorkMode = $('#todayWorkMode');
+const todayWorkEnd = $('#todayWorkEnd');
+const todayWorkHelp = $('#todayWorkHelp');
 const paceToggle = $('#paceToggle');
 const paceBody = $('#paceBody');
 const paceHeading = $('#paceHeading');
@@ -1494,9 +1521,27 @@ function isJapaneseHoliday(date = new Date()) {
   }
   return false;
 }
+function normalizeWorkOverrides(value) {
+  if (!value || typeof value !== 'object') return {};
+  const result = {};
+  Object.entries(value).slice(-120).forEach(([key, item]) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !item || typeof item !== 'object') return;
+    const mode = ['default', 'morning', 'afternoon', 'off'].includes(item.mode) ? item.mode : 'default';
+    const end = ['15:00', '16:00', '17:00', '18:00'].includes(item.end) ? item.end : '15:00';
+    if (mode !== 'default') result[key] = { mode, end };
+  });
+  return result;
+}
 function getWorkWindowForDate(date = new Date()) {
   const day = date.getDay();
   if (day === 0 || day === 6 || isJapaneseHoliday(date)) return null;
+  const override = state?.settings?.workOverrides?.[dateKey(date)];
+  if (override?.mode === 'off') return null;
+  if (override?.mode === 'morning') return { start: 10 * 60, end: 12 * 60 + 30 };
+  if (override?.mode === 'afternoon') {
+    const [hour, minute] = String(override.end || '15:00').split(':').map(Number);
+    return { start: 10 * 60, end: hour * 60 + minute };
+  }
   if (day === 1 || day === 4) return { start: 10 * 60, end: 12 * 60 + 30 };
   return { start: 10 * 60, end: 15 * 60 };
 }
@@ -1581,13 +1626,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
       days: saved.days && typeof saved.days === 'object' ? saved.days : {},
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
   } catch {
-    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, wakeHour: null, sleepHour: null, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
+    return { settings: { goal: DEFAULT_GOAL, baseline: BASELINE, contexts: DEFAULT_CONTEXTS.slice(), packPrice: DEFAULT_PACK_PRICE, packSize: DEFAULT_PACK_SIZE, baselineCigarettes: DEFAULT_BASELINE_CIGARETTES, plan: { ...DEFAULT_PLAN }, reward: { name: '', amount: 0 }, wakeHour: null, sleepHour: null, workOverrides: {}, schedule: normalizeSchedule(), actualPackRemaining: null, actualPackCheckedAt: null }, days: {}, gameStats: { othelloResults: [] }, lastOpenedDate: dateKey() };
   }
 }
 
@@ -1950,7 +1995,28 @@ function scheduleTimeOptions(selected) {
     return `<option value="${value}" ${value === selected ? 'selected' : ''}>${value}</option>`;
   }).join('');
 }
+function renderTodayWorkOverride() {
+  if (!todayWorkMode || !todayWorkEnd) return;
+  const override = state.settings.workOverrides?.[dateKey()] || { mode: 'default', end: '15:00' };
+  todayWorkMode.value = override.mode;
+  todayWorkEnd.value = override.end || '15:00';
+  todayWorkEnd.hidden = override.mode !== 'afternoon';
+  todayWorkHelp.textContent = override.mode === 'default' ? '変更がある日だけ選ぶと、今日の目安に反映されます。' : override.mode === 'morning' ? '今日は午前のみとして、午後の作業所B休憩を目安から外しています。' : override.mode === 'afternoon' ? `今日は${override.end || '15:00'}まで仕事として目安を組み立てています。` : '今日は作業所B休みとして目安を組み立てています。';
+}
+function saveTodayWorkOverride() {
+  const mode = todayWorkMode.value;
+  const key = dateKey();
+  state.settings.workOverrides = normalizeWorkOverrides(state.settings.workOverrides);
+  if (mode === 'default') delete state.settings.workOverrides[key];
+  else state.settings.workOverrides[key] = { mode, end: todayWorkEnd.value || '15:00' };
+  state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
+  state.settings.schedule.generatedDate = key;
+  saveState();
+  render();
+  showToast('今日の勤務予定を目安に反映しました');
+}
 function renderSchedule() {
+  renderTodayWorkOverride();
   const schedule = normalizeSchedule(state.settings.schedule);
   state.settings.schedule = schedule;
   scheduleHeading.textContent = `1日の目安${schedule.count}本`;
@@ -3151,6 +3217,11 @@ scheduleToggle.addEventListener('click', () => {
   scheduleToggle.setAttribute('aria-expanded', String(opening));
   scheduleToggle.textContent = opening ? '閉じる' : '開く';
 });
+todayWorkMode.addEventListener('change', () => {
+  todayWorkEnd.hidden = todayWorkMode.value !== 'afternoon';
+  saveTodayWorkOverride();
+});
+todayWorkEnd.addEventListener('change', saveTodayWorkOverride);
 scheduleCount.addEventListener('change', () => applyLinkedScheduleCount(Number(scheduleCount.value)));
 document.getElementById('resetSchedule').addEventListener('click', () => applyLinkedScheduleCount(Number(scheduleCount.value)));
 document.getElementById('addScheduleItem').addEventListener('click', addScheduleItem);
