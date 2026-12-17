@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.2.0: calm layout, tappable hero, place/trigger chips */
+/* v3.3.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.2.0: MY LIFE style header + footer, update button */
+/* v3.3.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.2.0: backup reminder, weekly review, resisted highlight */
+/* v3.3.0: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -765,6 +765,43 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-grid .resisted-box { background: #e6f0e4; box-shadow: inset 0 0 0 2px #b9d4b4; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
+
+/* v3.3.0: card tile top screen */
+.home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.app-shell > .home-tiles { order: 3; }
+.app-shell > .quick-ticket-action { order: 4; }
+.app-shell > .schedule-card { order: 5; }
+.app-shell > .pace-card { order: 6; }
+.app-shell > .weekly-card { order: 7; }
+.app-shell > .craving-card { order: 8; }
+.app-shell > .smoke-clock-card { order: 9; }
+.app-shell > .ticket-section { order: 10; }
+.app-shell > .data-shortcuts { display: none; }
+.app-shell > .group-heading-money { order: 11; }
+.app-shell > .purchase-quick-card { order: 12; }
+.app-shell > .data-section { order: 13; }
+.app-shell > .abstinence-card { order: 14; }
+.app-shell > .group-heading-analysis { order: 15; }
+.app-shell > .data-history-section { order: 16; }
+.app-shell > .insight-section { order: 17; }
+.app-shell > .analysis-section { order: 18; }
+.app-shell > .achievement-section { order: 19; }
+.app-shell > .footer-note { order: 20; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 92px; padding: 14px; border: 0; border-radius: 18px; color: var(--deep); text-align: left; cursor: pointer; box-shadow: 0 3px 0 rgba(34,61,52,.12); font: inherit; text-decoration: none; }
+.tile:active { transform: translateY(2px); box-shadow: none; }
+.tile-icon { font-size: 26px; line-height: 1.15; }
+.tile b { font-size: 16px; line-height: 1.3; }
+.tile small { color: var(--ink-soft); font-size: 12px; font-weight: 800; line-height: 1.45; }
+.tile-smoke { background: #f7e8d8; }
+.tile-guide { background: #e4efe7; }
+.tile-week { background: #e8edf5; }
+.tile-craving { background: #e6f0e4; }
+.tile-money { background: #f5ecd7; }
+.tile-analysis { background: #ece7f2; }
+.tile-calendar { background: #f3e7e4; }
+.tile-settings { background: #e9ecea; }
+.group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
+.group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -775,7 +812,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="manual-link" id="installInfo" aria-label="取扱説明書を開く">取説</button>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.2.0</span>
+        <span class="app-version">v3.3.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -811,6 +848,18 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="hero-side"><div class="ring" id="progressRing" aria-hidden="true"><span><b id="usedCount">0</b><small id="goalCaption">/ 10 使用</small></span></div><p class="hero-last-gap" id="heroLastGap">前回の禁煙時間：—</p></div>
     </section>
 
+
+    <nav class="home-tiles" aria-label="トップメニュー">
+      <button type="button" class="tile tile-smoke" id="tileSmoke"><span class="tile-icon" aria-hidden="true">🎫</span><b>1本吸った</b><small id="tileRemaining">残り — 枚</small></button>
+      <button type="button" class="tile tile-guide" data-scroll-target=".schedule-card"><span class="tile-icon" aria-hidden="true">🕐</span><b>目安と箱</b><small id="tileGuide">次の目安・箱の残り</small></button>
+      <button type="button" class="tile tile-week" data-scroll-target=".weekly-card"><span class="tile-icon" aria-hidden="true">📅</span><b>今週の振り返り</b><small id="tileWeek">直近7日 — 本</small></button>
+      <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><b>吸いたい時</b><small id="tileResisted">我慢できた 合計 — 回</small></button>
+      <button type="button" class="tile tile-money" data-scroll-target=".group-heading-money"><span class="tile-icon" aria-hidden="true">💴</span><b>お金と購入</b><small>買った履歴・ご褒美</small></button>
+      <button type="button" class="tile tile-analysis" data-scroll-target=".group-heading-analysis"><span class="tile-icon" aria-hidden="true">📊</span><b>分析と履歴</b><small>グラフ・パターン・履歴</small></button>
+      <button type="button" class="tile tile-calendar" data-scroll-target=".achievement-section"><span class="tile-icon" aria-hidden="true">🗓️</span><b>カレンダー</b><small>達成・忘れた記録の追加</small></button>
+      <a class="tile tile-settings" href="#settings" data-single-view="settings"><span class="tile-icon" aria-hidden="true">⚙️</span><b>設定</b><small>目標・バックアップ</small></a>
+    </nav>
+
     <section class="smoke-clock-card" aria-labelledby="smokeClockHeading">
       <div class="section-heading compact">
         <div><p class="eyebrow">24 HOUR CHALLENGE</p><h2 id="smokeClockHeading">前回チケット消費から</h2></div>
@@ -831,6 +880,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="secondary-button" id="undoButton" disabled>1本取消</button>
       </div>
     </section>
+
+    <h2 class="group-heading group-heading-money">お金と記録<small>買った履歴は意識付け、家計簿はマイライフで</small></h2>
 
     <section class="purchase-quick-card" aria-labelledby="purchaseQuickHeading">
       <h2 id="purchaseQuickHeading">タバコ購入状況</h2>
@@ -1040,6 +1091,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="health-note abstinence-note">健康変化は完全に禁煙した場合の一般的な目安です。感じ方や時期には個人差があります。</p>
       </div>
     </section>
+
+    <h2 class="group-heading group-heading-analysis">分析と履歴<small>グラフ・パターン・アドバイス・使用履歴</small></h2>
 
     <section class="data-history-section" aria-labelledby="dataHistoryHeading">
       <div class="section-heading compact">
@@ -1452,7 +1505,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.2.0';
+const APP_VERSION = 'v3.3.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -1999,6 +2052,8 @@ function render() {
   todayLabel.textContent = formatDate(date);
   goalInput.value = String(goal);
   remainingCount.textContent = remaining;
+  const tileRemaining = document.getElementById('tileRemaining');
+  if (tileRemaining) tileRemaining.textContent = `残り ${remaining}枚 ／ 今日 ${used}本`;
   usedCount.textContent = used;
   goalCaption.textContent = `/ ${goal} 使用`;
   historyCount.textContent = `${used}本`;
@@ -2829,6 +2884,10 @@ function renderWeeklyReview() {
   grid.innerHTML = `<div><strong>${thisWeek.length}本</strong><span>直近7日</span></div>`
     + `<div><strong>${diff === 0 ? '±0' : diff > 0 ? `+${diff}` : diff}本</strong><span>その前の7日と比べて</span></div>`
     + `<div class="resisted-box"><strong>${resistedWeek}回</strong><span>今週 我慢できた<br>合計 ${resistedTotal}回</span></div>`;
+  const tileWeek = document.getElementById('tileWeek');
+  if (tileWeek) tileWeek.textContent = `直近7日 ${thisWeek.length}本`;
+  const tileResisted = document.getElementById('tileResisted');
+  if (tileResisted) tileResisted.textContent = `我慢できた 合計 ${resistedTotal}回`;
   note.textContent = top
     ? `多いのは「${top[0]}」（${top[1]}回）。そこだけ少し間を置けると大きいです。`
     : '記録が増えると、多い場所・きっかけがここに出ます。';
@@ -2845,6 +2904,16 @@ function renderBackupBanner() {
     document.getElementById('backupBannerText').innerHTML = `前回のバックアップから1ヶ月以上たっています。<br>記録を守るため、保存しておきましょう。`;
   }
 }
+
+document.getElementById('tileSmoke').addEventListener('click', openConsumeContext);
+document.getElementById('tileCraving').addEventListener('click', () => document.getElementById('cravingButton').click());
+document.querySelectorAll('[data-scroll-target]').forEach((tile) => {
+  tile.addEventListener('click', () => {
+    const target = document.querySelector(tile.dataset.scrollTarget);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 document.getElementById('backupSnooze').addEventListener('click', () => {
   state.settings.backupSnoozeUntil = new Date(Date.now() + 7 * 86400000).toISOString();
   saveState(); renderBackupBanner();
