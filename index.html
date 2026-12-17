@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.1.2: calm layout, tappable hero, place/trigger chips */
+/* v3.2.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.1.2: MY LIFE style header + footer, update button */
+/* v3.2.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -748,6 +748,23 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-popup button { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--deep); color: #fffdf7; font-size: 14px; font-weight: 800; cursor: pointer; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
+
+/* v3.2.0: backup reminder, weekly review, resisted highlight */
+.backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
+.backup-banner[hidden] { display: none; }
+.backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
+.backup-banner a { flex: none; padding: 9px 12px; border-radius: 12px; background: var(--deep); color: #fffdf7; font-size: 13px; font-weight: 800; text-decoration: none; }
+.backup-banner button { flex: none; border: 0; background: none; color: var(--ink-soft); font-size: 13px; font-weight: 800; cursor: pointer; }
+.app-shell > .backup-banner { order: 2; }
+.weekly-card { margin-top: 12px; padding: 16px; border: 1px solid rgba(217,224,216,.9); border-radius: 20px; background: rgba(255,255,255,.72); }
+.app-shell > .weekly-card { order: 9; }
+.weekly-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.weekly-grid div { padding: 12px 6px; border-radius: 14px; background: #f1f4ee; text-align: center; }
+.weekly-grid strong { display: block; color: var(--deep); font-size: 22px; line-height: 1.2; }
+.weekly-grid span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 11px; font-weight: 800; line-height: 1.45; }
+.weekly-grid .resisted-box { background: #e6f0e4; box-shadow: inset 0 0 0 2px #b9d4b4; }
+.weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
+#cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 </style>
 </head>
 <body>
@@ -758,7 +775,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="manual-link" id="installInfo" aria-label="取扱説明書を開く">取説</button>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.1.2</span>
+        <span class="app-version">v3.2.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -774,6 +791,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <input id="goalInput" type="number" min="1" max="40" step="1" inputmode="numeric" value="10" aria-label="1日の目標本数">
         <span>本</span>
       </label>
+    </section>
+
+    <section class="backup-banner" id="backupBanner" hidden>
+      <p id="backupBannerText">バックアップした？<br>記録を守るため、月1回が目安です。</p>
+      <a href="#settings" data-single-view="settings">設定へ</a>
+      <button type="button" id="backupSnooze">あとで</button>
     </section>
 
     <section class="hero-card" id="heroCard" role="button" tabindex="0" aria-label="チケットを使う画面を開く" aria-live="polite">
@@ -984,6 +1007,14 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
           <div class="ideas-list" id="savingIdeas"></div>
         </section>
       </div>
+    </section>
+
+    <section class="weekly-card" aria-labelledby="weeklyHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">WEEKLY REVIEW</p><h2 id="weeklyHeading">今週の振り返り</h2></div>
+      </div>
+      <div class="weekly-grid" id="weeklyGrid"></div>
+      <p class="weekly-note" id="weeklyNote"></p>
     </section>
 
     <section class="craving-card" aria-labelledby="cravingHeading">
@@ -1421,7 +1452,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.1.2';
+const APP_VERSION = 'v3.2.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -2002,6 +2033,8 @@ function render() {
   renderAdvice();
   renderAnalysis();
   renderCravingSummary();
+  renderWeeklyReview();
+  renderBackupBanner();
   renderCravingAdvice();
   renderSmokeClock();
   renderAbstinence();
@@ -2769,8 +2802,53 @@ function renderCravingAdvice() {
 
 function renderCravingSummary() {
   const urges = Object.values(state.days).flatMap((day) => day.urges || []);
-  cravingSummary.textContent = `我慢できた回数 ${urges.filter((urge) => urge.outcome === 'resisted').length}`;
+  const resisted = urges.filter((urge) => urge.outcome === 'resisted');
+  const todayResisted = (state.days[dateKey()]?.urges || []).filter((urge) => urge.outcome === 'resisted').length;
+  cravingSummary.textContent = `我慢できた 今日${todayResisted}回 ／ 合計${resisted.length}回`;
 }
+
+
+function renderWeeklyReview() {
+  const grid = document.getElementById('weeklyGrid');
+  const note = document.getElementById('weeklyNote');
+  if (!grid || !note) return;
+  const now = Date.now();
+  const records = allRecords();
+  const thisWeek = records.filter((item) => now - new Date(item.timestamp).getTime() < 7 * 86400000);
+  const lastWeek = records.filter((item) => {
+    const age = now - new Date(item.timestamp).getTime();
+    return age >= 7 * 86400000 && age < 14 * 86400000;
+  });
+  const diff = thisWeek.length - lastWeek.length;
+  const urges = Object.entries(state.days).flatMap(([dayKey, day]) => (day.urges || []).map((urge) => ({ ...urge, dayKey })));
+  const resistedWeek = urges.filter((urge) => urge.outcome === 'resisted' && now - new Date(urge.timestamp || urge.dayKey).getTime() < 7 * 86400000).length;
+  const resistedTotal = urges.filter((urge) => urge.outcome === 'resisted').length;
+  const counts = {};
+  thisWeek.forEach((item) => { if (item.context) counts[item.context] = (counts[item.context] || 0) + 1; });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  grid.innerHTML = `<div><strong>${thisWeek.length}本</strong><span>直近7日</span></div>`
+    + `<div><strong>${diff === 0 ? '±0' : diff > 0 ? `+${diff}` : diff}本</strong><span>その前の7日と比べて</span></div>`
+    + `<div class="resisted-box"><strong>${resistedWeek}回</strong><span>今週 我慢できた<br>合計 ${resistedTotal}回</span></div>`;
+  note.textContent = top
+    ? `多いのは「${top[0]}」（${top[1]}回）。そこだけ少し間を置けると大きいです。`
+    : '記録が増えると、多い場所・きっかけがここに出ます。';
+}
+function renderBackupBanner() {
+  const banner = document.getElementById('backupBanner');
+  if (!banner) return;
+  const hasRecords = allRecords().length > 0;
+  const last = state.settings.lastBackupAt ? new Date(state.settings.lastBackupAt).getTime() : 0;
+  const snooze = state.settings.backupSnoozeUntil ? new Date(state.settings.backupSnoozeUntil).getTime() : 0;
+  const due = hasRecords && Date.now() > snooze && (!last || Date.now() - last > 30 * 86400000);
+  banner.hidden = !due;
+  if (due && last) {
+    document.getElementById('backupBannerText').innerHTML = `前回のバックアップから1ヶ月以上たっています。<br>記録を守るため、保存しておきましょう。`;
+  }
+}
+document.getElementById('backupSnooze').addEventListener('click', () => {
+  state.settings.backupSnoozeUntil = new Date(Date.now() + 7 * 86400000).toISOString();
+  saveState(); renderBackupBanner();
+});
 
 function renderAnalysis() {
   const recent = allRecords().filter((item) => (Date.now() - new Date(item.timestamp).getTime()) <= 30 * 86400000);
@@ -3633,6 +3711,9 @@ async function exportJson() {
     } else {
       downloadFile(filename, content, 'application/json');
     }
+    state.settings.lastBackupAt = new Date().toISOString();
+    state.settings.backupSnoozeUntil = null;
+    saveState(); renderBackupBanner();
     backupStatus.textContent = 'JSONバックアップを保存しました。';
     showBackupNotice('保存しました', 'JSONバックアップを保存しました。');
   } catch (error) {
