@@ -375,8 +375,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .othello-result-actions { margin-top: 7px; padding: 9px 10px; border-radius: 13px; background: var(--gold-soft); }
 .othello-result-actions[hidden] { display: none; }
 .othello-result-actions p { margin: 0; color: var(--deep); font-size: 15px; font-weight: 800; line-height: 1.55; }
-.calculation-explanation { display: grid; gap: 5px; margin: 7px 0; padding: 10px 12px; border-radius: 11px; color: #41584e; background: #fffdf2; font-size: 15px; line-height: 1.55; }
-.calculation-explanation strong { color: var(--deep); font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 38px; margin-top: 7px; font-size: 11px; }
 .simple-retry-game[hidden] { display: none !important; }
 .abstinence-card { margin-top: 12px; padding: 16px; border: 1px solid #dce5dc; border-radius: 18px; background: linear-gradient(145deg, #f4f8f1, #fffaf0); box-shadow: 0 8px 22px rgba(61,83,64,.06); }
@@ -693,13 +691,45 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .simple-game-message { font-size: 19px; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
+
+/* v3.0.0: calm layout, tappable hero, place/trigger chips */
+.app-shell { display: flex; flex-direction: column; }
+.app-shell > .topbar { order: 0; }
+.app-shell > .date-strip { order: 1; }
+.app-shell > .hero-card { order: 2; cursor: pointer; }
+.app-shell > .quick-ticket-action { order: 3; }
+.app-shell > .schedule-card { order: 4; }
+.app-shell > .pace-card { order: 5; }
+.app-shell > .smoke-clock-card { order: 6; }
+.app-shell > .ticket-section { order: 7; }
+.app-shell > .data-shortcuts { order: 8; }
+.app-shell > .purchase-quick-card { order: 9; }
+.app-shell > .data-section { order: 10; }
+.app-shell > .craving-card { order: 11; }
+.app-shell > .abstinence-card { order: 12; }
+.app-shell > .data-history-section { order: 13; }
+.app-shell > .insight-section { order: 14; }
+.app-shell > .analysis-section { order: 15; }
+.app-shell > .achievement-section { order: 16; }
+.app-shell > .footer-note { order: 17; }
+.hero-card:active { transform: scale(.995); }
+.hero-card:focus-visible { outline: 3px solid rgba(228,185,120,.9); outline-offset: 3px; }
+.hero-tap-hint { margin: 10px 0 0; color: #d0ded4; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.choice-group { margin-top: 14px; }
+.choice-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.choice-chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--deep); background: var(--paper-2); font-size: 15px; font-weight: 800; cursor: pointer; }
+.choice-chip.selected { border-color: var(--deep); color: #fffdf7; background: var(--deep); }
+.choice-chip:active { transform: scale(.97); }
+.record-time-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 800; color: var(--deep); }
+.record-time-row[hidden] { display: none; }
+.record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <div>
-        <h1>smoke-app</h1><span class="app-version">v2.31.5</span>
+        <h1>smoke-app</h1><span class="app-version">v3.0.0</span>
       </div>
       <button class="icon-button manual-top-button" id="installInfo" aria-label="取扱説明書を開く">取説</button>
     </header>
@@ -709,18 +739,19 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <span id="todayLabel">今日</span>
       <span class="date-divider">/</span>
       <label class="goal-control">1日の目標
-        <input id="goalInput" type="number" min="1" max="60" step="1" inputmode="numeric" value="10" aria-label="1日の目標本数">
+        <input id="goalInput" type="number" min="1" max="40" step="1" inputmode="numeric" value="10" aria-label="1日の目標本数">
         <span>本</span>
       </label>
     </section>
 
-    <section class="hero-card" aria-live="polite">
+    <section class="hero-card" id="heroCard" role="button" tabindex="0" aria-label="チケットを使う画面を開く" aria-live="polite">
       <div class="hero-copy">
         <p class="eyebrow">今日の残り</p>
         <div class="remaining-line"><strong id="remainingCount">10</strong><span>枚</span></div>
         <p class="support-message" id="supportMessage">今日はここから。自分のペースでいこう。</p>
         <p class="goal-status" id="goalStatus">目標10本 ／ 実績0本</p>
         <p class="reduction-note" id="reductionNote">基準20本から50%減</p>
+        <p class="hero-tap-hint">タップでチケットを使う</p>
       </div>
       <div class="hero-side"><div class="ring" id="progressRing" aria-hidden="true"><span><b id="usedCount">0</b><small id="goalCaption">/ 10 使用</small></span></div><p class="hero-last-gap" id="heroLastGap">前回の禁煙時間：—</p></div>
     </section>
@@ -808,23 +839,22 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <section class="install-sheet context-sheet" role="dialog" aria-modal="true" aria-labelledby="contextTitle">
         <button class="close-button" id="closeContextModal" aria-label="閉じる">×</button>
         <p class="eyebrow">RECORD CONTEXT</p>
-        <h2 id="contextTitle">場所・きっかけを選択</h2>
-        <p class="context-modal-lead">場所・きっかけを選ぶとチケットを1枚使えます。</p>
+        <h2 id="contextTitle">場所ときっかけを選択</h2>
+        <p class="context-modal-lead">場所ときっかけを選んでください。</p>
         <div class="context-picker">
-          <div class="context-heading"><span>場所・きっかけ</span><small>必須</small></div>
-          <select id="contextSelect" required aria-label="喫煙した場所・きっかけ">
-            <option value="">選択してください</option>
-          </select>
+          <div class="choice-group">
+            <div class="context-heading"><span>場所</span><small>必須</small></div>
+            <div class="choice-chips" id="placeChoices" role="group" aria-label="場所"></div>
+          </div>
+          <div class="choice-group">
+            <div class="context-heading"><span>きっかけ</span><small>必須</small></div>
+            <div class="choice-chips" id="triggerChoices" role="group" aria-label="きっかけ"></div>
+          </div>
+          <div class="record-time-row" id="recordTimeRow" hidden>
+            <label for="recordTime">時刻</label>
+            <input id="recordTime" type="time" value="12:00">
+          </div>
           <p class="context-edit-notice" id="contextEditNotice"></p>
-          <details class="context-manager" id="contextManager">
-            <summary>候補を編集・追加</summary>
-            <div class="context-add-row">
-              <input id="contextInput" type="text" maxlength="30" placeholder="例：休憩時間" aria-label="候補名">
-              <button id="addContext" type="button">追加</button>
-            </div>
-            <div class="context-list" id="contextList"></div>
-            <p class="context-help">前回使った候補が上に、同じ条件では使用回数が多い候補が上に並びます。×で候補から削除できます。過去の記録は残ります。</p>
-          </details>
         </div>
         <button class="primary-button" id="confirmConsume"><span class="button-icon">＋</span> この場所でチケットを使う</button>
         <button class="secondary-button" id="cancelContextModal">キャンセル</button>
@@ -1069,6 +1099,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <h2 id="dayDetailTitle">喫煙履歴</h2>
       <p class="day-detail-summary" id="dayDetailSummary"></p>
       <div class="day-detail-list" id="dayDetailList"></div>
+      <button class="primary-button" id="addPastRecord">この日に記録を追加</button>
       <button class="secondary-button" id="doneDayDetail">閉じる</button>
     </section>
   </div>
@@ -1131,27 +1162,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <div class="othello-stats" id="othelloStats" aria-live="polite"></div>
         <button type="button" class="secondary-button simple-retry-game" id="simpleRetryGame" hidden>リトライ</button>
       </div>
-      <div class="game-stage legacy-game-ui">
-        <canvas id="blockGame" class="block-game" width="300" height="450" aria-label="テトリス風ミニゲーム"></canvas>
-        <div class="game-over-overlay" id="gameOverOverlay" hidden><strong>GAME OVER</strong><span>ブロックが積み上がりました</span><button type="button" id="overlayRetry">リトライ</button></div>
-      </div>
-      <div class="next-block-row legacy-game-ui"><span>NEXT</span><canvas id="nextBlock" width="96" height="72" aria-label="次のブロック"></canvas><button type="button" class="fullscreen-button" id="fullscreenGame">横画面で最大化</button><button type="button" class="stop-game-button" id="stopGameButton">ゲームを止める</button></div>
-      <button type="button" class="battle-toggle legacy-game-ui" id="battleModeButton">コンピュータ対戦を開始</button>
-      <div class="battle-panel legacy-game-ui" id="battlePanel" hidden>
-        <div class="battle-heading"><span>COMPUTER</span><b id="battleStatus">対戦中</b></div>
-        <canvas id="opponentGame" width="240" height="360" aria-label="コンピュータの盤面"></canvas>
-      </div>
-      <div class="game-controls legacy-game-ui" aria-label="ゲーム操作">
-        <button type="button" data-game-action="left">←</button>
-        <button type="button" data-game-action="rotate">↻</button>
-        <button type="button" data-game-action="right">→</button>
-        <button type="button" data-game-action="drop">↓</button>
-      </div>
-      <p class="game-score legacy-game-ui" id="gameScore">スコア 0</p>
-      <p class="score-note legacy-game-ui">ゲームの点数は1週間でリセットされます。</p>
-      <p class="game-status legacy-game-ui" id="gameStatus" hidden>GAME OVER</p>
-      <button class="secondary-button game-retry legacy-game-ui" id="retryGame" hidden>リトライ</button>
-      <button class="secondary-button bonus-game legacy-game-ui" id="bonusGameButton" hidden>ボーナス5分ゲームを続ける</button>
       <button class="secondary-button" id="resistedButton">我慢できた</button>
       <button class="secondary-button" id="smokedAfterCravingButton">やっぱり吸った</button>
     </section>
@@ -1201,6 +1211,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="purchase-form">
         <label for="purchaseDate">購入日<input id="purchaseDate" type="date"></label>
         <label for="purchaseAmount">金額<input id="purchaseAmount" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="例：600"></label>
+        <label for="purchasePacks">箱数<input id="purchasePacks" type="number" min="1" max="100" step="1" inputmode="numeric" value="1"></label>
         <button type="button" id="addPurchase">購入を記録</button>
       </div>
       <p class="settings-status" id="purchaseStatus" role="status"></p>
@@ -1226,8 +1237,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="eyebrow">STEP PLAN</p>
       <h2>段階的な目標</h2>
       <p>今の本数から最終目標へ、週ごとに少しずつ近づけます。設定すると新しい日の目標に反映されます。</p>
-      <div class="form-field"><label for="planStart">開始本数</label><div class="input-with-unit"><input id="planStart" type="number" min="1" max="60"><span>本</span></div></div>
-      <div class="form-field"><label for="planTarget">最終目標</label><div class="input-with-unit"><input id="planTarget" type="number" min="1" max="60"><span>本</span></div></div>
+      <div class="form-field"><label for="planStart">開始本数</label><div class="input-with-unit"><input id="planStart" type="number" min="1" max="40"><span>本</span></div></div>
+      <div class="form-field"><label for="planTarget">最終目標</label><div class="input-with-unit"><input id="planTarget" type="number" min="1" max="40"><span>本</span></div></div>
       <div class="form-field"><label for="planWeeks">かける期間</label><div class="input-with-unit"><input id="planWeeks" type="number" min="1" max="52"><span>週間</span></div></div>
       <button class="secondary-button settings-save" id="savePlan">段階目標を開始・更新</button>
       <p class="settings-status" id="planStatus" role="status"></p>
@@ -1236,10 +1247,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <section class="subpage-card">
       <p class="eyebrow">BACKUP</p>
       <h2>データ管理</h2>
-      <p>端末変更やブラウザのデータ削除に備えて、定期的にバックアップしてください。</p>
+      <p>記録は3年分残ります。端末変更やブラウザのデータ削除に備えて、定期的にバックアップしてください。</p>
+      <p class="settings-status" id="storageStatus" role="status"></p>
       <div class="settings-actions">
         <button class="secondary-button" id="exportJson">JSONバックアップ（保存先を選ぶ）</button>
         <label class="secondary-button file-button">バックアップを復元<input id="importBackup" type="file" accept="application/json,.json"></label>
+        <button class="secondary-button" id="exportCsv">CSVで履歴を保存</button>
       </div>
       <p class="settings-status" id="backupStatus" role="status"></p>
     </section>
@@ -1249,7 +1262,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <h2>計算イメージ</h2>
       <div class="preview-row"><span>1本あたり</span><strong id="previewUnit">—</strong></div>
       <div class="preview-row"><span>普段の1日分</span><strong id="previewBaseline">—</strong></div>
-      <div class="preview-row"><span>目標10本なら</span><strong id="previewGoal">—</strong></div>
+      <div class="preview-row"><span id="previewGoalLabel">目標10本なら</span><strong id="previewGoal">—</strong></div>
       <p class="small-note">節約額は「普段の本数」とその日の記録本数との差を、入力した価格から算出した目安です。</p>
     </section>
 
@@ -1271,8 +1284,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <h2>基本の使い方</h2>
       <ol class="manual-steps">
         <li><b>目標を入力</b><span>画面上部の「1日の目標」に、10本や5本などを入力します。1〜60本に対応しています。</span></li>
-        <li><b>チケットを使う</b><span>ホーム画面上部の「チケットを使う」で「1本吸った」をタップします。続けて場所・きっかけの選択画面が開くので、食後、職場、寝る前などから選び、「この場所でチケットを使う」を押します。</span></li>
-        <li><b>候補を編集する</b><span>場所・きっかけの選択画面から候補を追加・削除できます。選択を忘れても、使用履歴から後で場所・きっかけを追加できます。</span></li>
+        <li><b>チケットを使う</b><span>「今日の残り」のカードか「1本吸った」をタップします。場所ときっかけを分けて選んで、「この場所でチケットを使う」を押します。前回の場所ときっかけが最初に選ばれています。</span></li>
+        <li><b>あとから直す</b><span>使用履歴の「場所」から、場所ときっかけをあとで直せます。達成カレンダーで日を選ぶと、忘れた記録も追加できます。</span></li>
         <li><b>記録を振り返る</b><span>カレンダーの日付をタップすると、その日の本数、時刻、場所・きっかけを確認できます。</span></li>
       </ol>
     </section>
@@ -1302,7 +1315,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <h2>分析・目標・バックアップ</h2>
       <p>過去30日の本数、場所・きっかけ、時間帯、我慢できた回数を「吸いやすいパターン」で確認できます。設定ページでは、開始本数から最終目標へ週単位で近づく段階目標を作れます。</p>
       <p>同じ設定ページの「JSONでバックアップ」から全データを保存し、「バックアップを復元」から戻せます。CSVは喫煙履歴を表計算ソフトで確認したい時に使えます。端末変更前には必ずJSONバックアップを作成してください。</p>
-      <p>履歴の「時刻」「削除」ボタンから、過去の記録を修正・削除できます。通知は許可した端末で、設定ページを開いている間の朝・夜に表示されます。</p>
+      <p>履歴の「時刻」「削除」ボタンから、過去の記録を修正・削除できます。達成カレンダーで日を選ぶと、その日に記録を追加できます。記録は3年分残ります。</p>
     </section>
 
     <section class="subpage-card">
@@ -1330,7 +1343,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <section class="notice-card">
       <strong>大切な注意</strong>
       <p>このアプリの健康情報は一般的な目安で、医療上の助言や診断の代わりにはなりません。特に妊娠中、持病がある場合、禁煙補助薬を使う場合は医療者へ相談してください。</p>
-      <p>ゲームの点数は1週間でリセットされます。</p>
       <p class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</p>
     </section>
   </main></div>
@@ -1342,6 +1354,12 @@ const SMOKE_TICKET_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   const settingsView = document.getElementById('singleSettingsView');
   const manualView = document.getElementById('singleManualView');
   function show(view){
+    if (view === 'home') {
+      try {
+        const saved = JSON.parse(localStorage.getItem('smoke-ticket-state-v2') || '{}');
+        if (saved.settings?.packPrice > 0 && !(Number.isInteger(saved.settings?.wakeHour) && Number.isInteger(saved.settings?.sleepHour))) view = 'settings';
+      } catch {}
+    }
     if (view === 'settings') { appView.style.display='none'; settingsView.classList.add('active'); manualView.classList.remove('active'); }
     else if (view === 'manual') { appView.style.display='none'; manualView.classList.add('active'); settingsView.classList.remove('active'); }
     else { appView.style.display='block'; settingsView.classList.remove('active'); manualView.classList.remove('active'); }
@@ -1372,6 +1390,9 @@ const DEFAULT_SCHEDULE = [
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
 const STORAGE_KEY = 'smoke-ticket-state-v2';
+const RETENTION_DAYS = 1096; // 約3年分
+const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
+const TRIGGERS = ['朝食後', '昼食後', '夕食後', '食後', '休憩', '帰宅後', '寝る前', 'その他'];
 let chartPeriod = 'week';
 let advicePeriod = 'today';
 let state = loadState();
@@ -1380,15 +1401,23 @@ state.settings.sleepHour = normalizeHour(state.settings.sleepHour, null, 20, 24)
 state.settings.contexts = normalizeContexts([...(state.settings.contexts || []), ...(state.settings.schedule?.categories || [])]);
 state.settings.workOverrides = normalizeWorkOverrides(state.settings.workOverrides);
 state.settings.schedule = normalizeSchedule(state.settings.schedule);
-state.settings.goal = state.settings.schedule.count;
-if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.schedule.count;
-if (hasTimeSettings() && state.settings.schedule.generatedDate !== dateKey()) {
-  state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
-  state.settings.schedule.generatedDate = dateKey();
-  saveState();
+if (state.settings.plan?.enabled) {
+  state.settings.goal = planGoalFor(dateKey());
+  if (state.settings.schedule.count !== state.settings.goal || state.settings.schedule.items.length !== state.settings.goal) {
+    state.settings.schedule.count = state.settings.goal;
+    state.settings.schedule.items = generateSchedule(state.settings.goal, new Date());
+    state.settings.schedule.generatedDate = dateKey();
+  }
+  if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.goal;
+} else {
+  state.settings.goal = state.settings.schedule.count;
+  if (state.days[dateKey()]) state.days[dateKey()].goal = state.settings.schedule.count;
 }
 let toastTimer;
 let pendingContext = null;
+let selectedPlace = '';
+let selectedTrigger = '';
+let currentDayDetailKey = null;
 
 const $ = (selector) => document.querySelector(selector);
 const todayLabel = $('#todayLabel');
@@ -1418,10 +1447,10 @@ const timeChart = $('#timeChart');
 const adviceCard = $('#adviceCard');
 const achievementCalendar = $('#achievementCalendar');
 const streakCount = $('#streakCount');
-const contextSelect = $('#contextSelect');
-const contextInput = $('#contextInput');
-const contextList = $('#contextList');
-const contextManager = $('#contextManager');
+const placeChoices = $('#placeChoices');
+const triggerChoices = $('#triggerChoices');
+const recordTimeRow = $('#recordTimeRow');
+const recordTime = $('#recordTime');
 const contextPicker = $('.context-picker');
 const scheduleToggle = $('#scheduleToggle');
 const scheduleBody = $('#scheduleBody');
@@ -1458,21 +1487,7 @@ const abstinenceMessage = $('#abstinenceMessage');
 const abstinenceTimeline = $('#abstinenceTimeline');
 const cravingModal = $('#cravingModal');
 const cravingTimer = $('#cravingTimer');
-const blockGame = $('#blockGame');
-const gameScore = $('#gameScore');
-const gameStatus = $('#gameStatus');
-const retryGame = $('#retryGame');
-const bonusGameButton = $('#bonusGameButton');
-const gameOverOverlay = $('#gameOverOverlay');
-const overlayRetry = $('#overlayRetry');
-const nextBlock = $('#nextBlock');
-const fullscreenGame = $('#fullscreenGame');
-const stopGameButton = $('#stopGameButton');
 const cravingSheet = document.querySelector('.craving-sheet');
-const battleModeButton = $('#battleModeButton');
-const battlePanel = $('#battlePanel');
-const opponentGame = $('#opponentGame');
-const battleStatus = $('#battleStatus');
 const simpleGamePicker = $('#simpleGamePicker');
 const simpleGameShell = $('#simpleGameShell');
 const simpleGameTitle = $('#simpleGameTitle');
@@ -1675,23 +1690,18 @@ function generateSchedule(count, date = new Date()) {
   const wakeHour = Number(state?.settings?.wakeHour);
   const sleepHour = Number(state?.settings?.sleepHour);
   const hasTimes = Number.isFinite(wakeHour) && Number.isFinite(sleepHour);
-  const start = hasTimes ? wakeHour * 60 : 8 * 60;
-  let end = hasTimes ? sleepHour * 60 : 22 * 60;
-  if (end <= start) end += 24 * 60;
-  if (safeCount === 1) return [{ time: formatScheduleMinutes(start + 30), category: '朝食' }];
-  const work = getWorkWindowForDate(date);
-  const slotStep = safeCount > Math.floor((end - start) / 30) ? 15 : 30;
-  const anchors = [start + 30, 12 * 60 + 30, 18 * 60 + 30, 20 * 60 + 30];
-  if (work) anchors.push(11 * 60, work.end >= 15 * 60 ? 14 * 60 : 12 * 60);
-  const values = new Set();
-  anchors.filter((value) => value >= start && value <= end).forEach((value) => values.add(Math.round(value / slotStep) * slotStep));
-  for (let index = 0; values.size < safeCount && index < safeCount * 12; index += 1) {
-    const value = Math.round((start + (end - start) * (index + 1) / (safeCount + 1)) / slotStep) * slotStep;
-    if (value >= start && value <= end) values.add(value);
+  const start = (hasTimes ? wakeHour * 60 : 8 * 60) + 30;
+  let end = (hasTimes ? sleepHour * 60 : 22 * 60) - 30;
+  if (end <= start) end = start + 60;
+  const step = safeCount > Math.floor((end - start) / 30) + 1 ? 15 : 30;
+  const minutesList = [];
+  for (let index = 0; index < safeCount; index += 1) {
+    const raw = safeCount === 1 ? start : start + (end - start) * index / (safeCount - 1);
+    let minutes = Math.round(raw / step) * step;
+    if (minutesList.length && minutes <= minutesList[minutesList.length - 1]) minutes = minutesList[minutesList.length - 1] + step;
+    minutesList.push(Math.min(minutes, 23 * 60 + 45));
   }
-  const sorted = [...values].sort((a, b) => a - b).slice(0, safeCount);
-  while (sorted.length < safeCount) sorted.push(Math.round((start + (end - start) * (sorted.length + 1) / (safeCount + 1)) / slotStep) * slotStep);
-  return sorted.sort((a, b) => a - b).slice(0, safeCount).map((minutes) => ({ time: formatScheduleMinutes(minutes, slotStep), category: scheduleCategoryForTime(minutes % (24 * 60), date) }));
+  return minutesList.map((minutes) => ({ time: formatScheduleMinutes(minutes, step), category: scheduleCategoryForTime(minutes % (24 * 60), date) }));
 }
 function normalizeActualPackRemaining(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -1718,7 +1728,7 @@ function normalizeReward(value) {
 }
 function normalizePurchaseHistory(value) {
   if (!Array.isArray(value)) return [];
-  return value.map((item) => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(item?.date || '') ? item.date : '', amount: clampPositive(item?.amount, 0, 100000), timestamp: item?.timestamp && !Number.isNaN(new Date(item.timestamp).getTime()) ? new Date(item.timestamp).toISOString() : null }))
+  return value.map((item) => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(item?.date || '') ? item.date : '', amount: clampPositive(item?.amount, 0, 100000), packs: Math.min(100, Math.max(0, Math.round(Number(item?.packs) || 0))), timestamp: item?.timestamp && !Number.isNaN(new Date(item.timestamp).getTime()) ? new Date(item.timestamp).toISOString() : null }))
     .filter((item) => item.date && item.amount > 0).slice(-3650);
 }
 function normalizeGameStats(value) {
@@ -1738,12 +1748,64 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
 }
 
+function migratePlaceTrigger(item) {
+  let place = PLACES.includes(item?.place) ? item.place : '';
+  let trigger = TRIGGERS.includes(item?.trigger) ? item.trigger : '';
+  const context = String(item?.context || '').trim();
+  if ((!place || !trigger) && context) {
+    const parts = context.split('・').map((part) => part.trim());
+    parts.forEach((part) => {
+      if (!place && PLACES.includes(part)) place = part;
+      if (!trigger && TRIGGERS.includes(part)) trigger = part;
+    });
+    if (!place || !trigger) {
+      const map = {
+        '朝食': ['', '朝食後'], '朝の食後': ['', '朝食後'], '朝食後': ['', '朝食後'],
+        '昼食後': ['', '昼食後'], '夕食後': ['', '夕食後'], '食後': ['', '食後'],
+        '作業所B休憩': ['作業所B', '休憩'], '職場': ['作業所B', '休憩'], '休憩': ['', '休憩'],
+        '帰宅後': ['自宅', '帰宅後'], '寝る前': ['自宅', '寝る前'], '自宅': ['自宅', ''],
+        '外出先': ['外出先', ''], 'その他': ['その他', 'その他']
+      };
+      const mapped = map[context];
+      if (mapped) { place = place || mapped[0]; trigger = trigger || mapped[1]; }
+    }
+  }
+  return { place: place || 'その他', trigger: trigger || 'その他' };
+}
+function isValidDateKey(key) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key || '')) return false;
+  const date = parseKey(key);
+  return dateKey(date) === key;
+}
+function normalizeDays(value, strict = false) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return strict ? null : {};
+  const result = {};
+  for (const [key, day] of Object.entries(value)) {
+    if (!isValidDateKey(key) || !day || typeof day !== 'object' || Array.isArray(day) || !Array.isArray(day.used)) {
+      if (strict) return null;
+      continue;
+    }
+    const used = [];
+    for (const item of day.used) {
+      const time = new Date(item?.timestamp).getTime();
+      if (!item || typeof item !== 'object' || !Number.isFinite(time)) {
+        if (strict) return null;
+        continue;
+      }
+      const { place, trigger } = migratePlaceTrigger(item);
+      used.push({ id: String(item.id || time), timestamp: new Date(time).toISOString(), place, trigger, context: `${place}・${trigger}` });
+    }
+    const urges = Array.isArray(day.urges) ? day.urges.filter((urge) => urge && typeof urge === 'object' && Number.isFinite(new Date(urge.timestamp).getTime())).map((urge) => ({ id: String(urge.id || urge.timestamp), timestamp: new Date(urge.timestamp).toISOString(), outcome: urge.outcome === 'smoked' ? 'smoked' : 'resisted', delaySeconds: Math.max(0, Number(urge.delaySeconds) || 0), gameScore: Math.max(0, Number(urge.gameScore) || 0) })) : [];
+    result[key] = { goal: clampGoal(day.goal), used, urges, completed: Boolean(day.completed) };
+  }
+  return result;
+}
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100), baselineCigarettes: clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), purchaseHistory: normalizePurchaseHistory(saved.settings?.purchaseHistory), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
-      days: saved.days && typeof saved.days === 'object' ? saved.days : {},
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: Math.max(1, clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100)), baselineCigarettes: Math.max(1, clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100)), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), purchaseHistory: normalizePurchaseHistory(saved.settings?.purchaseHistory), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt) },
+      days: normalizeDays(saved.days),
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
     };
@@ -1753,9 +1815,15 @@ function loadState() {
 }
 
 function saveState() {
-  const keys = Object.keys(state.days).sort().slice(-120);
+  const keys = Object.keys(state.days).sort().slice(-RETENTION_DAYS);
   state.days = Object.fromEntries(keys.map((key) => [key, state.days[key]]));
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch (error) {
+    try { showToast('保存できませんでした。バックアップを取ってください'); } catch {}
+    return false;
+  }
 }
 
 function hasBasicTobaccoData() {
@@ -1817,8 +1885,8 @@ function planGoalFor(key) {
   const plan = normalizePlan(state.settings.plan);
   if (!plan.enabled) return state.settings.goal;
   const elapsed = Math.max(0, Math.floor((parseKey(key) - parseKey(plan.startDate)) / 86400000));
-  const week = Math.min(plan.weeks, Math.floor(elapsed / 7));
-  const progress = plan.weeks <= 1 ? 1 : week / (plan.weeks - 1);
+  const week = Math.min(Math.max(0, plan.weeks - 1), Math.floor(elapsed / 7));
+  const progress = plan.weeks <= 1 ? 1 : Math.min(1, week / (plan.weeks - 1));
   return clampGoal(Math.round(plan.start + (plan.target - plan.start) * progress));
 }
 
@@ -1829,7 +1897,15 @@ function prepareCurrentDay() {
     const oldDay = state.days[previous];
     oldDay.completed = oldDay.used.length <= oldDay.goal;
   }
-  if (!state.days[key]) state.days[key] = { goal: planGoalFor(key), used: [], urges: [], completed: false };
+  if (!state.days[key]) {
+    state.days[key] = { goal: planGoalFor(key), used: [], urges: [], completed: false };
+    if (state.settings.plan?.enabled && state.settings.schedule.count !== state.days[key].goal) {
+      state.settings.goal = state.days[key].goal;
+      state.settings.schedule.count = state.days[key].goal;
+      state.settings.schedule.items = generateSchedule(state.days[key].goal, new Date());
+      state.settings.schedule.generatedDate = key;
+    }
+  }
   state.days[key].goal = clampGoal(state.days[key].goal || state.settings.goal);
   if (!Array.isArray(state.days[key].urges)) state.days[key].urges = [];
   state.lastOpenedDate = key;
@@ -1844,6 +1920,7 @@ function getToday() {
 function isAchieved(day, key) {
   if (!day) return false;
   const today = dateKey();
+  if (key > today) return false;
   if (key === today) return day.used.length <= day.goal && day.used.length > 0;
   return day.completed === true || day.used.length <= day.goal;
 }
@@ -1981,16 +2058,20 @@ function updateConsumeAvailability() {
   smokeButton.title = '';
 }
 
+function recordLabel(item) {
+  const { place, trigger } = migratePlaceTrigger(item);
+  return `${place}・${trigger}`;
+}
 function renderHistory(today) {
   if (!today.used.length) {
     historyList.innerHTML = '<p class="empty-state">まだ記録はありません。最初の1本を記録するとここに表示されます。</p>';
     return;
   }
-  historyList.innerHTML = [...today.used].reverse().map((item, index) => {
+  const sorted = [...today.used].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  historyList.innerHTML = sorted.map((item, index) => {
     const time = new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-    const context = item.context ? `${escapeHTML(item.context)} · ` : '';
-    const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">${item.context ? '場所' : '場所を追加'}</button><button class="history-record-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${dateKey()}" data-id="${item.id}">削除</button></span>`;
-    return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${context}${index === 0 ? '最新の記録' : 'チケットを使用'}</span>${action}</div>`;
+    const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">場所</button><button class="history-record-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${dateKey()}" data-id="${item.id}">削除</button></span>`;
+    return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最新の記録' : 'チケットを使用'}</span>${action}</div>`;
   }).join('');
 }
 
@@ -2063,8 +2144,8 @@ function renderPurchaseSummary() {
 }
 function renderReward() {
   const reward = state.settings.reward || { name: '', amount: 0 };
-  rewardNameInput.value = reward.name;
-  rewardAmountInput.value = reward.amount || '';
+  if (document.activeElement !== rewardNameInput) rewardNameInput.value = reward.name;
+  if (document.activeElement !== rewardAmountInput) rewardAmountInput.value = reward.amount || '';
   rewardStatus.textContent = '';
   if (!reward.name || !reward.amount) {
     rewardProgress.hidden = true;
@@ -2222,7 +2303,7 @@ function renderActualPackPace() {
   const checkedLabel = formatActualPackCheckedAt(state.settings.actualPackCheckedAt);
   state.settings.actualPackRemaining = remaining;
   paceHeading.textContent = `実際の残り${remaining === null ? '未設定' : `${remaining}本`}`;
-  actualPackRemaining.value = remaining === null ? '' : String(remaining);
+  if (document.activeElement !== actualPackRemaining) actualPackRemaining.value = remaining === null ? '' : String(remaining);
   if (remaining === null) {
     paceSurfaceSummary.innerHTML = '箱の残り本数を入力すると参考ペースを表示します。<small>吸う予定ではなく、実際の箱の残りを時間に置いた参考表示です。</small>';
     paceTimeline.innerHTML = '<p class="pace-warning">例：箱の中に実際に6本残っている場合は「6」と入力します。</p>';
@@ -2280,6 +2361,7 @@ function saveScheduleFromUI() {
 }
 function applyLinkedScheduleCount(count) {
   const linkedCount = clampGoal(count);
+  if (state.settings.plan?.enabled) state.settings.plan.enabled = false;
   const today = getToday();
   state.settings.goal = linkedCount;
   today.goal = linkedCount;
@@ -2292,6 +2374,7 @@ function applyLinkedScheduleCount(count) {
 }
 function addScheduleItem() {
   const items = state.settings.schedule.items;
+  if (items.length >= MAX_GOAL) { showToast('目安は40本までです'); return; }
   const last = items[items.length - 1];
   let minutes = last ? Number(last.time.slice(0, 2)) * 60 + Number(last.time.slice(3)) + 30 : 8 * 60 + 30;
   minutes = Math.min(23 * 60 + 30, minutes);
@@ -2308,43 +2391,79 @@ function addScheduleCategory() {
   if (!name) return;
   const category = name.slice(0, 30);
   if (!state.settings.schedule.categories.includes(category)) state.settings.schedule.categories.push(category);
-  if (!state.settings.contexts.includes(category)) state.settings.contexts.push(category);
   scheduleCategoryInput.value = '';
-  saveState(); renderSchedule(); renderContextControls();
+  saveState(); renderSchedule();
+}
+function lastPlaceTrigger() {
+  const records = validSmokingRecords();
+  const latest = records[records.length - 1];
+  return latest ? migratePlaceTrigger(latest) : { place: '', trigger: '' };
 }
 function openConsumeContext() {
-  const today = getToday();
+  getToday();
   pendingContext = null;
+  const last = lastPlaceTrigger();
+  selectedPlace = last.place;
+  selectedTrigger = last.trigger;
   contextEditNotice.textContent = '';
-  renderContextControls('');
+  recordTimeRow.hidden = true;
+  confirmConsume.innerHTML = '<span class="button-icon">＋</span> この場所でチケットを使う';
+  renderContextControls();
   contextModal.hidden = false;
-  contextSelect.focus();
 }
-
 function closeConsumeContext() {
   contextModal.hidden = true;
   pendingContext = null;
   contextEditNotice.textContent = '';
+  recordTimeRow.hidden = true;
 }
-
+function adjustPackRemaining(delta) {
+  const current = normalizeActualPackRemaining(state.settings.actualPackRemaining);
+  if (current === null) return;
+  state.settings.actualPackRemaining = Math.max(0, current + delta);
+  state.settings.actualPackCheckedAt = new Date().toISOString();
+}
 function consume() {
-  const today = getToday();
-  if (!contextSelect.value.trim()) {
-    showToast('場所・きっかけを選択してください');
-    contextSelect.focus();
+  if (!selectedPlace || !selectedTrigger) {
+    showToast('場所ときっかけを選んでください');
     return false;
   }
-  today.used.push({ id: crypto.randomUUID?.() || String(Date.now()), timestamp: new Date().toISOString(), context: contextSelect.value.trim() });
+  const context = `${selectedPlace}・${selectedTrigger}`;
+  if (pendingContext?.mode === 'edit') {
+    const item = state.days[pendingContext.dayKey]?.used?.find((entry) => entry.id === pendingContext.id);
+    if (!item) return false;
+    item.place = selectedPlace; item.trigger = selectedTrigger; item.context = context;
+    saveState(); render();
+    if (!dayDetailModal.hidden) openDayDetail(pendingContext.dayKey);
+    showToast('場所ときっかけを保存しました');
+    return true;
+  }
+  if (pendingContext?.mode === 'add') {
+    const dayKey = pendingContext.dayKey;
+    if (!state.days[dayKey]) state.days[dayKey] = { goal: planGoalFor(dayKey), used: [], urges: [], completed: false };
+    const [hour, minute] = String(recordTime.value || '12:00').split(':').map(Number);
+    const date = parseKey(dayKey); date.setHours(hour || 0, minute || 0, 0, 0);
+    if (date.getTime() > Date.now()) { showToast('未来の時刻には記録できません'); return false; }
+    state.days[dayKey].used.push({ id: crypto.randomUUID?.() || String(Date.now()), timestamp: date.toISOString(), place: selectedPlace, trigger: selectedTrigger, context });
+    saveState(); render();
+    if (!dayDetailModal.hidden) openDayDetail(dayKey);
+    showToast('記録を追加しました');
+    return true;
+  }
+  const today = getToday();
+  today.used.push({ id: crypto.randomUUID?.() || String(Date.now()), timestamp: new Date().toISOString(), place: selectedPlace, trigger: selectedTrigger, context });
+  adjustPackRemaining(-1);
   render();
   showToast(today.used.length > today.goal ? '目標超過分を追加記録しました' : 'チケットを1枚使いました');
   return true;
 }
-
 function undo() {
   const today = getToday();
   if (!today.used.length) return;
-  today.used.pop();
+  const latest = [...today.used].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+  today.used = today.used.filter((item) => item.id !== latest.id);
   today.completed = false;
+  adjustPackRemaining(1);
   render();
   showToast('直前の記録を取り消しました');
 }
@@ -2494,17 +2613,17 @@ function renderCalendar() {
 }
 
 function openDayDetail(key) {
+  currentDayDetailKey = key;
   const day = state.days[key];
   const date = parseKey(key);
-  const used = day?.used || [];
+  const used = [...(day?.used || [])].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
   dayDetailTitle.textContent = formatDate(date);
   dayDetailSummary.textContent = day ? `${used.length}本 ／ 目標 ${day.goal}本` : '記録はありません';
   dayDetailList.innerHTML = used.length
-    ? [...used].reverse().map((item, index) => {
+    ? used.map((item, index) => {
       const time = new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-      const context = item.context ? `${escapeHTML(item.context)} · ` : '';
-      const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${key}" data-id="${item.id}">${item.context ? '場所' : '場所を追加'}</button><button class="history-record-edit" type="button" data-day-key="${key}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${key}" data-id="${item.id}">削除</button></span>`;
-      return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${context}${index === 0 ? '最後の記録' : 'チケットを使用'}</span>${action}</div>`;
+      const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${key}" data-id="${item.id}">場所</button><button class="history-record-edit" type="button" data-day-key="${key}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${key}" data-id="${item.id}">削除</button></span>`;
+      return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最後の記録' : 'チケットを使用'}</span>${action}</div>`;
     }).join('')
     : '<p class="empty-state">この日の喫煙記録はありません。</p>';
   dayDetailModal.hidden = false;
@@ -2515,107 +2634,33 @@ function closeDayDetail() { dayDetailModal.hidden = true; }
 function startContextEdit(dayKey, id) {
   const item = state.days[dayKey]?.used?.find((entry) => entry.id === id);
   if (!item) return;
-  pendingContext = { dayKey, id };
-  contextSelect.value = item.context || '';
-  contextEditNotice.textContent = 'この記録に適用する候補を選んでください';
-  contextModal.hidden = false;
-  contextSelect.focus();
-  showToast('候補を選ぶと記録に保存されます');
-}
-
-function applyContextSelection() {
-  updateConsumeAvailability();
-  if (!pendingContext) {
-    saveState();
-    return;
-  }
-  const { dayKey, id } = pendingContext;
-  const item = state.days[dayKey]?.used?.find((entry) => entry.id === id);
-  if (!item) return;
-  item.context = contextSelect.value.trim();
-  pendingContext = null;
-  contextEditNotice.textContent = '';
-  saveState();
-  render();
-  closeConsumeContext();
-  if (!dayDetailModal.hidden) openDayDetail(dayKey);
-  showToast('記録に場所・きっかけを保存しました');
-}
-
-function getSortedContexts() {
-  const original = state.settings.contexts || [];
-  const usage = new Map(original.map((context, index) => [context, { context, index, count: 0, last: 0 }]));
-  Object.values(state.days).forEach((day) => (day.used || []).forEach((item) => {
-    if (!usage.has(item.context)) return;
-    const timestamp = new Date(item.timestamp).getTime();
-    const stat = usage.get(item.context);
-    stat.count += 1;
-    if (Number.isFinite(timestamp)) stat.last = Math.max(stat.last, timestamp);
-  }));
-  return [...usage.values()].sort((a, b) => b.last - a.last || b.count - a.count || a.index - b.index).map((item) => item.context);
-}
-function renderContextControls(selected = contextSelect.value) {
-  const contexts = getSortedContexts();
-  contextSelect.replaceChildren(new Option('選択してください', ''));
-  contexts.forEach((context) => contextSelect.appendChild(new Option(context, context)));
-  contextSelect.value = contexts.includes(selected) ? selected : '';
-  contextList.replaceChildren();
-  if (!contexts.length) {
-    const empty = document.createElement('p');
-    empty.className = 'context-empty';
-    empty.textContent = '候補はまだありません。';
-    contextList.appendChild(empty);
-    return;
-  }
-  contexts.forEach((context) => {
-    const row = document.createElement('div');
-    row.className = 'context-row';
-    const label = document.createElement('span');
-    label.textContent = context;
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'context-remove';
-    remove.dataset.context = context;
-    remove.setAttribute('aria-label', `${context}を候補から削除`);
-    remove.textContent = '×';
-    row.append(label, remove);
-    contextList.appendChild(row);
-  });
-}
-
-function addContext() {
-  const value = contextInput.value.trim();
-  if (!value) return;
-  if (state.settings.contexts.includes(value)) {
-    contextSelect.value = value;
-    showToast('その候補はすでに登録されています');
-    return;
-  }
-  if (state.settings.contexts.length >= 30) {
-    showToast('候補は30件まで登録できます');
-    return;
-  }
-  state.settings.contexts.push(value);
-  if (!state.settings.schedule.categories.includes(value)) state.settings.schedule.categories.push(value);
-  contextInput.value = '';
-  renderContextControls(value);
-  saveState();
-  showToast(`「${value}」を候補に追加しました`);
-}
-
-function removeContext(context) {
-  const index = state.settings.contexts.indexOf(context);
-  if (index < 0) return;
-  const [removed] = state.settings.contexts.splice(index, 1);
-  const scheduleCategories = state.settings.schedule.categories;
-  const scheduleIndex = scheduleCategories.indexOf(removed);
-  if (scheduleIndex >= 0) scheduleCategories.splice(scheduleIndex, 1);
-  const fallback = scheduleCategories[0] || 'その他';
-  state.settings.schedule.items.forEach((item) => { if (item.category === removed) item.category = fallback; });
+  pendingContext = { mode: 'edit', dayKey, id };
+  const migrated = migratePlaceTrigger(item);
+  selectedPlace = migrated.place;
+  selectedTrigger = migrated.trigger;
+  contextEditNotice.textContent = 'この記録の場所ときっかけを選んでください';
+  recordTimeRow.hidden = true;
+  confirmConsume.textContent = 'この内容で保存する';
   renderContextControls();
-  saveState();
-  renderSchedule();
-  showToast(`「${removed}」を候補から削除しました`);
+  contextModal.hidden = false;
+}
+function openAddPastRecord() {
+  const dayKey = currentDayDetailKey || dateKey();
+  pendingContext = { mode: 'add', dayKey };
+  const last = lastPlaceTrigger();
+  selectedPlace = last.place;
+  selectedTrigger = last.trigger;
+  contextEditNotice.textContent = `${formatDate(parseKey(dayKey))}の記録を追加します`;
+  recordTimeRow.hidden = false;
+  recordTime.value = dayKey === dateKey() ? new Date().toTimeString().slice(0, 5) : '12:00';
+  confirmConsume.textContent = 'この日に記録を追加する';
+  renderContextControls();
+  contextModal.hidden = false;
+}
+function renderContextControls() {
+  const make = (values, selected, type) => values.map((value) => `<button type="button" class="choice-chip ${value === selected ? 'selected' : ''}" data-choice-type="${type}" data-choice-value="${escapeHTML(value)}" aria-pressed="${value === selected}">${escapeHTML(value)}</button>`).join('');
+  placeChoices.innerHTML = make(PLACES, selectedPlace, 'place');
+  triggerChoices.innerHTML = make(TRIGGERS, selectedTrigger, 'trigger');
 }
 
 function allRecords() {
@@ -2707,7 +2752,8 @@ function renderAnalysis() {
   const topHour = Object.entries(hourCounts).sort((a, b) => b[1] - a[1])[0];
   const urges = Object.values(state.days).flatMap((day) => day.urges || []);
   const resisted = urges.filter((urge) => urge.outcome === 'resisted').length;
-  const reduced = Math.max(0, state.settings.baselineCigarettes - recent.length);
+  const trackedDays = Math.max(1, new Set(allRecords().filter((item) => (Date.now() - new Date(item.timestamp).getTime()) <= 30 * 86400000).map((item) => item.dayKey)).size);
+  const reduced = Math.max(0, state.settings.baselineCigarettes * trackedDays - recent.length);
   analysisCard.innerHTML = `<div class="analysis-grid"><div><strong>${recent.length}</strong><span>30日間の本数</span></div><div><strong>${reduced}</strong><span>基準より少ない本数</span></div><div><strong>${resisted}</strong><span>我慢できた回数</span></div></div><p class="pattern-note">${topContext ? `多いきっかけ：<b>${escapeHTML(topContext[0])}</b>（${topContext[1]}回）` : '場所・きっかけを選ぶと傾向が見えます'}${topHour ? ` ／ 多い時間帯：<b>${topHour[0]}時台</b>` : ''}</p><div class="badge-row"><span class="mini-badge ${resisted >= 1 ? 'earned' : ''}">初めて我慢</span><span class="mini-badge ${resisted >= 7 ? 'earned' : ''}">我慢7回</span><span class="mini-badge ${recent.length > 0 && reduced > 0 ? 'earned' : ''}">基準より減少</span><span class="mini-badge ${recent.length === 0 ? '' : 'earned'}">記録を継続</span></div>`;
 }
 
@@ -2717,8 +2763,6 @@ let cravingInterval;
 let cravingTotalWait = 0;
 let cravingTargetSeconds = 60;
 let cravingCompletionHandled = false;
-let gameInterval;
-let game = { board: [], piece: null, nextPiece: null, score: 0, over: false };
 let simpleGameMode = 'othello';
 let simpleGameScore = 0;
 let simpleGameLevel = 1;
@@ -2814,24 +2858,6 @@ function makeCalculationRound(level) {
   if (operation === '×') { a = 2 + Math.floor(Math.random() * (4 + difficulty)); b = 2 + Math.floor(Math.random() * (4 + difficulty)); correct = a * b; }
   if (operation === '÷') { b = 2 + Math.floor(Math.random() * 8); const quotient = 2 + Math.floor(Math.random() * (4 + difficulty)); a = b * quotient; correct = quotient; }
   return { problem: `${a} ${operation} ${b}`, correct, choices: calculationChoices(correct) };
-}
-function calculationExplanation(problem, answer) {
-  const [left, operation, right] = String(problem).split(' ');
-  const a = Number(left); const b = Number(right); const result = Number(answer);
-  let lines = [];
-  if (operation === '＋') {
-    if (b <= 10) { let current = a; lines = Array.from({ length: b }, () => { current += 1; return current; }); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}から1ずつ足します。<br>${a} → ${lines.join(' → ')}<br>${a}＋${b}＝${result}</span>`; }
-    const tens = Math.floor(b / 10) * 10; const ones = b % 10; const middle = a + tens;
-    return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}＋${tens}＝${middle}<br>${middle}＋${ones}＝${result}<br>${a}＋${b}＝${result}</span>`;
-  }
-  if (operation === '−') {
-    if (b <= 10) { let current = a; lines = Array.from({ length: b }, () => { current -= 1; return current; }); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}から1ずつ戻します。<br>${a} → ${lines.join(' → ')}<br>${a}−${b}＝${result}</span>`; }
-    const tens = Math.floor(b / 10) * 10; const ones = b % 10; const middle = a - tens;
-    return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}−${tens}＝${middle}<br>${middle}−${ones}＝${result}<br>${a}−${b}＝${result}</span>`;
-  }
-  if (operation === '×') { const terms = Array.from({ length: b }, () => a).join('＋'); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${a}を${b}回足します。<br>${terms}＝${result}</span>`; }
-  if (operation === '÷') { const multiples = Array.from({ length: result }, (_, index) => `${b}×${index + 1}＝${b * (index + 1)}`).join(' → '); return `<span class="calculation-explanation"><strong>答えまでの計算</strong>${multiples}<br>${b}×${result}＝${a}なので、答えは${result}</span>`; }
-  return `<span class="calculation-explanation"><strong>答え</strong>${result}</span>`;
 }
 function resetArcadeRound(mode) {
   arcadeRound = { finished: false };
@@ -3150,7 +3176,7 @@ function hitSimpleTarget(shape = '') {
 function handleArcadeAction(action, value) {
   if (!simpleGameActive || !isArcadeMode() || arcadeRound.finished) return;
   const profile = arcadeProfile();
-  if (action === 'calculation') { const selected = Number(value); const correct = selected === Number(arcadeRound.correct) && hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices); finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : 'おしい！解き方を確認しよう', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : calculationExplanation(arcadeRound.problem, arcadeRound.correct)); return; }
+  if (action === 'calculation') { const selected = Number(value); const correct = selected === Number(arcadeRound.correct) && hasValidCalculationChoices(arcadeRound.correct, arcadeRound.choices); finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? `${arcadeRound.problem} ＝ ${arcadeRound.correct}` : `正解は${arcadeRound.correct}でした`); return; }
   if (action === 'matchstick') { const correct = Number(value) === arcadeRound.correct; finishArcade(correct ? 'win' : 'loss', correct ? '正解！' : '不正解', correct ? '図形が完成しました' : `正解は${arcadeRound.correct}本でした`); return; }
   if (action === 'baba') { const card = arcadeRound.cards[Number(value)]; finishArcade(card === '🃏' ? 'loss' : 'win', card === '🃏' ? 'ババを引きました' : '勝ちました！', card === '🃏' ? '次のゲームでリトライできます' : `${card}を引きました`); return; }
   if (action === 'blackjack-hit') { arcadeRound.player.push(2 + Math.floor(Math.random() * 9)); const total = arcadeRound.player.reduce((a, b) => a + b, 0); if (total > 21) finishArcade('loss', 'バースト。負けました', `合計${total}でした`); else renderArcadeGame(); return; }
@@ -3166,61 +3192,6 @@ function stopSimpleGame() {
   simpleGameActive = false;
   simpleGameMessage.textContent = 'ゲームを停止しました';
 }
-let battle = { active: false, board: [], piece: null, score: 0, over: false, interval: null };
-const SHAPES = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]]];
-
-function drawGame() {
-  const ctx = blockGame.getContext('2d');
-  const cols = 8, rows = 12, size = blockGame.width / cols;
-  ctx.fillStyle = '#1d3732'; ctx.fillRect(0, 0, blockGame.width, blockGame.height);
-  ctx.strokeStyle = 'rgba(255,255,255,.06)';
-  for (let x = 0; x <= cols; x += 1) { ctx.beginPath(); ctx.moveTo(x * size, 0); ctx.lineTo(x * size, rows * size); ctx.stroke(); }
-  for (let y = 0; y <= rows; y += 1) { ctx.beginPath(); ctx.moveTo(0, y * size); ctx.lineTo(cols * size, y * size); ctx.stroke(); }
-  const paint = (x, y, color) => { ctx.fillStyle = color; ctx.fillRect(x * size + 2, y * size + 2, size - 4, size - 4); };
-  game.board.forEach((row, y) => row.forEach((cell, x) => { if (cell) paint(x, y, cell); }));
-  if (game.piece) game.piece.shape.forEach((row, y) => row.forEach((cell, x) => { if (cell) paint(game.piece.x + x, game.piece.y + y, '#e4b978'); }));
-  gameScore.textContent = `スコア ${game.score}`;
-  gameStatus.hidden = !game.over;
-  retryGame.hidden = !game.over;
-  gameOverOverlay.hidden = !game.over;
-  if (game.over) gameStatus.textContent = 'GAME OVER — リトライで再開できます';
-  drawNextBlock();
-  drawOpponent();
-}
-
-function newPiece() { const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)].map((row) => row.slice()); return { shape, x: 3, y: 0 }; }
-function takeNextPiece() {
-  const piece = game.nextPiece || newPiece();
-  game.nextPiece = newPiece();
-  return { ...piece, shape: piece.shape.map((row) => row.slice()), x: 3, y: 0 };
-}
-function drawNextBlock() {
-  if (!nextBlock) return;
-  const ctx = nextBlock.getContext('2d');
-  ctx.fillStyle = '#1d3732'; ctx.fillRect(0, 0, nextBlock.width, nextBlock.height);
-  const shape = game.nextPiece?.shape;
-  if (!shape) return;
-  const size = 16;
-  const offsetX = (nextBlock.width - shape[0].length * size) / 2;
-  const offsetY = (nextBlock.height - shape.length * size) / 2;
-  shape.forEach((row, y) => row.forEach((cell, x) => { if (cell) { ctx.fillStyle = '#e4b978'; ctx.fillRect(offsetX + x * size + 1, offsetY + y * size + 1, size - 2, size - 2); } }));
-}
-function collidesOnBoard(piece, board) { return piece.shape.some((row, y) => row.some((cell, x) => cell && (piece.x + x < 0 || piece.x + x >= 8 || piece.y + y >= 12 || board[piece.y + y]?.[piece.x + x]))); }
-function collide(piece = game.piece) { return collidesOnBoard(piece, game.board); }
-function rotatePiece() { const shape = game.piece.shape; const rotated = shape[0].map((_, x) => shape.map((row) => row[x]).reverse()); const next = { ...game.piece, shape: rotated }; if (!collide(next)) game.piece = next; drawGame(); }
-function addGarbage(board, count) { for (let i = 0; i < count; i += 1) { board.shift(); const hole = Math.floor(Math.random() * 8); board.push(Array.from({ length: 8 }, (_, x) => x === hole ? '' : '#8eaaa0')); } }
-function lockPiece() { game.piece.shape.forEach((row, y) => row.forEach((cell, x) => { if (cell && game.board[game.piece.y + y]) game.board[game.piece.y + y][game.piece.x + x] = '#bbd0c2'; })); const before = game.board.length; game.board = game.board.filter((row) => row.some((cell) => !cell)); const cleared = before - game.board.length; while (game.board.length < 12) game.board.unshift(Array(8).fill('')); game.score += 10 + cleared * 50; if (battle.active && cleared) addGarbage(battle.board, cleared); game.piece = takeNextPiece(); if (collide()) { game.over = true; stopGame(); battleStatus.textContent = 'あなたのGAME OVER'; } }
-function hardDrop() { if (game.over || !game.piece) return; while (!collide({ ...game.piece, y: game.piece.y + 1 })) game.piece.y += 1; lockPiece(); drawGame(); }
-function movePiece(dx, dy) { if (game.over) return; const next = { ...game.piece, x: game.piece.x + dx, y: game.piece.y + dy }; if (!collide(next)) game.piece = next; else if (dy > 0) lockPiece(); drawGame(); }
-function drawOpponent() { if (!opponentGame || !battle.active) return; const ctx = opponentGame.getContext('2d'); const size = opponentGame.width / 8; ctx.fillStyle = '#1d3732'; ctx.fillRect(0, 0, opponentGame.width, opponentGame.height); const paint = (x, y, color) => { ctx.fillStyle = color; ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2); }; battle.board.forEach((row, y) => row.forEach((cell, x) => { if (cell) paint(x, y, cell); })); if (battle.piece) battle.piece.shape.forEach((row, y) => row.forEach((cell, x) => { if (cell) paint(battle.piece.x + x, battle.piece.y + y, '#d38b76'); })); }
-function opponentLock() { battle.piece.shape.forEach((row, y) => row.forEach((cell, x) => { if (cell && battle.board[battle.piece.y + y]) battle.board[battle.piece.y + y][battle.piece.x + x] = '#8eaaa0'; })); const before = battle.board.length; battle.board = battle.board.filter((row) => row.some((cell) => !cell)); battle.score += (before - battle.board.length) * 50; while (battle.board.length < 12) battle.board.unshift(Array(8).fill('')); battle.piece = newPiece(); if (collidesOnBoard(battle.piece, battle.board)) { battle.over = true; battleStatus.textContent = 'COMPUTERの勝ち'; clearInterval(battle.interval); } }
-function opponentTick() { if (!battle.active || battle.over) return; if (battle.piece.x < 2) battle.piece.x += 1; else if (battle.piece.x > 4) battle.piece.x -= 1; const next = { ...battle.piece, y: battle.piece.y + 1 }; if (!collidesOnBoard(next, battle.board)) battle.piece = next; else opponentLock(); drawOpponent(); }
-function startGame() { clearInterval(gameInterval); bonusGameButton.hidden = true; game = { board: Array.from({ length: 12 }, () => Array(8).fill('')), piece: newPiece(), nextPiece: newPiece(), score: 0, over: false }; gameInterval = setInterval(() => movePiece(0, 1), 650); drawGame(); }
-function startBattle() { startGame(); battle = { active: true, board: Array.from({ length: 12 }, () => Array(8).fill('')), piece: newPiece(), score: 0, over: false, interval: null }; battlePanel.hidden = false; battleModeButton.textContent = '対戦を終了'; battleStatus.textContent = '対戦中'; battle.interval = setInterval(opponentTick, 720); drawGame(); }
-function stopBattle() { clearInterval(battle.interval); battle.interval = null; battle.active = false; battlePanel.hidden = true; battleModeButton.textContent = 'コンピュータ対戦を開始'; }
-function restartCurrentGame() { if (battle.active) startBattle(); else startGame(); }
-function resetGameBoard(showOver = false) { stopGame(); game = { board: Array.from({ length: 12 }, () => Array(8).fill('')), piece: null, nextPiece: null, score: 0, over: showOver }; bonusGameButton.hidden = true; drawGame(); }
-function stopGame() { clearInterval(gameInterval); gameInterval = null; }
 function formatTimer(seconds) { return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; }
 
 function applyTimeBonus() {
@@ -3229,23 +3200,8 @@ function applyTimeBonus() {
     updateSimpleLevel();
     simpleGameMessage.textContent = `${formatDuration(Math.round(cravingTargetSeconds / 60))}達成！ボーナス +100。次も続けられます`;
     renderSimpleGame();
-    return;
   }
-  if (!game.over) {
-    stopGame();
-    if (game.over) game = { board: Array.from({ length: 12 }, () => Array(8).fill('')), piece: null, nextPiece: null, score: 0, over: false };
-    const rowIndex = game.board.findIndex((row) => row.some(Boolean));
-    if (rowIndex >= 0) game.board.splice(rowIndex, 1); else game.board.pop();
-    game.board.unshift(Array(8).fill(''));
-    game.score += 100;
-    game.piece = takeNextPiece();
-    game.over = collide();
-    gameStatus.hidden = false;
-    gameStatus.textContent = `${formatDuration(Math.round(cravingTargetSeconds / 60))}達成！1列消去ボーナス +100`;
-    bonusGameButton.hidden = false;
-    drawGame();
-  }
-  cravingInsightMain.textContent = `${formatDuration(Math.round(cravingTargetSeconds / 60))}分達成。ここで終わっても成功です。`;
+  cravingInsightMain.textContent = `${formatDuration(Math.round(cravingTargetSeconds / 60))}達成。ここで終わっても成功です。`;
   cravingInsightDetail.textContent = `合計${formatDuration(Math.round(cravingTotalWait / 60))}待てました。もう少しなら、下のボタンから追加できます。`;
 }
 function startCravingCountdown(duration = 300) {
@@ -3274,27 +3230,17 @@ function startCravingCountdown(duration = 300) {
   }, 500);
 }
 function openCraving() { cravingModal.hidden = false; document.body.classList.add('game-lock'); cravingTotalWait = 0; renderCravingAdvice(); selectCravingOption(60); startSimpleGame(); startCravingCountdown(60); }
-function startBonusGame() { startSimpleGame(); startCravingCountdown(300); showToast('追加5分ゲーム開始'); }
-async function toggleGameMaximized() {
-  const maximized = cravingSheet?.classList.toggle('game-maximized');
-  cravingModal.classList.toggle('game-maximized-backdrop', Boolean(maximized));
-  if (fullscreenGame) fullscreenGame.textContent = maximized ? '縦画面に戻す' : '横画面で最大化';
-  try {
-    if (maximized) await screen.orientation?.lock?.('landscape');
-    else screen.orientation?.unlock?.();
-  } catch { /* iPhone Safariでは手動回転に任せる */ }
-}
-function closeCraving() { cravingModal.hidden = true; cravingModal.classList.remove('game-maximized-backdrop'); document.body.classList.remove('game-lock'); cravingSheet?.classList.remove('game-maximized'); fullscreenGame.textContent = '横画面で最大化'; try { screen.orientation?.unlock?.(); } catch {} clearInterval(cravingInterval); cravingTotalWait = 0; simpleGameActive = false; stopBattle(); resetGameBoard(); }
+function closeCraving() { cravingModal.hidden = true; cravingModal.classList.remove('game-maximized-backdrop'); document.body.classList.remove('game-lock'); cravingSheet?.classList.remove('game-maximized'); try { screen.orientation?.unlock?.(); } catch {} clearInterval(cravingInterval); cravingTotalWait = 0; stopSimpleGame(); }
 function logUrge(outcome) { const today = getToday(); today.urges.push({ id: crypto.randomUUID?.() || String(Date.now()), timestamp: new Date().toISOString(), outcome, delaySeconds: cravingTotalWait, gameScore: simpleGameScore }); saveState(); render(); }
 function resisted() { logUrge('resisted'); closeCraving(); showToast('我慢できた記録を残しました'); }
 function smokedAfterCraving() { logUrge('smoked'); closeCraving(); openConsumeContext(); }
 
 function editRecord(dayKey, id) { const item = state.days[dayKey]?.used?.find((entry) => entry.id === id); if (!item) return; const current = new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }); const value = window.prompt('記録時刻をHH:MMで入力してください', current); if (!value || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return; const [hour, minute] = value.split(':').map(Number); const date = parseKey(dayKey); date.setHours(hour, minute, 0, 0); item.timestamp = date.toISOString(); saveState(); render(); if (!dayDetailModal.hidden) openDayDetail(dayKey); showToast('時刻を変更しました'); }
-function deleteRecord(dayKey, id) { const day = state.days[dayKey]; if (!day || !window.confirm('この記録を削除しますか？')) return; day.used = day.used.filter((item) => item.id !== id); day.completed = false; saveState(); render(); if (!dayDetailModal.hidden) openDayDetail(dayKey); showToast('記録を削除しました'); }
+function deleteRecord(dayKey, id) { const day = state.days[dayKey]; if (!day || !window.confirm('この記録を削除しますか？')) return; day.used = day.used.filter((item) => item.id !== id); day.completed = false; if (dayKey === dateKey()) adjustPackRemaining(1); saveState(); render(); if (!dayDetailModal.hidden) openDayDetail(dayKey); showToast('記録を削除しました'); }
 
 function calculateStreak() {
   let streak = 0;
-  for (let offset = 0; offset < 120; offset += 1) {
+  for (let offset = 0; offset < RETENTION_DAYS; offset += 1) {
     const key = dateOffsetKey(-offset);
     const day = state.days[key];
     if (!isAchieved(day, key)) break;
@@ -3318,7 +3264,16 @@ achievementCalendar.addEventListener('click', (event) => {
   const day = event.target.closest('.calendar-day');
   if (day) openDayDetail(day.dataset.date);
 });
-contextSelect.addEventListener('change', applyContextSelection);
+[placeChoices, triggerChoices].forEach((container) => container.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-choice-type]');
+  if (!button) return;
+  if (button.dataset.choiceType === 'place') selectedPlace = button.dataset.choiceValue;
+  else selectedTrigger = button.dataset.choiceValue;
+  renderContextControls();
+}));
+document.getElementById('heroCard').addEventListener('click', openConsumeContext);
+document.getElementById('heroCard').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openConsumeContext(); } });
+document.getElementById('addPastRecord').addEventListener('click', openAddPastRecord);
 historyList.addEventListener('click', (event) => {
   const button = event.target.closest('.history-context-edit');
   if (button) startContextEdit(button.dataset.dayKey, button.dataset.id);
@@ -3335,13 +3290,6 @@ dayDetailList.addEventListener('click', (event) => {
   const remove = event.target.closest('.history-record-delete');
   if (remove) deleteRecord(remove.dataset.dayKey, remove.dataset.id);
 });
-$('#addContext').addEventListener('click', addContext);
-contextInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addContext(); });
-contextList.addEventListener('click', (event) => {
-  const remove = event.target.closest('.context-remove');
-  if (remove) removeContext(remove.dataset.context);
-});
-contextManager.addEventListener('toggle', () => { if (contextManager.open) contextInput.focus(); });
 document.querySelectorAll('.period-tab').forEach((button) => button.addEventListener('click', () => {
   chartPeriod = button.dataset.period;
   document.querySelectorAll('.period-tab').forEach((tab) => tab.classList.toggle('active', tab === button));
@@ -3445,12 +3393,6 @@ simpleStopGame.addEventListener('click', closeCraving);
 simpleRetryGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? 'リトライ。あなたの番です' : 'リトライ。コンピューターが先手です'; } else if (isArcadeMode()) startSimpleGame(); });
 othelloNextGame.addEventListener('click', () => { if (simpleGameMode === 'othello') { simpleGameActive = true; initOthello(); simpleGameMessage.textContent = othelloUserColor === 'black' ? '次のゲーム。あなたの番です' : 'コンピューターが先手です'; } else if (isArcadeMode()) startSimpleGame(); });
 othelloQuitGame.addEventListener('click', closeCraving);
-retryGame.addEventListener('click', restartCurrentGame);
-overlayRetry.addEventListener('click', restartCurrentGame);
-bonusGameButton.addEventListener('click', startBonusGame);
-battleModeButton.addEventListener('click', () => { if (battle.active) stopBattle(); else startBattle(); drawGame(); });
-fullscreenGame.addEventListener('click', toggleGameMaximized);
-stopGameButton.addEventListener('click', closeCraving);
 cravingModal.addEventListener('click', (event) => { if (event.target === cravingModal) closeCraving(); });
 document.querySelectorAll('#cravingOptions button').forEach((button) => button.addEventListener('click', () => {
   document.querySelectorAll('#cravingOptions button').forEach((item) => item.classList.toggle('selected', item === button));
@@ -3464,21 +3406,7 @@ confirmConsume.addEventListener('click', () => { if (consume()) closeConsumeCont
 closeContextModalButton.addEventListener('click', closeConsumeContext);
 cancelContextModal.addEventListener('click', closeConsumeContext);
 contextModal.addEventListener('click', (event) => { if (event.target === contextModal) closeConsumeContext(); });
-document.querySelectorAll('[data-game-action]').forEach((button) => button.addEventListener('click', () => ({ left: () => movePiece(-1, 0), right: () => movePiece(1, 0), rotate: rotatePiece, drop: hardDrop }[button.dataset.gameAction])()));
-document.addEventListener('keydown', (event) => { if (cravingModal.hidden) return; if (event.key === 'ArrowLeft') movePiece(-1, 0); if (event.key === 'ArrowRight') movePiece(1, 0); if (event.key === 'ArrowDown') movePiece(0, 1); if (event.key === 'ArrowUp') rotatePiece(); });
 document.addEventListener('dblclick', (event) => { if (!cravingModal.hidden) event.preventDefault(); }, { passive: false });
-let gameTouchStart = null;
-blockGame.addEventListener('click', () => { if (!cravingModal.hidden && !game.over) rotatePiece(); });
-blockGame.addEventListener('touchstart', (event) => { const touch = event.changedTouches[0]; gameTouchStart = { x: touch.clientX, y: touch.clientY }; }, { passive: true });
-blockGame.addEventListener('touchend', (event) => {
-  if (!gameTouchStart || cravingModal.hidden || game.over) return;
-  const touch = event.changedTouches[0];
-  const dx = touch.clientX - gameTouchStart.x;
-  const dy = touch.clientY - gameTouchStart.y;
-  gameTouchStart = null;
-  if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) movePiece(dx > 0 ? 1 : -1, 0);
-  else if (Math.abs(dx) < 18 && Math.abs(dy) < 18) { event.preventDefault(); rotatePiece(); }
-}, { passive: false });
 paceToggle.addEventListener('click', () => {
   if (!hasTimeSettings()) { forceTimeSettings(); return; }
   const opening = paceBody.hidden;
@@ -3524,7 +3452,7 @@ scheduleCategoryList.addEventListener('click', (event) => {
   if (edit) {
     const index = Number(edit.dataset.scheduleCategoryEdit);
     const next = window.prompt('カテゴリ名を編集', categories[index]);
-    if (next && next.trim()) { const old = categories[index]; categories[index] = next.trim().slice(0, 30); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[index]; }); const contextIndex = state.settings.contexts.indexOf(old); if (contextIndex >= 0 && !state.settings.contexts.includes(categories[index])) state.settings.contexts[contextIndex] = categories[index]; saveState(); renderSchedule(); renderContextControls(); }
+    if (next && next.trim()) { const old = categories[index]; categories[index] = next.trim().slice(0, 30); state.settings.schedule.items.forEach((item) => { if (item.category === old) item.category = categories[index]; }); saveState(); renderSchedule(); }
   } else if (remove) {
     if (categories.length <= 1) return showToast('カテゴリは1つ以上必要です');
     const index = Number(remove.dataset.scheduleCategoryRemove);
@@ -3540,132 +3468,219 @@ scheduleCategoryList.addEventListener('click', (event) => {
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 window.addEventListener('smoke-state-updated', () => { state = loadState(); render(); });
-setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); renderSchedule(); renderActualPackPace(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
-render();
-if (!hasBasicTobaccoData()) openInitialSetup();
-else if (!hasTimeSettings()) forceTimeSettings();
-else openHashDestination();
+setInterval(() => { if (dateKey() !== state.lastOpenedDate) render(); else { renderAbstinence(); renderSmokeClock(); if (!scheduleBody.contains(document.activeElement)) renderSchedule(); renderActualPackPace(); if (cravingModal.hidden) renderCravingAdvice(); } }, 30000);
 
-
-</script>
-<script>
-(function(){
-const STORAGE_KEY = 'smoke-ticket-state-v2';
-const DEFAULTS = { packPrice: 0, packSize: 20, baselineCigarettes: 20 };
-const $ = (selector) => document.querySelector(selector);
-const packPrice = $('#packPrice');
-const packSize = $('#packSize');
-const baselineCigarettes = $('#baselineCigarettes');
-const status = $('#settingsStatus');
+// ---- Settings (same state as home; no stale copy) ----
+const packPriceInput = $('#packPrice');
+const packSizeInput = $('#packSize');
+const baselineInput = $('#baselineCigarettes');
+const settingsStatus = $('#settingsStatus');
 const previewUnit = $('#previewUnit');
 const previewBaseline = $('#previewBaseline');
 const previewGoal = $('#previewGoal');
-const planStart = $('#planStart');
-const planTarget = $('#planTarget');
-const planWeeks = $('#planWeeks');
-const purchaseDate = $('#purchaseDate');
-const purchaseAmount = $('#purchaseAmount');
+const previewGoalLabel = $('#previewGoalLabel');
+const planStartInput = $('#planStart');
+const planTargetInput = $('#planTarget');
+const planWeeksInput = $('#planWeeks');
+const planStatus = $('#planStatus');
+const purchaseDateInput = $('#purchaseDate');
+const purchaseAmountInput = $('#purchaseAmount');
+const purchasePacksInput = $('#purchasePacks');
 const purchaseList = $('#purchaseList');
 const purchaseStatus = $('#purchaseStatus');
-const wakeHourChoices = $('#wakeHourChoices');
-const sleepHourChoices = $('#sleepHourChoices');
-
-function clamp(value, fallback, max, min = 0) { const number = Number(value); if (!Number.isFinite(number)) return fallback; return Math.min(max, Math.max(min, Math.round(number))); }
-function dateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-function normalizePurchases(value) { return Array.isArray(value) ? value.map((item) => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(item?.date || '') ? item.date : '', amount: clamp(item?.amount, 0, 100000), timestamp: item?.timestamp || null })).filter((item) => item.date && item.amount > 0).slice(-3650) : []; }
-function readState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { ...saved, settings: { ...saved.settings, ...DEFAULTS, packPrice: clamp(saved.settings?.packPrice, 0, 100000), packSize: clamp(saved.settings?.packSize, 20, 100, 1), baselineCigarettes: clamp(saved.settings?.baselineCigarettes, 20, 100, 1), purchaseHistory: normalizePurchases(saved.settings?.purchaseHistory), plan: saved.settings?.plan || { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: saved.days && typeof saved.days === 'object' ? saved.days : {} }; } catch { return { settings: { ...DEFAULTS, purchaseHistory: [], plan: { enabled: false, start: 20, target: 10, weeks: 4, startDate: dateKey() } }, days: {} }; } }
-let state = readState();
-function yen(value) { return `${Math.round(value).toLocaleString('ja-JP')}円`; }
-function renderTimeButtons() { const settings = state.settings; const make = (values, selected, type) => values.map((value) => `<button type=\"button\" class=\"time-choice ${selected === value ? 'active' : ''}\" data-time-type=\"${type}\" data-time-value=\"${value}\" aria-pressed=\"${selected === value}\">${value}</button>`).join(''); wakeHourChoices.innerHTML = make([6,7,8,9,10], settings.wakeHour, 'wakeHour'); sleepHourChoices.innerHTML = make([20,21,22,23,24], settings.sleepHour, 'sleepHour'); }
-function renderPurchaseLog() { const records = normalizePurchases(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp))); state.settings.purchaseHistory = records; if (!purchaseDate.value) purchaseDate.value = dateKey(); purchaseList.innerHTML = records.length ? records.map((item, index) => `<div class="purchase-row"><span>${item.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日')}</span><strong>${yen(item.amount)}</strong><button type="button" data-purchase-remove="${index}">削除</button></div>`).join('') : '<p class="purchase-empty">購入記録はまだありません。</p>'; }
-function render() { const settings = state.settings; renderTimeButtons(); renderPurchaseLog(); packPrice.value = settings.packPrice || ''; packSize.value = settings.packSize; baselineCigarettes.value = settings.baselineCigarettes; planStart.value = settings.plan.start; planTarget.value = settings.plan.target; planWeeks.value = settings.plan.weeks; if (!settings.packPrice || !settings.packSize) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; } const unit = settings.packPrice / settings.packSize; previewUnit.textContent = yen(unit); previewBaseline.textContent = yen(unit * settings.baselineCigarettes); previewGoal.textContent = yen(Math.max(0, settings.baselineCigarettes - 10) * unit) + '節約'; }
-function readMoneyFields() { state.settings.packPrice = clamp(packPrice.value, 0, 100000); state.settings.packSize = clamp(packSize.value, 20, 100, 1); state.settings.baselineCigarettes = clamp(baselineCigarettes.value, 20, 100, 1); }
-function save() { readMoneyFields(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); status.textContent = '保存しました。トップ画面の節約メモに反映されます。'; notifyMainStateUpdated(); }
-function notifyMainStateUpdated() { window.dispatchEvent(new CustomEvent('smoke-state-updated')); }
-function addPurchase() { const date = purchaseDate.value || dateKey(); const amount = clamp(purchaseAmount.value, 0, 100000); if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || amount <= 0) { purchaseStatus.textContent = '購入日と金額を入力してください。'; return; } state.settings.purchaseHistory = normalizePurchases([...state.settings.purchaseHistory, { date, amount, timestamp: new Date().toISOString() }]); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); purchaseAmount.value = ''; purchaseStatus.textContent = '購入記録を保存しました。'; render(); notifyMainStateUpdated(); }
-function removePurchase(index) { const records = normalizePurchases(state.settings.purchaseHistory); if (!records[index]) return; if (!window.confirm(`${records[index].date}の購入記録を削除しますか？`)) return; records.splice(index, 1); state.settings.purchaseHistory = records; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); purchaseStatus.textContent = '購入記録を削除しました。'; render(); notifyMainStateUpdated(); }
-function download(name, content, type) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 500); }
-async function exportJson() {
-  const filename = `smoke-ticket-backup-${dateKey()}.json`;
-  const content = JSON.stringify(state, null, 2);
-  try {
-    if (window.showDirectoryPicker) {
-      const directory = await window.showDirectoryPicker({ mode: 'readwrite' });
-      const file = await directory.getFileHandle(filename, { create: true });
-      const writable = await file.createWritable();
-      await writable.write(content);
-      await writable.close();
-      $('#backupStatus').textContent = '選択したフォルダにJSONバックアップを保存しました。';
-      showBackupNotice('保存しました', '選択したフォルダにJSONバックアップを保存しました。', false);
-      return;
-    }
-    if (window.showSaveFilePicker) {
-      const handle = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'JSONバックアップ', accept: { 'application/json': ['.json'] } }] });
-      const writable = await handle.createWritable();
-      await writable.write(content);
-      await writable.close();
-      $('#backupStatus').textContent = '選択した保存先にJSONバックアップを保存しました。';
-      showBackupNotice('保存しました', '選択した保存先にJSONバックアップを保存しました。', false);
-      return;
-    }
-    download(filename, content, 'application/json');
-    $('#backupStatus').textContent = 'JSONバックアップをダウンロードしました。保存先はブラウザの設定に従います。';
-    showBackupNotice('保存しました', 'JSONバックアップをダウンロードしました。', false);
-  } catch (error) {
-    if (error?.name !== 'AbortError') {
-      $('#backupStatus').textContent = '保存を完了できませんでした。もう一度お試しください。';
-      showBackupNotice('保存できませんでした', '保存を完了できませんでした。もう一度お試しください。', false);
-    }
-  }
+const backupStatus = $('#backupStatus');
+const storageStatus = $('#storageStatus');
+function renderSettingsPreview() {
+  const price = clampPositive(packPriceInput.value, 0);
+  const size = Math.max(1, clampPositive(packSizeInput.value, 20, 100));
+  const baseline = Math.max(1, clampPositive(baselineInput.value, 20, 100));
+  const goal = state.days[dateKey()]?.goal || state.settings.goal || DEFAULT_GOAL;
+  previewGoalLabel.textContent = `目標${goal}本なら`;
+  if (!price) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; }
+  const unit = price / size;
+  previewUnit.textContent = formatYen(unit);
+  previewBaseline.textContent = formatYen(unit * baseline);
+  previewGoal.textContent = `${formatYen(Math.max(0, baseline - goal) * unit)}節約`;
 }
-function showBackupNotice(title, message, reloadOnClose = false) {
+function renderPurchaseLog() {
+  const records = normalizePurchaseHistory(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp)));
+  state.settings.purchaseHistory = records;
+  if (!purchaseDateInput.value) purchaseDateInput.value = dateKey();
+  purchaseList.innerHTML = records.length ? records.map((item, index) => `<div class="purchase-row"><span>${item.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1年$2月$3日')}${item.packs ? `（${item.packs}箱）` : ''}</span><strong>${formatYen(item.amount)}</strong><button type="button" data-purchase-remove="${index}">削除</button></div>`).join('') : '<p class="purchase-empty">購入記録はまだありません。</p>';
+}
+function renderSettings() {
+  packPriceInput.value = state.settings.packPrice || '';
+  packSizeInput.value = state.settings.packSize;
+  baselineInput.value = state.settings.baselineCigarettes;
+  planStartInput.value = state.settings.plan.start;
+  planTargetInput.value = state.settings.plan.target;
+  planWeeksInput.value = state.settings.plan.weeks;
+  planStatus.textContent = state.settings.plan.enabled ? `段階目標が有効です。今日の目標は${planGoalFor(dateKey())}本です。` : '';
+  const recordCount = Object.values(state.days).reduce((sum, day) => sum + day.used.length, 0);
+  storageStatus.textContent = `保存中の記録：${Object.keys(state.days).length}日分・${recordCount}本（3年分まで）`;
+  renderPurchaseLog();
+  renderSettingsPreview();
+  renderTimeChoices();
+}
+function saveSettings() {
+  state.settings.packPrice = clampPositive(packPriceInput.value, 0);
+  state.settings.packSize = Math.max(1, clampPositive(packSizeInput.value, 20, 100));
+  state.settings.baselineCigarettes = Math.max(1, clampPositive(baselineInput.value, 20, 100));
+  if (!saveState()) { settingsStatus.textContent = '保存できませんでした。'; return; }
+  render(); renderSettings();
+  settingsStatus.textContent = '保存しました。トップ画面の節約メモに反映されます。';
+}
+function addPurchase() {
+  const date = purchaseDateInput.value || dateKey();
+  const amount = clampPositive(purchaseAmountInput.value, 0);
+  const packs = Math.min(100, Math.max(1, Math.round(Number(purchasePacksInput.value) || 1)));
+  if (!isValidDateKey(date) || amount <= 0) { purchaseStatus.textContent = '購入日と金額を入力してください。'; return; }
+  if (date > dateKey()) { purchaseStatus.textContent = '未来の日付には記録できません。'; return; }
+  state.settings.purchaseHistory = normalizePurchaseHistory([...state.settings.purchaseHistory, { date, amount, packs, timestamp: new Date().toISOString() }]);
+  const currentPack = normalizeActualPackRemaining(state.settings.actualPackRemaining);
+  if (currentPack !== null) {
+    state.settings.actualPackRemaining = currentPack + packs * state.settings.packSize;
+    state.settings.actualPackCheckedAt = new Date().toISOString();
+  }
+  if (!saveState()) { purchaseStatus.textContent = '保存できませんでした。'; return; }
+  purchaseAmountInput.value = '';
+  purchaseStatus.textContent = currentPack !== null ? `購入記録を保存し、箱の残りに${packs * state.settings.packSize}本足しました。` : '購入記録を保存しました。';
+  render(); renderSettings();
+}
+function removePurchase(index) {
+  const records = normalizePurchaseHistory(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp)));
+  if (!records[index]) return;
+  if (!window.confirm(`${records[index].date}の購入記録を削除しますか？`)) return;
+  records.splice(index, 1);
+  state.settings.purchaseHistory = records;
+  saveState();
+  purchaseStatus.textContent = '購入記録を削除しました。';
+  render(); renderSettings();
+}
+function savePlan() {
+  const start = clampGoal(planStartInput.value);
+  const target = clampGoal(planTargetInput.value);
+  const weeks = Math.min(52, Math.max(1, Math.round(Number(planWeeksInput.value) || 4)));
+  state.settings.plan = { enabled: true, start, target, weeks, startDate: dateKey() };
+  const goal = planGoalFor(dateKey());
+  state.settings.goal = goal;
+  getToday().goal = goal;
+  state.settings.schedule.count = goal;
+  state.settings.schedule.items = generateSchedule(goal, new Date());
+  state.settings.schedule.generatedDate = dateKey();
+  if (!saveState()) { planStatus.textContent = '保存できませんでした。'; return; }
+  render(); renderSettings();
+  planStatus.textContent = `段階目標を開始しました。今日の目標は${goal}本、最終目標は${target}本です。`;
+  showToast('段階目標を開始しました');
+}
+function downloadFile(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement('a');
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+}
+function showBackupNotice(title, message) {
   const notice = $('#backupNotice');
   $('#backupNoticeTitle').textContent = title;
   $('#backupNoticeMessage').textContent = message;
   const close = $('#closeBackupNotice');
-  close.textContent = reloadOnClose ? '再読み込みして閉じる' : '閉じる';
-  close.onclick = () => { notice.hidden = true; if (reloadOnClose) window.location.reload(); };
+  close.textContent = '閉じる';
+  close.onclick = () => { notice.hidden = true; };
   notice.hidden = false;
+}
+async function exportJson() {
+  saveState();
+  const filename = `smoke-ticket-backup-${dateKey()}.json`;
+  const content = JSON.stringify(state, null, 2);
+  try {
+    if (window.showSaveFilePicker) {
+      const handle = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'JSONバックアップ', accept: { 'application/json': ['.json'] } }] });
+      const writable = await handle.createWritable();
+      await writable.write(content); await writable.close();
+    } else {
+      downloadFile(filename, content, 'application/json');
+    }
+    backupStatus.textContent = 'JSONバックアップを保存しました。';
+    showBackupNotice('保存しました', 'JSONバックアップを保存しました。');
+  } catch (error) {
+    if (error?.name !== 'AbortError') {
+      backupStatus.textContent = '保存を完了できませんでした。もう一度お試しください。';
+      showBackupNotice('保存できませんでした', '保存を完了できませんでした。もう一度お試しください。');
+    }
+  }
+}
+function exportCsv() {
+  const rows = [['日付', '時刻', '場所', 'きっかけ']];
+  allRecords().sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach((item) => {
+    const date = new Date(item.timestamp);
+    const { place, trigger } = migratePlaceTrigger(item);
+    rows.push([item.dayKey, date.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }), place, trigger]);
+  });
+  const csv = '﻿' + rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+  downloadFile(`smoke-ticket-history-${dateKey()}.csv`, csv, 'text/csv');
+  backupStatus.textContent = 'CSVを保存しました。';
 }
 async function importBackup(event) {
   const input = event.target;
   const file = input.files?.[0];
   if (!file) return;
-  const backupStatus = $('#backupStatus');
   try {
     const imported = JSON.parse(await file.text());
-    if (!imported || typeof imported !== 'object' || !imported.settings || typeof imported.settings !== 'object' || !imported.days || typeof imported.days !== 'object') {
+    if (!imported || typeof imported !== 'object' || Array.isArray(imported)
+      || !imported.settings || typeof imported.settings !== 'object' || Array.isArray(imported.settings)) {
       throw new Error('invalid backup');
     }
-    const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    const restored = {
-      ...imported,
-      settings: { ...current.settings, ...imported.settings },
-      days: imported.days,
-      gameStats: imported.gameStats || current.gameStats || { othelloResults: [] },
-      lastOpenedDate: imported.lastOpenedDate || dateKey()
+    const days = normalizeDays(imported.days, true);
+    if (!days) throw new Error('invalid backup days');
+    const previous = state;
+    const candidate = {
+      settings: { ...previous.settings, ...imported.settings },
+      days,
+      gameStats: normalizeGameStats(imported.gameStats),
+      lastOpenedDate: isValidDateKey(imported.lastOpenedDate) ? imported.lastOpenedDate : dateKey()
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+    // Re-normalize settings through the same path as a fresh load.
+    localStorage.setItem(STORAGE_KEY + '-import-check', JSON.stringify(candidate));
+    const savedText = localStorage.getItem(STORAGE_KEY + '-import-check');
+    localStorage.removeItem(STORAGE_KEY + '-import-check');
+    const parsed = JSON.parse(savedText);
+    state = {
+      settings: { goal: clampGoal(parsed.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(parsed.settings?.contexts), packPrice: clampPositive(parsed.settings?.packPrice, 0), packSize: Math.max(1, clampPositive(parsed.settings?.packSize, 20, 100)), baselineCigarettes: Math.max(1, clampPositive(parsed.settings?.baselineCigarettes, 20, 100)), plan: normalizePlan(parsed.settings?.plan), reward: normalizeReward(parsed.settings?.reward), purchaseHistory: normalizePurchaseHistory(parsed.settings?.purchaseHistory), wakeHour: normalizeHour(parsed.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(parsed.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(parsed.settings?.workOverrides), schedule: normalizeSchedule(parsed.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(parsed.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(parsed.settings?.actualPackCheckedAt) },
+      days,
+      gameStats: candidate.gameStats,
+      lastOpenedDate: candidate.lastOpenedDate
+    };
+    if (!saveState()) { state = previous; throw new Error('save failed'); }
     backupStatus.textContent = 'バックアップを復元しました。';
-    input.value = '';
-    showBackupNotice('復元しました', 'バックアップを復元しました。内容を反映するには再読み込みしてください。', true);
+    render(); renderSettings();
+    showBackupNotice('復元しました', 'バックアップを復元しました。');
   } catch (error) {
-    backupStatus.textContent = 'バックアップを復元できませんでした。JSONファイルを確認してください。';
-    showBackupNotice('復元できませんでした', 'JSONファイルを確認して、もう一度お試しください。', false);
-    input.value = '';
+    backupStatus.textContent = 'バックアップを復元できませんでした。今の記録はそのままです。JSONファイルを確認してください。';
+    showBackupNotice('復元できませんでした', '今の記録はそのままです。JSONファイルを確認して、もう一度お試しください。');
   }
+  input.value = '';
 }
-$('#saveSettings').addEventListener('click', save);
+$('#saveSettings').addEventListener('click', saveSettings);
 $('#addPurchase').addEventListener('click', addPurchase);
-purchaseAmount.addEventListener('keydown', (event) => { if (event.key === 'Enter') addPurchase(); });
+purchaseAmountInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') addPurchase(); });
 purchaseList.addEventListener('click', (event) => { const button = event.target.closest('[data-purchase-remove]'); if (button) removePurchase(Number(button.dataset.purchaseRemove)); });
-[packPrice, packSize, baselineCigarettes].forEach((input) => input.addEventListener('input', () => { readMoneyFields(); render(); }));
+[packPriceInput, packSizeInput, baselineInput].forEach((input) => input.addEventListener('input', renderSettingsPreview));
 $('#savePlan').addEventListener('click', savePlan);
 $('#exportJson').addEventListener('click', exportJson);
+$('#exportCsv').addEventListener('click', exportCsv);
 $('#importBackup').addEventListener('change', importBackup);
-render();
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-single-view="settings"]');
+  if (link) renderSettings();
+});
 
-})();
+render();
+renderSettings();
+if (!hasBasicTobaccoData()) openInitialSetup();
+else if (!hasTimeSettings()) forceTimeSettings();
+else openHashDestination();
+
+
 </script>
 </body>
 </html>
