@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.8.5: calm layout, tappable hero, place/trigger chips */
+/* v3.8.6: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.8.5: MY LIFE style header + footer, update button */
+/* v3.8.6: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.8.5: backup reminder, weekly review, resisted highlight */
+/* v3.8.6: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.8.5: card tile top screen */
+/* v3.8.6: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.8.5: one place for each thing */
-.undo-under-tiles { width: 100%; margin-top: 10px; }
+/* v3.8.6: one place for each thing */
+.undo-under-tiles { width: auto; margin-top: 10px; padding: 8px 18px; font-size: 13px; justify-self: start; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.8.5: dedicated pages */
+/* v3.8.6: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.8.5: hidden must win over card display, footer is home + settings only */
+/* v3.8.6: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.8.5: MY LIFE style categories and lists */
+/* v3.8.6: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -853,7 +853,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.8.5</span>
+        <span class="app-version">v3.8.6</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -881,9 +881,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="hero-copy">
         <p class="eyebrow">今日の残り</p>
         <div class="remaining-line"><strong id="remainingCount">10</strong><span>枚</span></div>
-        <p class="support-message" id="supportMessage">今日はここから。自分のペースでいこう。</p>
         <p class="goal-status" id="goalStatus">目標10本 ／ 実績0本</p>
-        <p class="reduction-note" id="reductionNote">基準20本から50%減</p>
         <p class="hero-tap-hint">タップでチケットを使う</p>
       </div>
       <div class="hero-side"><div class="ring" id="progressRing" aria-hidden="true"><span><b id="usedCount">0</b><small id="goalCaption">/ 10 使用</small></span></div><p class="hero-last-gap" id="heroLastGap">前回の禁煙時間：—</p></div>
@@ -893,9 +891,9 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <nav class="home-tiles" aria-label="トップメニュー">
       <p class="tile-category">今日</p>
       <button type="button" class="tile tile-guide" data-open-page="guide"><span class="tile-icon" aria-hidden="true">🕐</span><b>目安と箱</b><small id="tileGuide">次の目安・箱の残り</small></button>
+      <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><b>吸いたい時</b><small id="tileResisted">我慢できた 合計 — 回</small></button>
       <p class="tile-category">記録</p>
       <button type="button" class="tile tile-week" data-open-page="week"><span class="tile-icon" aria-hidden="true">📅</span><b>今週の振り返り</b><small id="tileWeek">直近7日 — 本</small></button>
-      <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><b>吸いたい時</b><small id="tileResisted">我慢できた 合計 — 回</small></button>
       <button type="button" class="tile tile-money" data-open-page="money"><span class="tile-icon" aria-hidden="true">💴</span><b>お金と購入</b><small>買った履歴・ご褒美</small></button>
       <button type="button" class="tile tile-analysis" data-open-page="analysis"><span class="tile-icon" aria-hidden="true">📊</span><b>分析と履歴</b><small>グラフ・パターン・履歴</small></button>
       <button type="button" class="tile tile-calendar" data-open-page="calendar"><span class="tile-icon" aria-hidden="true">🗓️</span><b>カレンダー</b><small>達成・忘れた記録の追加</small></button>
@@ -1417,7 +1415,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.8.5';
+const APP_VERSION = 'v3.8.6';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -1456,9 +1454,7 @@ const usedCount = $('#usedCount');
 const goalCaption = $('#goalCaption');
 const progressRing = $('#progressRing');
 const heroLastGap = $('#heroLastGap');
-const supportMessage = $('#supportMessage');
 const goalStatus = $('#goalStatus');
-const reductionNote = $('#reductionNote');
 const smokeClockElapsed = $('#smokeClockElapsed');
 const smokeClockLastGap = $('#smokeClockLastGap');
 const smokeClockDay = $('#smokeClockDay');
@@ -1963,14 +1959,11 @@ function render() {
   historyCount.textContent = `${used}本`;
   updateConsumeAvailability();
   undoButton.disabled = used === 0;
-  supportMessage.textContent = getSupportMessage(remaining, goal);
-  const reduction = Math.max(0, Math.round((1 - goal / BASELINE) * 100));
   const over = Math.max(0, used - goal);
   const heroCard = document.querySelector('.hero-card');
   heroCard.classList.toggle('goal-over', over > 0);
   heroCard.classList.toggle('goal-reached', over === 0 && used >= goal);
   goalStatus.textContent = over > 0 ? `目標${goal}本 ／ 実績${used}本 ／ +${over}本オーバー` : `目標${goal}本 ／ 実績${used}本`;
-  reductionNote.textContent = `基準${BASELINE}本から${reduction}%減`;
 
   const degrees = Math.round((Math.min(used, goal) / goal) * 360);
   const ringColor = over > 0 ? 'var(--coral)' : 'var(--gold)';
@@ -3814,7 +3807,7 @@ async function importBackup(event) {
     localStorage.removeItem(STORAGE_KEY + '-import-check');
     const parsed = JSON.parse(savedText);
     state = {
-      settings: { goal: clampGoal(parsed.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(parsed.settings?.contexts), packPrice: clampPositive(parsed.settings?.packPrice, 0), packSize: Math.max(1, clampPositive(parsed.settings?.packSize, 20, 100)), baselineCigarettes: Math.max(1, clampPositive(parsed.settings?.baselineCigarettes, 20, 100)), plan: normalizePlan(parsed.settings?.plan), reward: normalizeReward(parsed.settings?.reward), purchaseHistory: normalizePurchaseHistory(parsed.settings?.purchaseHistory), wakeHour: normalizeHour(parsed.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(parsed.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(parsed.settings?.workOverrides), schedule: normalizeSchedule(parsed.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(parsed.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(parsed.settings?.actualPackCheckedAt) },
+      settings: { goal: clampGoal(parsed.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(parsed.settings?.contexts), packPrice: clampPositive(parsed.settings?.packPrice, 0), packSize: Math.max(1, clampPositive(parsed.settings?.packSize, 20, 100)), baselineCigarettes: Math.max(1, clampPositive(parsed.settings?.baselineCigarettes, 20, 100)), plan: normalizePlan(parsed.settings?.plan), reward: normalizeReward(parsed.settings?.reward), purchaseHistory: normalizePurchaseHistory(parsed.settings?.purchaseHistory), wakeHour: normalizeHour(parsed.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(parsed.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(parsed.settings?.workOverrides), schedule: normalizeSchedule(parsed.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(parsed.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(parsed.settings?.actualPackCheckedAt), lastBackupAt: typeof parsed.settings?.lastBackupAt === 'string' ? parsed.settings.lastBackupAt : null, backupSnoozeUntil: typeof parsed.settings?.backupSnoozeUntil === 'string' ? parsed.settings.backupSnoozeUntil : null, backupReminder: parsed.settings?.backupReminder !== false },
       days,
       gameStats: candidate.gameStats,
       lastOpenedDate: candidate.lastOpenedDate
