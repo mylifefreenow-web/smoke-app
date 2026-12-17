@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.4.0: calm layout, tappable hero, place/trigger chips */
+/* v3.5.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.4.0: MY LIFE style header + footer, update button */
+/* v3.5.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.4.0: backup reminder, weekly review, resisted highlight */
+/* v3.5.0: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.4.0: card tile top screen */
+/* v3.5.0: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,10 +803,18 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.4.0: one place for each thing */
+/* v3.5.0: one place for each thing */
 .undo-under-tiles { width: 100%; margin-top: 10px; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
+
+/* v3.5.0: dedicated pages */
+.page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.page-bar[hidden] { display: none; }
+.app-shell > .page-bar { order: 3; }
+.page-back { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--paper-2); box-shadow: 0 4px 0 var(--line); color: var(--deep); font-size: 20px; font-weight: 900; cursor: pointer; }
+.page-back:active { transform: translateY(3px); box-shadow: none; }
+.page-bar b { font-size: 19px; color: var(--deep); }
 </style>
 </head>
 <body>
@@ -817,7 +825,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="manual-link" id="installInfo" aria-label="取扱説明書を開く">取説</button>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.4.0</span>
+        <span class="app-version">v3.5.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -856,10 +864,18 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 
     <nav class="home-tiles" aria-label="トップメニュー">
       <button type="button" class="tile tile-smoke" id="tileSmoke"><span class="tile-icon" aria-hidden="true">🎫</span><b>1本吸った</b><small id="tileRemaining">残り — 枚</small></button>
-      <button type="button" class="tile tile-guide" data-scroll-target=".schedule-card"><span class="tile-icon" aria-hidden="true">🕐</span><b>目安と箱</b><small id="tileGuide">次の目安・箱の残り</small></button>
-      <button type="button" class="tile tile-calendar" data-scroll-target=".pace-card"><span class="tile-icon" aria-hidden="true">📦</span><b>箱の残り</b><small>実際の残り本数</small></button>
+      <button type="button" class="tile tile-guide" data-open-page="guide"><span class="tile-icon" aria-hidden="true">🕐</span><b>目安と箱</b><small id="tileGuide">次の目安・箱の残り</small></button>
+      <button type="button" class="tile tile-week" data-open-page="week"><span class="tile-icon" aria-hidden="true">📅</span><b>今週の振り返り</b><small id="tileWeek">直近7日 — 本</small></button>
       <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><b>吸いたい時</b><small id="tileResisted">我慢できた 合計 — 回</small></button>
+      <button type="button" class="tile tile-money" data-open-page="money"><span class="tile-icon" aria-hidden="true">💴</span><b>お金と購入</b><small>買った履歴・ご褒美</small></button>
+      <button type="button" class="tile tile-analysis" data-open-page="analysis"><span class="tile-icon" aria-hidden="true">📊</span><b>分析と履歴</b><small>グラフ・パターン・履歴</small></button>
+      <button type="button" class="tile tile-calendar" data-open-page="calendar"><span class="tile-icon" aria-hidden="true">🗓️</span><b>カレンダー</b><small>達成・忘れた記録の追加</small></button>
+      <a class="tile tile-settings" href="#settings" data-single-view="settings"><span class="tile-icon" aria-hidden="true">⚙️</span><b>設定</b><small>目標・バックアップ</small></a>
     </nav>
+    <div class="page-bar" id="pageBar" hidden>
+      <button type="button" class="page-back" id="pageBack" aria-label="トップへ戻る">←</button>
+      <b id="pageTitle"></b>
+    </div>
     <button class="secondary-button undo-under-tiles" id="undoButton" disabled>1本取消</button>
 
     <section class="smoke-clock-card" aria-labelledby="smokeClockHeading">
@@ -1066,25 +1082,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="collapse-toggle" type="button" data-collapse-target="dataHistoryBody" aria-expanded="false">開く</button>
       </div>
       <div class="collapse-body" id="dataHistoryBody" hidden>
-    <section class="weekly-card" aria-labelledby="weeklyHeading">
-      <div class="section-heading compact">
-        <div><p class="eyebrow">WEEKLY REVIEW</p><h2 id="weeklyHeading">今週の振り返り</h2></div>
-      </div>
-      <div class="weekly-grid" id="weeklyGrid"></div>
-      <p class="weekly-note" id="weeklyNote"></p>
-    </section>
 
-    <section class="abstinence-card" aria-labelledby="abstinenceHeading">
-      <div class="section-heading compact">
-        <div><p class="eyebrow">SMOKE-FREE TIME</p><h2 id="abstinenceHeading">吸っていない時間</h2></div>
-        <div class="section-heading-actions"><span class="tiny-note" id="abstinenceElapsed">—</span><button class="collapse-toggle" type="button" data-collapse-target="abstinenceBody" aria-expanded="false">開く</button></div>
-      </div>
-      <div class="collapse-body" id="abstinenceBody" hidden>
-      <p class="abstinence-lead" id="abstinenceMessage">最後に吸った記録からの経過時間を表示します。</p>
-      <div class="abstinence-timeline" id="abstinenceTimeline"></div>
-      <p class="health-note abstinence-note">健康変化は完全に禁煙した場合の一般的な目安です。感じ方や時期には個人差があります。</p>
-      </div>
-    </section>
 
       <section class="weekday-section" aria-labelledby="weekdayHeading">
         <div class="section-heading compact"><div><p class="eyebrow">WEEKDAY PATTERN</p><h2 id="weekdayHeading">曜日別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
@@ -1153,6 +1151,31 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
+      </div>
+    </section>
+
+    <footer class="footer-note">記録はこのiPhoneの中だけに保存されます<br><span class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</span></footer>
+
+    <section class="weekly-card" aria-labelledby="weeklyHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">WEEKLY REVIEW</p><h2 id="weeklyHeading">今週の振り返り</h2></div>
+      </div>
+      <div class="weekly-grid" id="weeklyGrid"></div>
+      <p class="weekly-note" id="weeklyNote"></p>
+    </section>
+
+    <section class="abstinence-card" aria-labelledby="abstinenceHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">SMOKE-FREE TIME</p><h2 id="abstinenceHeading">吸っていない時間</h2></div>
+        <div class="section-heading-actions"><span class="tiny-note" id="abstinenceElapsed">—</span><button class="collapse-toggle" type="button" data-collapse-target="abstinenceBody" aria-expanded="false">開く</button></div>
+      </div>
+      <div class="collapse-body" id="abstinenceBody" hidden>
+      <p class="abstinence-lead" id="abstinenceMessage">最後に吸った記録からの経過時間を表示します。</p>
+      <div class="abstinence-timeline" id="abstinenceTimeline"></div>
+      <p class="health-note abstinence-note">健康変化は完全に禁煙した場合の一般的な目安です。感じ方や時期には個人差があります。</p>
+      </div>
+    </section>
+
     <section class="achievement-section" aria-labelledby="achievementHeading">
       <div class="section-heading compact">
         <div>
@@ -1166,10 +1189,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="calendar-card" id="achievementCalendar"></div>
       </div>
     </section>
-      </div>
-    </section>
 
-    <footer class="footer-note">記録はこのiPhoneの中だけに保存されます<br><span class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</span></footer>
     <nav class="bottom-nav" aria-label="メインメニュー">
       <a href="/#home" data-nav-target="home"><span class="nav-icon" aria-hidden="true">⌂</span><small>ホーム</small></a>
       <a href="/#my-data" data-nav-target="my-data"><span class="nav-icon" aria-hidden="true">▦</span><small>私のデータ</small></a>
@@ -1491,7 +1511,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.4.0';
+const APP_VERSION = 'v3.5.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -2889,6 +2909,40 @@ document.querySelectorAll('[data-scroll-target]').forEach((tile) => {
   });
 });
 
+
+// ---- Dedicated pages: top stays short, each card opens its own page ----
+const PAGE_GROUPS = {
+  home: ['topbar','date-strip','backup-banner','hero-card','home-tiles','undo-under-tiles','smoke-clock-card','ticket-section','craving-card','footer-note'],
+  guide: ['topbar','page-bar','schedule-card','pace-card'],
+  week: ['topbar','page-bar','weekly-card','abstinence-card'],
+  money: ['topbar','page-bar','data-section'],
+  analysis: ['topbar','page-bar','data-history-section'],
+  calendar: ['topbar','page-bar','achievement-section'],
+};
+const PAGE_TITLES = { guide:'目安と箱', week:'今週の振り返り', money:'お金と購入', analysis:'分析と履歴', calendar:'カレンダー' };
+let currentPage = 'home';
+function showPage(page) {
+  currentPage = PAGE_GROUPS[page] ? page : 'home';
+  const visible = PAGE_GROUPS[currentPage];
+  document.querySelectorAll('.app-shell > *').forEach((el) => {
+    if (el.classList.contains('modal-backdrop') || el.classList.contains('bottom-nav')) return;
+    el.hidden = !visible.some((cls) => el.classList.contains(cls));
+  });
+  const bar = document.getElementById('pageBar');
+  bar.hidden = currentPage === 'home';
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[currentPage] || '';
+  if (currentPage === 'money') document.getElementById('dataBody').hidden = false;
+  if (currentPage === 'analysis') document.getElementById('dataHistoryBody').hidden = false;
+  if (currentPage === 'calendar') { const b = document.getElementById('calendarBody'); if (b) b.hidden = false; }
+  if (currentPage === 'week') { const b = document.getElementById('abstinenceBody'); if (b) b.hidden = false; }
+  updateBottomNav(currentPage === 'money' ? 'my-data' : currentPage === 'analysis' ? 'analysis-report' : 'home');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-open-page]').forEach((tile) => {
+  tile.addEventListener('click', () => showPage(tile.dataset.openPage));
+});
+document.getElementById('pageBack').addEventListener('click', () => showPage('home'));
+
 document.getElementById('backupSnooze').addEventListener('click', () => {
   state.settings.backupSnoozeUntil = new Date(Date.now() + 7 * 86400000).toISOString();
   saveState(); renderBackupBanner();
@@ -3484,21 +3538,14 @@ function updateBottomNav(target) {
 }
 document.querySelectorAll('.bottom-nav a[data-nav-target]').forEach((link) => link.addEventListener('click', (event) => {
   const target = link.dataset.navTarget;
-  if (target === 'home') {
-    event.preventDefault();
-    history.replaceState(null, '', '#home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateBottomNav('home');
-  } else {
-    event.preventDefault();
-    openDataPanel(target === 'my-data' ? 'dataBody' : 'dataHistoryBody');
-    updateBottomNav(target);
-  }
+  event.preventDefault();
+  history.replaceState(null, '', target === 'home' ? '#home' : target === 'my-data' ? '#my-data' : '#analysis-report');
+  showPage(target === 'home' ? 'home' : target === 'my-data' ? 'money' : 'analysis');
 }));
 function openHashDestination() {
-  if (location.hash === '#my-data') { openDataPanel('dataBody', false); updateBottomNav('my-data'); }
-  else if (location.hash === '#analysis-report') { openDataPanel('dataHistoryBody', false); updateBottomNav('analysis-report'); }
-  else { updateBottomNav('home'); }
+  if (location.hash === '#my-data') showPage('money');
+  else if (location.hash === '#analysis-report') showPage('analysis');
+  else if (currentPage !== 'home') showPage('home');
 }
 window.addEventListener('hashchange', openHashDestination);
 $('#saveInitialSettings').addEventListener('click', saveInitialSettings);
@@ -3875,6 +3922,7 @@ document.getElementById('refreshButton').addEventListener('click', reloadFresh);
 
 render();
 renderSettings();
+showPage('home');
 checkUpdateResult();
 if (!hasBasicTobaccoData()) openInitialSetup();
 else if (!hasTimeSettings()) forceTimeSettings();
