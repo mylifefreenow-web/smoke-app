@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.3.0: calm layout, tappable hero, place/trigger chips */
+/* v3.4.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.3.0: MY LIFE style header + footer, update button */
+/* v3.4.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.3.0: backup reminder, weekly review, resisted highlight */
+/* v3.4.0: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.3.0: card tile top screen */
+/* v3.4.0: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -802,6 +802,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .tile-settings { background: #e9ecea; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+
+/* v3.4.0: one place for each thing */
+.undo-under-tiles { width: 100%; margin-top: 10px; }
+.app-shell > .undo-under-tiles { order: 4; }
+.weekly-card, .abstinence-card { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -812,7 +817,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <button class="manual-link" id="installInfo" aria-label="取扱説明書を開く">取説</button>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.3.0</span>
+        <span class="app-version">v3.4.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -852,13 +857,10 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     <nav class="home-tiles" aria-label="トップメニュー">
       <button type="button" class="tile tile-smoke" id="tileSmoke"><span class="tile-icon" aria-hidden="true">🎫</span><b>1本吸った</b><small id="tileRemaining">残り — 枚</small></button>
       <button type="button" class="tile tile-guide" data-scroll-target=".schedule-card"><span class="tile-icon" aria-hidden="true">🕐</span><b>目安と箱</b><small id="tileGuide">次の目安・箱の残り</small></button>
-      <button type="button" class="tile tile-week" data-scroll-target=".weekly-card"><span class="tile-icon" aria-hidden="true">📅</span><b>今週の振り返り</b><small id="tileWeek">直近7日 — 本</small></button>
+      <button type="button" class="tile tile-calendar" data-scroll-target=".pace-card"><span class="tile-icon" aria-hidden="true">📦</span><b>箱の残り</b><small>実際の残り本数</small></button>
       <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><b>吸いたい時</b><small id="tileResisted">我慢できた 合計 — 回</small></button>
-      <button type="button" class="tile tile-money" data-scroll-target=".group-heading-money"><span class="tile-icon" aria-hidden="true">💴</span><b>お金と購入</b><small>買った履歴・ご褒美</small></button>
-      <button type="button" class="tile tile-analysis" data-scroll-target=".group-heading-analysis"><span class="tile-icon" aria-hidden="true">📊</span><b>分析と履歴</b><small>グラフ・パターン・履歴</small></button>
-      <button type="button" class="tile tile-calendar" data-scroll-target=".achievement-section"><span class="tile-icon" aria-hidden="true">🗓️</span><b>カレンダー</b><small>達成・忘れた記録の追加</small></button>
-      <a class="tile tile-settings" href="#settings" data-single-view="settings"><span class="tile-icon" aria-hidden="true">⚙️</span><b>設定</b><small>目標・バックアップ</small></a>
     </nav>
+    <button class="secondary-button undo-under-tiles" id="undoButton" disabled>1本取消</button>
 
     <section class="smoke-clock-card" aria-labelledby="smokeClockHeading">
       <div class="section-heading compact">
@@ -872,21 +874,8 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="smoke-clock-scale"><span>0時間</span><span id="smokeClockNext">24時間まであと—</span><span>24時間</span></div>
     </section>
 
-    <section class="quick-ticket-action" aria-labelledby="quickTicketHeading">
-      <p class="eyebrow">QUICK ACTION</p>
-      <h2 id="quickTicketHeading">チケットを使う</h2>
-      <div class="quick-ticket-buttons">
-        <button class="primary-button" id="smokeButton"><span class="button-icon">＋</span> 1本吸った</button>
-        <button class="secondary-button" id="undoButton" disabled>1本取消</button>
-      </div>
-    </section>
 
-    <h2 class="group-heading group-heading-money">お金と記録<small>買った履歴は意識付け、家計簿はマイライフで</small></h2>
 
-    <section class="purchase-quick-card" aria-labelledby="purchaseQuickHeading">
-      <h2 id="purchaseQuickHeading">タバコ購入状況</h2>
-      <div class="purchase-quick-line"><span>最後に買った日 <b id="quickLastPurchase">未記録</b></span><span>7日 <b id="quickWeekPurchase">0円</b></span><span>1か月 <b id="quickMonthPurchase">0円</b></span><span>3か月 <b id="quickQuarterPurchase">0円</b></span></div>
-    </section>
 
     <section class="schedule-card" aria-labelledby="scheduleHeading">
       <div class="section-heading compact">
@@ -994,10 +983,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
-    <div class="data-shortcuts" aria-label="データページへのショートカット">
-      <button type="button" data-open-panel="dataBody">私のデータ</button>
-      <button type="button" data-open-panel="dataHistoryBody">喫煙記録・分析</button>
-    </div>
 
     <section class="data-section" aria-labelledby="dataHeading">
       <div class="section-heading compact">
@@ -1060,13 +1045,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
-    <section class="weekly-card" aria-labelledby="weeklyHeading">
-      <div class="section-heading compact">
-        <div><p class="eyebrow">WEEKLY REVIEW</p><h2 id="weeklyHeading">今週の振り返り</h2></div>
-      </div>
-      <div class="weekly-grid" id="weeklyGrid"></div>
-      <p class="weekly-note" id="weeklyNote"></p>
-    </section>
 
     <section class="craving-card" aria-labelledby="cravingHeading">
       <div class="section-heading compact">
@@ -1078,6 +1056,22 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
       <p class="craving-lead">タイマーとゲームで少しだけ間を置きます。</p>
       <button class="primary-button craving-button" id="cravingButton">吸いたい</button>
+    </section>
+
+
+
+    <section class="data-history-section" aria-labelledby="dataHistoryHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">RECORDS & INSIGHTS</p><h2 id="dataHistoryHeading">喫煙記録・分析</h2></div>
+        <button class="collapse-toggle" type="button" data-collapse-target="dataHistoryBody" aria-expanded="false">開く</button>
+      </div>
+      <div class="collapse-body" id="dataHistoryBody" hidden>
+    <section class="weekly-card" aria-labelledby="weeklyHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">WEEKLY REVIEW</p><h2 id="weeklyHeading">今週の振り返り</h2></div>
+      </div>
+      <div class="weekly-grid" id="weeklyGrid"></div>
+      <p class="weekly-note" id="weeklyNote"></p>
     </section>
 
     <section class="abstinence-card" aria-labelledby="abstinenceHeading">
@@ -1092,14 +1086,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
-    <h2 class="group-heading group-heading-analysis">分析と履歴<small>グラフ・パターン・アドバイス・使用履歴</small></h2>
-
-    <section class="data-history-section" aria-labelledby="dataHistoryHeading">
-      <div class="section-heading compact">
-        <div><p class="eyebrow">RECORDS & INSIGHTS</p><h2 id="dataHistoryHeading">喫煙記録・分析</h2></div>
-        <button class="collapse-toggle" type="button" data-collapse-target="dataHistoryBody" aria-expanded="false">開く</button>
-      </div>
-      <div class="collapse-body" id="dataHistoryBody" hidden>
       <section class="weekday-section" aria-labelledby="weekdayHeading">
         <div class="section-heading compact"><div><p class="eyebrow">WEEKDAY PATTERN</p><h2 id="weekdayHeading">曜日別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
         <div class="weekday-card" id="weekdayChart"></div>
@@ -1505,7 +1491,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.3.0';
+const APP_VERSION = 'v3.4.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -1556,7 +1542,6 @@ const smokeClockNext = $('#smokeClockNext');
 const ticketGrid = $('#ticketGrid');
 const historyList = $('#historyList');
 const historyCount = $('#historyCount');
-const smokeButton = $('#smokeButton');
 const undoButton = $('#undoButton');
 const chartCard = $('#chartCard');
 const weekdayChart = $('#weekdayChart');
@@ -1639,10 +1624,6 @@ const weekPurchaseTotal = $('#weekPurchaseTotal');
 const monthPurchaseTotal = $('#monthPurchaseTotal');
 const quarterPurchaseTotal = $('#quarterPurchaseTotal');
 const purchaseRecordCount = $('#purchaseRecordCount');
-const quickLastPurchase = $('#quickLastPurchase');
-const quickWeekPurchase = $('#quickWeekPurchase');
-const quickMonthPurchase = $('#quickMonthPurchase');
-const quickQuarterPurchase = $('#quickQuarterPurchase');
 const personalStats = $('#personalStats');
 const savingIdeas = $('#savingIdeas');
 const ideasHeading = $('#ideasHeading');
@@ -2175,8 +2156,6 @@ function renderTickets(used, goal) {
 
 function updateConsumeAvailability() {
   const today = state.days[dateKey()];
-  smokeButton.disabled = false;
-  smokeButton.title = '';
 }
 
 function recordLabel(item) {
@@ -2257,10 +2236,6 @@ function renderPurchaseSummary() {
   weekPurchaseTotal.textContent = formatYen(purchaseTotalWithin(7));
   monthPurchaseTotal.textContent = formatYen(purchaseTotalWithin(30));
   quarterPurchaseTotal.textContent = formatYen(purchaseTotalWithin(90));
-  quickLastPurchase.textContent = last ? purchaseDateLabel(last.date) : '未記録';
-  quickWeekPurchase.textContent = formatYen(purchaseTotalWithin(7));
-  quickMonthPurchase.textContent = formatYen(purchaseTotalWithin(30));
-  quickQuarterPurchase.textContent = formatYen(purchaseTotalWithin(90));
   purchaseRecordCount.textContent = records.length ? `購入記録 ${records.length}件。設定画面から追加・削除できます。` : '購入記録はまだありません。設定画面から記録できます。';
 }
 function renderReward() {
@@ -3432,7 +3407,6 @@ function calculateStreak() {
 function openInstallInfo() { installModal.hidden = false; }
 function closeInstallInfo() { installModal.hidden = true; }
 
-smokeButton.addEventListener('click', openConsumeContext);
 undoButton.addEventListener('click', undo);
 goalInput.addEventListener('change', (event) => {
   const goal = clampGoal(event.target.value);
