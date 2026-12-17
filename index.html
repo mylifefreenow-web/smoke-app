@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.7.3: calm layout, tappable hero, place/trigger chips */
+/* v3.8.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.7.3: MY LIFE style header + footer, update button */
+/* v3.8.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.7.3: backup reminder, weekly review, resisted highlight */
+/* v3.8.0: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.7.3: card tile top screen */
+/* v3.8.0: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.7.3: one place for each thing */
+/* v3.8.0: one place for each thing */
 .undo-under-tiles { width: 100%; margin-top: 10px; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.7.3: dedicated pages */
+/* v3.8.0: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.7.3: hidden must win over card display, footer is home + settings only */
+/* v3.8.0: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.7.3: MY LIFE style categories and lists */
+/* v3.8.0: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -853,7 +853,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.7.3</span>
+        <span class="app-version">v3.8.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -1023,7 +1023,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <div><p class="eyebrow">MY DATA</p><h2 id="dataHeading">お金の記録</h2></div>
         <button class="collapse-toggle" type="button" data-collapse-target="dataBody" aria-expanded="false">開く</button>
       </div>
-      <div class="collapse-body" id="dataBody" hidden><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-scroll-to="moneyHeading"><span class="list-icon" aria-hidden="true">📝</span><span>今日の節約メモ<span class="list-sub">基準との差</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="spendingHeading"><span class="list-icon" aria-hidden="true">💴</span><span>実際に使ったタバコ代<span class="list-sub">買った履歴の合計</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="rewardHeading"><span class="list-icon" aria-hidden="true">🎁</span><span>ご褒美<span class="list-sub">買いたいもの・受けたいサービス</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="personalStatsHeading"><span class="list-icon" aria-hidden="true">🚬</span><span>吸った本数・減らせた本数<span class="list-sub">合計の記録</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="ideasHeading"><span class="list-icon" aria-hidden="true">💡</span><span>今月のタバコ代でできること<span class="list-sub">使い道の案</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
+      <div class="collapse-body" id="dataBody" hidden><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-open-item="moneyHeading"><span class="list-icon" aria-hidden="true">📝</span><span>今日の節約メモ<span class="list-sub">基準との差</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="spendingHeading"><span class="list-icon" aria-hidden="true">💴</span><span>実際に使ったタバコ代<span class="list-sub">買った履歴の合計</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="rewardHeading"><span class="list-icon" aria-hidden="true">🎁</span><span>ご褒美<span class="list-sub">買いたいもの・受けたいサービス</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="personalStatsHeading"><span class="list-icon" aria-hidden="true">🚬</span><span>吸った本数・減らせた本数<span class="list-sub">合計の記録</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="ideasHeading"><span class="list-icon" aria-hidden="true">💡</span><span>今月のタバコ代でできること<span class="list-sub">使い道の案</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
         <section class="money-card" aria-labelledby="moneyHeading">
           <div class="section-heading compact">
             <div><p class="eyebrow">MONEY TRACKER</p><h2 id="moneyHeading">今日の節約メモ</h2></div>
@@ -1291,7 +1291,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 <div id="singleSettingsView" class="single-page-panel"><main class="app-shell subpage-shell">
     <header class="subpage-header">
       <a class="back-link" href="#" data-single-view="home">← 戻る</a>
-      <p class="eyebrow">SMOKE TICKET</p><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-scroll-to="settingsTobacco"><span class="list-icon" aria-hidden="true">🚬</span><span>たばこの情報<span class="list-sub">価格・本数・基準</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPurchase"><span class="list-icon" aria-hidden="true">🛒</span><span>買った日・金額<span class="list-sub">購入履歴の追加</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsTime"><span class="list-icon" aria-hidden="true">🌅</span><span>起床・就寝時間<span class="list-sub">目安の計算に使う</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPlan"><span class="list-icon" aria-hidden="true">🎯</span><span>段階的な目標<span class="list-sub">週単位で減らす</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsBackup"><span class="list-icon" aria-hidden="true">💾</span><span>データ管理<span class="list-sub">バックアップ・復元</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
+      <p class="eyebrow">SMOKE TICKET</p><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-open-item="settingsTobacco"><span class="list-icon" aria-hidden="true">🚬</span><span>たばこの情報<span class="list-sub">価格・本数・基準</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="settingsPurchase"><span class="list-icon" aria-hidden="true">🛒</span><span>買った日・金額<span class="list-sub">購入履歴の追加</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="settingsTime"><span class="list-icon" aria-hidden="true">🌅</span><span>起床・就寝時間<span class="list-sub">目安の計算に使う</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="settingsPlan"><span class="list-icon" aria-hidden="true">🎯</span><span>段階的な目標<span class="list-sub">週単位で減らす</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-item="settingsBackup"><span class="list-icon" aria-hidden="true">💾</span><span>データ管理<span class="list-sub">バックアップ・復元</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
       <div class="toggle-list">
         <label class="toggle-row"><span>🎯 段階目標を使う<span class="list-sub">週単位で少しずつ減らす</span></span><span class="switch"><input type="checkbox" id="togglePlan"><i></i></span></label>
         <label class="toggle-row"><span>💾 バックアップの声かけ<span class="list-sub">月1回、ホームの上に出す</span></span><span class="switch"><input type="checkbox" id="toggleBackupReminder" checked><i></i></span></label>
@@ -1418,7 +1418,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.7.3';
+const APP_VERSION = 'v3.8.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -2827,13 +2827,14 @@ function showPage(page) {
     if (toggle) toggle.hidden = true;
   });
   if (currentPage === 'analysis') showAnalysisItem(null);
+  if (currentPage === 'money') showItem(null);
   updateBottomNav(currentPage === 'money' ? 'my-data' : currentPage === 'analysis' ? 'analysis-report' : 'home');
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-open-page]').forEach((tile) => {
   tile.addEventListener('click', () => showPage(tile.dataset.openPage));
 });
-document.getElementById('pageBack').addEventListener('click', () => { if (currentPage === 'analysis' && analysisItem) showAnalysisItem(null); else showPage('home'); });
+document.getElementById('pageBack').addEventListener('click', () => { if (currentPage === 'analysis' && analysisItem) showAnalysisItem(null); else if (currentPage === 'money' && openItemId) showItem(null); else showPage('home'); });
 
 
 document.querySelectorAll('[data-scroll-to]').forEach((button) => {
@@ -2880,6 +2881,52 @@ function showAnalysisItem(cls) {
 document.querySelectorAll('[data-open-analysis]').forEach((button) => {
   button.addEventListener('click', () => showAnalysisItem(button.dataset.openAnalysis));
 });
+
+
+// ---- Dedicated item pages for list menus (money / settings) ----
+let openItemId = null;
+function itemSection(id) {
+  const heading = document.getElementById(id);
+  return heading ? heading.closest('section') : null;
+}
+function showItem(id) {
+  openItemId = id;
+  const inSettings = id && id.startsWith('settings');
+  const ids = inSettings
+    ? ['settingsTobacco','settingsPurchase','settingsTime','settingsPlan','settingsBackup']
+    : ['moneyHeading','spendingHeading','rewardHeading','personalStatsHeading','ideasHeading'];
+  ids.forEach((itemId) => {
+    const section = itemSection(itemId);
+    if (section) section.hidden = Boolean(id) && itemId !== id;
+  });
+  if (inSettings || !id) {
+    const settingsMain = document.querySelector('#singleSettingsView main');
+    if (settingsMain) {
+      settingsMain.querySelectorAll(':scope > section').forEach((section) => {
+        if (!ids.some((itemId) => itemSection(itemId) === section)) section.hidden = Boolean(id);
+      });
+      const menu = settingsMain.querySelector('.list-menu');
+      const toggles = settingsMain.querySelector('.toggle-list');
+      const title = settingsMain.querySelector('h1');
+      const lead = settingsMain.querySelector('.subpage-lead');
+      [menu, toggles, title, lead].forEach((el) => { if (el) el.hidden = Boolean(id); });
+    }
+  }
+  const moneyMenu = document.querySelector('#dataBody .list-menu');
+  if (moneyMenu && !inSettings) moneyMenu.hidden = Boolean(id);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-open-item]').forEach((button) => {
+  button.addEventListener('click', () => showItem(button.dataset.openItem));
+});
+document.addEventListener('click', (event) => {
+  const back = event.target.closest('#singleSettingsView .back-link');
+  if (back && openItemId) {
+    event.preventDefault();
+    event.stopPropagation();
+    showItem(null);
+  }
+}, true);
 
 document.getElementById('backupSnooze').addEventListener('click', () => {
   state.settings.backupSnoozeUntil = new Date(Date.now() + 7 * 86400000).toISOString();
