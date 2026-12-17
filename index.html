@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.6.1: calm layout, tappable hero, place/trigger chips */
+/* v3.7.0: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.6.1: MY LIFE style header + footer, update button */
+/* v3.7.0: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.6.1: backup reminder, weekly review, resisted highlight */
+/* v3.7.0: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.6.1: card tile top screen */
+/* v3.7.0: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.6.1: one place for each thing */
+/* v3.7.0: one place for each thing */
 .undo-under-tiles { width: 100%; margin-top: 10px; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.6.1: dedicated pages */
+/* v3.7.0: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.6.1: hidden must win over card display, footer is home + settings only */
+/* v3.7.0: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.6.1: MY LIFE style categories and lists */
+/* v3.7.0: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -849,7 +849,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.6.1</span>
+        <span class="app-version">v3.7.0</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -1084,20 +1084,20 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <div><p class="eyebrow">RECORDS & INSIGHTS</p><h2 id="dataHistoryHeading">分析と履歴</h2></div>
         <button class="collapse-toggle" type="button" data-collapse-target="dataHistoryBody" aria-expanded="false">開く</button>
       </div>
-      <div class="collapse-body" id="dataHistoryBody" hidden><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-scroll-to="insightHeading"><span class="list-icon" aria-hidden="true">📈</span><span>喫煙グラフ<span class="list-sub">週間・月間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="analysisHeading"><span class="list-icon" aria-hidden="true">🔍</span><span>吸いやすいパターン<span class="list-sub">場所・きっかけ・時間帯</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="weekdayHeading"><span class="list-icon" aria-hidden="true">📅</span><span>曜日別<span class="list-sub">記録した全期間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="timeHeading"><span class="list-icon" aria-hidden="true">🕐</span><span>時間帯別<span class="list-sub">記録した全期間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="adviceHeading"><span class="list-icon" aria-hidden="true">💬</span><span>傾向からのアドバイス<span class="list-sub">今日・今週・今月</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="historyHeading"><span class="list-icon" aria-hidden="true">🧾</span><span>使用履歴<span class="list-sub">今日の記録</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
+      <div class="collapse-body" id="dataHistoryBody" hidden><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-open-analysis="insight-section"><span class="list-icon" aria-hidden="true">📈</span><span>喫煙グラフ<span class="list-sub">週間・月間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-analysis="analysis-section"><span class="list-icon" aria-hidden="true">🔍</span><span>吸いやすいパターン<span class="list-sub">場所・きっかけ・時間帯</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-analysis="weekday-section"><span class="list-icon" aria-hidden="true">📅</span><span>曜日別<span class="list-sub">記録した全期間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-analysis="time-section"><span class="list-icon" aria-hidden="true">🕐</span><span>時間帯別<span class="list-sub">記録した全期間</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-analysis="advice-section"><span class="list-icon" aria-hidden="true">💬</span><span>傾向からのアドバイス<span class="list-sub">今日・今週・今月</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-open-analysis="history-section"><span class="list-icon" aria-hidden="true">🧾</span><span>使用履歴<span class="list-sub">今日の記録</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
 
 
-      <section class="weekday-section" aria-labelledby="weekdayHeading">
+      <section class="weekday-section analysis-item" data-analysis-item="weekday-section" aria-labelledby="weekdayHeading">
         <div class="section-heading compact"><div><p class="eyebrow">WEEKDAY PATTERN</p><h2 id="weekdayHeading">曜日別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
         <div class="weekday-card" id="weekdayChart"></div>
       </section>
 
-      <section class="time-section" aria-labelledby="timeHeading">
+      <section class="time-section analysis-item" data-analysis-item="time-section" aria-labelledby="timeHeading">
         <div class="section-heading compact"><div><p class="eyebrow">TIME PATTERN</p><h2 id="timeHeading">時間帯別の喫煙本数</h2></div><span class="tiny-note">記録した全期間</span></div>
         <div class="time-card" id="timeChart"></div>
       </section>
 
-      <section class="advice-section" aria-labelledby="adviceHeading">
+      <section class="advice-section analysis-item" data-analysis-item="advice-section" aria-labelledby="adviceHeading">
         <div class="section-heading compact"><div><p class="eyebrow">PERSONAL ADVICE</p><h2 id="adviceHeading">傾向からのアドバイス</h2></div></div>
         <div class="advice-tabs" role="tablist" aria-label="アドバイスの期間">
           <button class="advice-period active" type="button" data-advice-period="today" role="tab">今日</button>
@@ -1107,7 +1107,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <div class="advice-card" id="adviceCard"></div>
       </section>
 
-      <section class="history-section" aria-labelledby="historyHeading">
+      <section class="history-section analysis-item" data-analysis-item="history-section" aria-labelledby="historyHeading">
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">TODAY'S LOG</p>
@@ -1123,7 +1123,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
-    <section class="insight-section" aria-labelledby="insightHeading">
+    <section class="insight-section analysis-item" data-analysis-item="insight-section" aria-labelledby="insightHeading">
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">PROGRESS</p>
@@ -1140,7 +1140,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       </div>
     </section>
 
-    <section class="analysis-section" aria-labelledby="analysisHeading">
+    <section class="analysis-section analysis-item" data-analysis-item="analysis-section" aria-labelledby="analysisHeading">
       <div class="section-heading compact">
         <div>
           <p class="eyebrow">PATTERN MAP</p>
@@ -1199,22 +1199,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
     </nav>
   </main>
 
-  <div class="modal-backdrop" id="installModal" hidden>
-    <section class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
-      <button class="close-button" id="closeInstall" aria-label="閉じる">×</button>
-      <p class="eyebrow">QUICK ACCESS</p>
-      <h2 id="installTitle">ホーム画面から起動する</h2>
-      <p class="install-lead">Safariでこのアプリを開いたまま、次の手順で追加できます。</p>
-      <ol class="install-steps">
-        <li><span>1</span><div>画面下の<strong>共有ボタン</strong>をタップ</div></li>
-        <li><span>2</span><div><strong>ホーム画面に追加</strong>を選ぶ</div></li>
-        <li><span>3</span><div>右上の<strong>追加</strong>をタップ</div></li>
-      </ol>
-      <a class="secondary-button modal-link" href="#settings" data-single-view="settings">節煙データを設定する</a>
-      <a class="secondary-button modal-link" href="#manual" data-single-view="manual">取扱説明書を見る</a>
-      <button class="secondary-button" id="doneInstall">わかった</button>
-    </section>
-  </div>
   <div class="modal-backdrop" id="dayDetailModal" hidden>
     <section class="install-sheet day-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="dayDetailTitle">
       <button class="close-button" id="closeDayDetail" aria-label="閉じる">×</button>
@@ -1384,93 +1368,10 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <p class="settings-status" id="backupStatus" role="status"></p>
     </section>
 
-    <section class="subpage-card preview-card">
-      <p class="eyebrow">PREVIEW</p>
-      <h2>計算イメージ</h2>
-      <div class="preview-row"><span>1本あたり</span><strong id="previewUnit">—</strong></div>
-      <div class="preview-row"><span>普段の1日分</span><strong id="previewBaseline">—</strong></div>
-      <div class="preview-row"><span id="previewGoalLabel">目標10本なら</span><strong id="previewGoal">—</strong></div>
-      <p class="small-note">節約額は「普段の本数」とその日の記録本数との差を、入力した価格から算出した目安です。</p>
-    </section>
 
     <section class="notice-card">
       <strong>記録について</strong>
       <p>設定値と喫煙履歴はこのiPhoneのブラウザ内に保存されます。アカウントや外部データベースには送信しません。バックアップ機能で自分のファイルに保管できます。</p>
-    </section>
-  </main></div>
-<div id="singleManualView" class="single-page-panel"><main class="app-shell subpage-shell">
-    <header class="subpage-header">
-      <a class="back-link" href="#" data-single-view="home">← 戻る</a>
-      <p class="eyebrow">SMOKE TICKET</p>
-      <h1>取扱説明書</h1>
-      <p class="subpage-lead">このアプリは、喫煙を責めるのではなく、まず記録して自分のペースを見える化するためのものです。</p>
-    </header>
-
-    <section class="subpage-card">
-      <p class="eyebrow">HOW TO USE</p>
-      <h2>基本の使い方</h2>
-      <ol class="manual-steps">
-        <li><b>目標を入力</b><span>画面上部の「1日の目標」に、10本や5本などを入力します。1〜60本に対応しています。</span></li>
-        <li><b>チケットを使う</b><span>「今日の残り」のカードか「1本吸った」をタップします。場所ときっかけを分けて選んで、「この場所でチケットを使う」を押します。前回の場所ときっかけが最初に選ばれています。</span></li>
-        <li><b>あとから直す</b><span>使用履歴の「場所」から、場所ときっかけをあとで直せます。達成カレンダーで日を選ぶと、忘れた記録も追加できます。</span></li>
-        <li><b>記録を振り返る</b><span>カレンダーの日付をタップすると、その日の本数、時刻、場所・きっかけを確認できます。</span></li>
-      </ol>
-    </section>
-
-    <section class="subpage-card">
-      <p class="eyebrow">MONEY</p>
-      <h2>節約額の見方</h2>
-      <p>「価格を設定」から、1箱の価格、1箱の本数、普段の1日喫煙本数を入力します。節約額は、普段の本数からその日の記録本数を引き、1本あたりの価格を掛けた計算上の目安です。</p>
-      <p>初回起動時は、たばこの基本情報入力が表示されます。1箱価格・1箱本数・普段の1日喫煙本数を保存すると、節約額、実際のタバコ代、置き換え例などの統計に反映されます。</p>
-      <p>たとえば1箱600円・20本入りで、普段20本の人が10本なら、計算上は1日300円分です。実際の健康状態や家計の結果を保証する数字ではありません。</p>
-      <p>ホーム画面の「私のデータ」を開くと、節約メモと実際に使ったタバコ代をまとめて確認できます。記録した本数をもとに、今月・今年の本数とタバコ代を表示します。価格未設定の場合は本数だけ表示されます。上部のショートカットからも開けます。</p>
-      <p>私のデータには、今日・7日間・30日間・今年の「吸った本数」「基準より減らせた本数」「節約額の目安」を表示します。今月の実際の喫煙本数と1本単価から、タバコ代を牛丼、ラーメン、映画、日帰り温泉などに置き換えた場合の回数を1本ごとに自動計算します。</p>
-      <p>「買いたいもの・受けたいサービス」に目標名と金額を入力すると、節煙で積み上がった節約額、あといくら必要か、達成率をリアルタイムで表示します。喫煙記録を追加・取消すると進捗も更新されます。</p>
-      <p>履歴、週間・月間グラフ、曜日別の喫煙本数、吸いやすいパターン、達成カレンダーはホーム画面の「喫煙記録・分析」にまとめています。曜日別グラフでは、記録した喫煙本数の多い曜日を確認できます。</p>
-      <p>画面下部のアイコンフッターから、ホーム・私のデータ・分析レポート・設定へいつでも移動できます。私のデータと分析レポートは、独立したページのように開いて確認できます。</p>
-      <p>「傾向からのアドバイス」では、今日・今週・今月を切り替えて、曜日、時間帯、場所・きっかけの記録から具体的な対策のヒントを表示します。記録が少ない場合は断定せず、データが増えるまでの案内を表示します。</p>
-    </section>
-
-    <section class="subpage-card">
-      <p class="eyebrow">CRAVING BREAK</p>
-      <h2>吸いたい時の5分</h2>
-      <p>ホーム画面の「吸いたい」を押すと、タイマーとゲームが始まります。オセロと計算早押しから選べます。どちらもレベル、勝敗、連勝、最高レベル、次のゲーム、リトライを共通表示します。ゲームの成績は禁煙の成否とは別に記録され、吸いたい波を少しやり過ごすために使います。</p>
-    </section>
-
-    <section class="subpage-card">
-      <p class="eyebrow">DATA & PLAN</p>
-      <h2>分析・目標・バックアップ</h2>
-      <p>過去30日の本数、場所・きっかけ、時間帯、我慢できた回数を「吸いやすいパターン」で確認できます。設定ページでは、開始本数から最終目標へ週単位で近づく段階目標を作れます。</p>
-      <p>同じ設定ページの「JSONでバックアップ」から全データを保存し、「バックアップを復元」から戻せます。CSVは喫煙履歴を表計算ソフトで確認したい時に使えます。端末変更前には必ずJSONバックアップを作成してください。</p>
-      <p>履歴の「時刻」「削除」ボタンから、過去の記録を修正・削除できます。達成カレンダーで日を選ぶと、その日に記録を追加できます。記録は3年分残ります。</p>
-    </section>
-
-    <section class="subpage-card">
-      <p class="eyebrow">HEALTH GUIDE</p>
-      <h2>禁煙後の健康変化の目安</h2>
-      <p class="health-note">ここは個人の健康状態を診断するものではありません。下記は「完全に禁煙した場合」に公的機関が示している一般的な目安です。10本に減らした場合に、その効果が同じ割合で得られるとは限りません。</p>
-      <div class="timeline-list">
-        <div><strong>20分以内</strong><span>心拍数と血圧が低下する目安</span></div>
-        <div><strong>12時間</strong><span>血中一酸化炭素値が低下し、正常値になる目安</span></div>
-        <div><strong>24時間</strong><span>血中ニコチン濃度がゼロになるとされる目安</span></div>
-        <div><strong>2〜12週間</strong><span>血液循環が改善し、肺機能が高まる目安</span></div>
-        <div><strong>1〜9カ月</strong><span>咳や息切れが減る目安</span></div>
-        <div><strong>1年</strong><span>冠動脈性心疾患のリスクが喫煙者の約半分に低下する目安</span></div>
-      </div>
-      <p class="small-note">参考：<a href="https://ganjoho.jp/public/pre_scr/cause_prevention/smoking/tobacco07.html" target="_blank" rel="noreferrer">国立がん研究センター「禁煙による健康への効果」</a>、<a href="https://www.cdc.gov/tobacco/about/benefits-of-quitting.html" target="_blank" rel="noreferrer">CDC「Benefits of Quitting Smoking」</a></p>
-    </section>
-
-    <section class="subpage-card">
-      <p class="eyebrow">WITHDRAWAL</p>
-      <h2>離脱症状の目安</h2>
-      <p>イライラ、吸いたい気持ち、落ち着かなさ、集中しづらさ、眠りづらさなどは人によって異なります。厚生労働省は、禁煙開始から2〜3日をピークに、10日〜2週間程度続くと説明しています。症状が強い場合や気分の落ち込みが続く場合は、禁煙外来や医療機関へ相談してください。</p>
-      <p class="small-note">参考：<a href="https://kennet.mhlw.go.jp/information/information/tobacco-summaries/t-06" target="_blank" rel="noreferrer">厚生労働省 e-ヘルスネット「禁煙支援」</a>、<a href="https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/7-common-withdrawal-symptoms/index.html" target="_blank" rel="noreferrer">CDC「7 Common Withdrawal Symptoms」</a></p>
-    </section>
-
-    <section class="notice-card">
-      <strong>大切な注意</strong>
-      <p>このアプリの健康情報は一般的な目安で、医療上の助言や診断の代わりにはなりません。特に妊娠中、持病がある場合、禁煙補助薬を使う場合は医療者へ相談してください。</p>
-      <p class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</p>
     </section>
   </main></div>
 <script>
@@ -1479,7 +1380,6 @@ const SMOKE_TICKET_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 (function(){
   const appView = document.querySelector('main.app-shell:not(.subpage-shell)');
   const settingsView = document.getElementById('singleSettingsView');
-  const manualView = document.getElementById('singleManualView');
   function show(view){
     if (view === 'home') {
       try {
@@ -1487,14 +1387,13 @@ const SMOKE_TICKET_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
         if (saved.settings?.packPrice > 0 && !(Number.isInteger(saved.settings?.wakeHour) && Number.isInteger(saved.settings?.sleepHour))) view = 'settings';
       } catch {}
     }
-    if (view === 'settings') { appView.style.display='none'; settingsView.classList.add('active'); manualView.classList.remove('active'); }
-    else if (view === 'manual') { appView.style.display='none'; manualView.classList.add('active'); settingsView.classList.remove('active'); }
-    else { appView.style.display='block'; settingsView.classList.remove('active'); manualView.classList.remove('active'); }
+    if (view === 'settings') { appView.style.display='none'; settingsView.classList.add('active'); }
+    else { appView.style.display='block'; settingsView.classList.remove('active'); }
     window.scrollTo(0,0);
   }
-  document.addEventListener('click', e => { const link=e.target.closest('[data-single-view]'); if(link){ e.preventDefault(); document.getElementById('installModal')?.setAttribute('hidden', ''); show(link.dataset.singleView); history.replaceState(null,'','#'+link.dataset.singleView); } });
-  window.addEventListener('hashchange',()=>show(location.hash==='#settings'?'settings':location.hash==='#manual'?'manual':'home'));
-  show(location.hash==='#settings'?'settings':location.hash==='#manual'?'manual':'home');
+  document.addEventListener('click', e => { const link=e.target.closest('[data-single-view]'); if(link){ e.preventDefault(); show(link.dataset.singleView); history.replaceState(null,'','#'+link.dataset.singleView); } });
+  window.addEventListener('hashchange',()=>show(location.hash==='#settings'?'settings':'home'));
+  show(location.hash==='#settings'?'settings':'home');
 })();
 </script>
 <style>
@@ -1516,7 +1415,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.6.1';
+const APP_VERSION = 'v3.7.0';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -1662,7 +1561,6 @@ const rewardProgressBar = $('#rewardProgressBar');
 const rewardSaved = $('#rewardSaved');
 const rewardRemaining = $('#rewardRemaining');
 const toast = $('#toast');
-const installModal = $('#installModal');
 const dayDetailModal = $('#dayDetailModal');
 const dayDetailTitle = $('#dayDetailTitle');
 const dayDetailSummary = $('#dayDetailSummary');
@@ -2900,9 +2798,9 @@ document.querySelectorAll('[data-scroll-target]').forEach((tile) => {
 
 // ---- Dedicated pages: top stays short, each card opens its own page ----
 const PAGE_GROUPS = {
-  home: ['topbar','date-strip','backup-banner','hero-card','home-tiles','undo-under-tiles','smoke-clock-card','footer-note'],
+  home: ['topbar','date-strip','backup-banner','hero-card','home-tiles','undo-under-tiles','footer-note'],
   guide: ['topbar','page-bar','schedule-card','pace-card'],
-  week: ['topbar','page-bar','weekly-card','abstinence-card'],
+  week: ['topbar','page-bar','weekly-card','smoke-clock-card','abstinence-card'],
   money: ['topbar','page-bar','data-section'],
   analysis: ['topbar','page-bar','data-history-section'],
   calendar: ['topbar','page-bar','achievement-section'],
@@ -2925,13 +2823,14 @@ function showPage(page) {
     if (body) body.hidden = false;
     if (toggle) toggle.hidden = true;
   });
+  if (currentPage === 'analysis') showAnalysisItem(null);
   updateBottomNav(currentPage === 'money' ? 'my-data' : currentPage === 'analysis' ? 'analysis-report' : 'home');
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-open-page]').forEach((tile) => {
   tile.addEventListener('click', () => showPage(tile.dataset.openPage));
 });
-document.getElementById('pageBack').addEventListener('click', () => showPage('home'));
+document.getElementById('pageBack').addEventListener('click', () => { if (currentPage === 'analysis' && analysisItem) showAnalysisItem(null); else showPage('home'); });
 
 
 document.querySelectorAll('[data-scroll-to]').forEach((button) => {
@@ -2962,6 +2861,21 @@ document.getElementById('togglePlan').addEventListener('change', (event) => {
 document.getElementById('toggleBackupReminder').addEventListener('change', (event) => {
   state.settings.backupReminder = event.target.checked;
   saveState(); renderBackupBanner();
+});
+
+
+let analysisItem = null;
+function showAnalysisItem(cls) {
+  analysisItem = cls;
+  document.querySelectorAll('.analysis-item').forEach((el) => { el.hidden = el.dataset.analysisItem !== cls; });
+  const menu = document.querySelector('#dataHistoryBody .list-menu');
+  if (menu) menu.hidden = Boolean(cls);
+  const heading = cls ? document.querySelector(`[data-analysis-item="${cls}"] h2`) : null;
+  document.getElementById('pageTitle').textContent = heading ? heading.textContent : PAGE_TITLES.analysis;
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-open-analysis]').forEach((button) => {
+  button.addEventListener('click', () => showAnalysisItem(button.dataset.openAnalysis));
 });
 
 document.getElementById('backupSnooze').addEventListener('click', () => {
@@ -3479,8 +3393,6 @@ function calculateStreak() {
   return streak;
 }
 
-function openInstallInfo() { installModal.hidden = false; }
-function closeInstallInfo() { installModal.hidden = true; }
 
 undoButton.addEventListener('click', undo);
 goalInput.addEventListener('change', (event) => {
@@ -3572,9 +3484,6 @@ window.addEventListener('hashchange', openHashDestination);
 $('#saveInitialSettings').addEventListener('click', saveInitialSettings);
 setupModal.addEventListener('keydown', (event) => { if (event.key === 'Enter') saveInitialSettings(); });
 saveRewardButton.addEventListener('click', saveReward);
-$('#closeInstall').addEventListener('click', closeInstallInfo);
-$('#doneInstall').addEventListener('click', closeInstallInfo);
-installModal.addEventListener('click', (event) => { if (event.target === installModal) closeInstallInfo(); });
 $('#closeDayDetail').addEventListener('click', closeDayDetail);
 $('#doneDayDetail').addEventListener('click', closeDayDetail);
 dayDetailModal.addEventListener('click', (event) => { if (event.target === dayDetailModal) closeDayDetail(); });
@@ -3695,10 +3604,6 @@ const packPriceInput = $('#packPrice');
 const packSizeInput = $('#packSize');
 const baselineInput = $('#baselineCigarettes');
 const settingsStatus = $('#settingsStatus');
-const previewUnit = $('#previewUnit');
-const previewBaseline = $('#previewBaseline');
-const previewGoal = $('#previewGoal');
-const previewGoalLabel = $('#previewGoalLabel');
 const planStartInput = $('#planStart');
 const planTargetInput = $('#planTarget');
 const planWeeksInput = $('#planWeeks');
@@ -3710,18 +3615,7 @@ const purchaseList = $('#purchaseList');
 const purchaseStatus = $('#purchaseStatus');
 const backupStatus = $('#backupStatus');
 const storageStatus = $('#storageStatus');
-function renderSettingsPreview() {
-  const price = clampPositive(packPriceInput.value, 0);
-  const size = Math.max(1, clampPositive(packSizeInput.value, 20, 100));
-  const baseline = Math.max(1, clampPositive(baselineInput.value, 20, 100));
-  const goal = state.days[dateKey()]?.goal || state.settings.goal || DEFAULT_GOAL;
-  previewGoalLabel.textContent = `目標${goal}本なら`;
-  if (!price) { previewUnit.textContent = '価格未設定'; previewBaseline.textContent = '価格未設定'; previewGoal.textContent = '価格未設定'; return; }
-  const unit = price / size;
-  previewUnit.textContent = formatYen(unit);
-  previewBaseline.textContent = formatYen(unit * baseline);
-  previewGoal.textContent = `${formatYen(Math.max(0, baseline - goal) * unit)}節約`;
-}
+function renderSettingsPreview() {}
 function renderPurchaseLog() {
   const records = normalizePurchaseHistory(state.settings.purchaseHistory).sort((a, b) => b.date.localeCompare(a.date) || String(b.timestamp).localeCompare(String(a.timestamp)));
   state.settings.purchaseHistory = records;
