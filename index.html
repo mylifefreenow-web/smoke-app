@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.7.2: calm layout, tappable hero, place/trigger chips */
+/* v3.7.3: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.7.2: MY LIFE style header + footer, update button */
+/* v3.7.3: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.7.2: backup reminder, weekly review, resisted highlight */
+/* v3.7.3: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.7.2: card tile top screen */
+/* v3.7.3: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.7.2: one place for each thing */
+/* v3.7.3: one place for each thing */
 .undo-under-tiles { width: 100%; margin-top: 10px; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.7.2: dedicated pages */
+/* v3.7.3: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.7.2: hidden must win over card display, footer is home + settings only */
+/* v3.7.3: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.7.2: MY LIFE style categories and lists */
+/* v3.7.3: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -853,7 +853,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.7.2</span>
+        <span class="app-version">v3.7.3</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -1291,7 +1291,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 <div id="singleSettingsView" class="single-page-panel"><main class="app-shell subpage-shell">
     <header class="subpage-header">
       <a class="back-link" href="#" data-single-view="home">← 戻る</a>
-      <p class="eyebrow">SMOKE TICKET</p><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-scroll-to="settingsTobacco"><span class="list-icon" aria-hidden="true">🚬</span><span>たばこの情報<span class="list-sub">価格・本数・基準</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPurchase"><span class="list-icon" aria-hidden="true">🛒</span><span>買った日・金額<span class="list-sub">購入履歴の追加</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsTime"><span class="list-icon" aria-hidden="true">🌅</span><span>起床・就寝時間<span class="list-sub">目安の計算に使う</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPlan"><span class="list-icon" aria-hidden="true">🎯</span><span>段階的な目標<span class="list-sub">週単位で減らす</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsBackup"><span class="list-icon" aria-hidden="true">💾</span><span>データ管理<span class="list-sub">バックアップ・復元・CSV</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
+      <p class="eyebrow">SMOKE TICKET</p><nav class="list-menu" aria-label="ページ内メニュー"><button type="button" data-scroll-to="settingsTobacco"><span class="list-icon" aria-hidden="true">🚬</span><span>たばこの情報<span class="list-sub">価格・本数・基準</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPurchase"><span class="list-icon" aria-hidden="true">🛒</span><span>買った日・金額<span class="list-sub">購入履歴の追加</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsTime"><span class="list-icon" aria-hidden="true">🌅</span><span>起床・就寝時間<span class="list-sub">目安の計算に使う</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsPlan"><span class="list-icon" aria-hidden="true">🎯</span><span>段階的な目標<span class="list-sub">週単位で減らす</span></span><span class="list-chev" aria-hidden="true">›</span></button><button type="button" data-scroll-to="settingsBackup"><span class="list-icon" aria-hidden="true">💾</span><span>データ管理<span class="list-sub">バックアップ・復元</span></span><span class="list-chev" aria-hidden="true">›</span></button></nav>
       <div class="toggle-list">
         <label class="toggle-row"><span>🎯 段階目標を使う<span class="list-sub">週単位で少しずつ減らす</span></span><span class="switch"><input type="checkbox" id="togglePlan"><i></i></span></label>
         <label class="toggle-row"><span>💾 バックアップの声かけ<span class="list-sub">月1回、ホームの上に出す</span></span><span class="switch"><input type="checkbox" id="toggleBackupReminder" checked><i></i></span></label>
@@ -1367,7 +1367,6 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
       <div class="settings-actions">
         <button class="secondary-button" id="exportJson">JSONバックアップ（保存先を選ぶ）</button>
         <label class="secondary-button file-button">バックアップを復元<input id="importBackup" type="file" accept="application/json,.json"></label>
-        <button class="secondary-button" id="exportCsv">CSVで履歴を保存</button>
       </div>
       <p class="settings-status" id="backupStatus" role="status"></p>
     </section>
@@ -1419,7 +1418,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.7.2';
+const APP_VERSION = 'v3.7.3';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -3744,22 +3743,6 @@ async function exportJson() {
     }
   }
 }
-async function exportCsv() {
-  const rows = [['日付', '時刻', '場所', 'きっかけ']];
-  allRecords().sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach((item) => {
-    const date = new Date(item.timestamp);
-    const { place, trigger } = migratePlaceTrigger(item);
-    rows.push([item.dayKey, date.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }), place, trigger]);
-  });
-  const csv = '\ufeff' + rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-  const filename = `smoke-ticket-history-${dateKey()}.csv`;
-  try {
-    await saveFileChoosingPlace(filename, csv, 'text/csv');
-    backupStatus.textContent = `CSVを保存しました（${filename}）。`;
-  } catch (error) {
-    backupStatus.textContent = error?.name === 'AbortError' ? '保存をキャンセルしました。' : '保存を完了できませんでした。';
-  }
-}
 async function importBackup(event) {
   const input = event.target;
   const file = input.files?.[0];
@@ -3807,7 +3790,6 @@ purchaseList.addEventListener('click', (event) => { const button = event.target.
 [packPriceInput, packSizeInput, baselineInput].forEach((input) => input.addEventListener('input', renderSettingsPreview));
 $('#savePlan').addEventListener('click', savePlan);
 $('#exportJson').addEventListener('click', exportJson);
-$('#exportCsv').addEventListener('click', exportCsv);
 $('#importBackup').addEventListener('change', importBackup);
 document.addEventListener('click', (event) => {
   const link = event.target.closest('[data-single-view="settings"]');
