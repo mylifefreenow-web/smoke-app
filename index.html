@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.10.0: calm layout, tappable hero, place/trigger chips */
+/* v3.10.1: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.10.0: MY LIFE style header + footer, update button */
+/* v3.10.1: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.10.0: backup reminder, weekly review, resisted highlight */
+/* v3.10.1: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.10.0: card tile top screen */
+/* v3.10.1: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.10.0: one place for each thing */
+/* v3.10.1: one place for each thing */
 .undo-under-tiles { width: auto; margin-top: 10px; padding: 8px 18px; font-size: 13px; justify-self: start; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.10.0: dedicated pages */
+/* v3.10.1: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.10.0: hidden must win over card display, footer is home + settings only */
+/* v3.10.1: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.10.0: MY LIFE style categories and lists */
+/* v3.10.1: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -878,7 +878,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.10.0</span>
+        <span class="app-version">v3.10.1</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -1451,7 +1451,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.10.0';
+const APP_VERSION = 'v3.10.1';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -3571,8 +3571,10 @@ function breathingPhase(inhale) {
   label.textContent = inhale ? '吸って' : '吐いて';
   if (!inhale) {
     breathingCycles += 1;
-    document.getElementById('breathingCount').textContent = breathingCycles >= 6
-      ? '6回できたね。波、少し引いたかな。'
+    document.getElementById('breathingCount').textContent =
+      breathingCycles >= 18 ? '3セット達成だね。山場を越えたよ、本当にえらい。'
+      : breathingCycles >= 12 ? '2セット目まで来たね。波、だいぶ引いてきたはずだよ。'
+      : breathingCycles >= 6 ? '1セットできたね。あと少し、一緒に待とう。'
       : `${breathingCycles}回目`;
   }
   breathingTimer = setTimeout(() => breathingPhase(!inhale), 5000);
