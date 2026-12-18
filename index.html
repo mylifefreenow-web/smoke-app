@@ -880,6 +880,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .shift-editor label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
 .shift-editor input { border: 1px solid var(--line); border-radius: 9px; padding: 8px; font: inherit; background: var(--paper-2); }
 .shift-editor button { justify-self: start; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 800; cursor: pointer; }
+.refresh-btn{min-height:42px;border-radius:999px;padding:0 18px;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
@@ -889,9 +890,9 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.12.5</span>
+        <span class="app-version">v3.12.6</span>
         <div class="apphead-btns">
-          <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
+          <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）">更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
         </div>
       </div>
@@ -1472,7 +1473,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.12.5';
+const APP_VERSION = 'v3.12.6';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -4155,7 +4156,7 @@ function showUpdatePopup(title, msg, waiting) {
   if (versionOnly) setTimeout(() => { wrap.innerHTML = ''; }, 2000);
 }
 function reloadFresh(btn) {
-  if (btn) { btn.disabled = true; btn.textContent = '⟳ 更新中…'; }
+  if (btn) { btn.disabled = true; btn.textContent = '更新中…'; }
   saveState();
   try { sessionStorage.setItem(UPDATE_PENDING_KEY, JSON.stringify({ from: APP_VERSION, at: Date.now() })); } catch {}
   try { localStorage.setItem(UPDATE_PENDING_KEY, JSON.stringify({ from: APP_VERSION, at: Date.now() })); } catch {}
