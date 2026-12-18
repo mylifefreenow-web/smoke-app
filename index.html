@@ -692,7 +692,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .game-resource { font-size: 17px; }
 .othello-result-actions .primary-button, .othello-result-actions .secondary-button { min-height: 50px; font-size: 15px; }
 
-/* v3.11.0: calm layout, tappable hero, place/trigger chips */
+/* v3.11.1: calm layout, tappable hero, place/trigger chips */
 .app-shell { display: flex; flex-direction: column; }
 .app-shell > .topbar { order: 0; }
 .app-shell > .date-strip { order: 1; }
@@ -724,7 +724,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .record-time-row[hidden] { display: none; }
 .record-time-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper-2); color: var(--ink); }
 
-/* v3.11.0: MY LIFE style header + footer, update button */
+/* v3.11.1: MY LIFE style header + footer, update button */
 .topbar.apphead { align-items: flex-start; padding: 14px 0 10px; }
 .apphead-title { display: flex; align-items: center; gap: 10px; min-width: 0; padding-top: 16px; }
 .manual-link { border: 0; border-radius: 12px; padding: 8px 10px; color: var(--deep); background: rgba(255,255,255,.75); box-shadow: 0 3px 0 var(--line); font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -749,7 +749,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 
-/* v3.11.0: backup reminder, weekly review, resisted highlight */
+/* v3.11.1: backup reminder, weekly review, resisted highlight */
 .backup-banner { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ead0a4; border-radius: 16px; background: #fff8ea; color: var(--deep); }
 .backup-banner[hidden] { display: none; }
 .backup-banner p { flex: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.55; }
@@ -766,7 +766,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .weekly-note { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.6; }
 #cravingSummary { padding: 6px 10px; border-radius: 999px; background: #e6f0e4; color: var(--deep); font-size: 12px; font-weight: 900; }
 
-/* v3.11.0: card tile top screen */
+/* v3.11.1: card tile top screen */
 .home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .app-shell > .home-tiles { order: 3; }
 .app-shell > .quick-ticket-action { order: 4; }
@@ -803,12 +803,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .group-heading { margin: 22px 2px 0; color: var(--deep); font-size: 17px; font-weight: 900; }
 .group-heading small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 
-/* v3.11.0: one place for each thing */
+/* v3.11.1: one place for each thing */
 .undo-under-tiles { width: auto; margin-top: 10px; padding: 8px 18px; font-size: 13px; justify-self: start; }
 .app-shell > .undo-under-tiles { order: 4; }
 .weekly-card, .abstinence-card { margin-top: 12px; }
 
-/* v3.11.0: dedicated pages */
+/* v3.11.1: dedicated pages */
 .page-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .page-bar[hidden] { display: none; }
 .app-shell > .page-bar { order: 3; }
@@ -816,11 +816,11 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .page-back:active { transform: translateY(3px); box-shadow: none; }
 .page-bar b { font-size: 19px; color: var(--deep); }
 
-/* v3.11.0: hidden must win over card display, footer is home + settings only */
+/* v3.11.1: hidden must win over card display, footer is home + settings only */
 [hidden] { display: none !important; }
 .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 
-/* v3.11.0: MY LIFE style categories and lists */
+/* v3.11.1: MY LIFE style categories and lists */
 .tile-category { grid-column: 1 / -1; margin: 8px 2px 0; color: var(--ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .06em; }
 .tile-category:first-child { margin-top: 0; }
 .list-menu { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -874,6 +874,12 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
 .breathing-circle.trough { border-color: #2b7fa8; box-shadow: 0 0 0 6px rgba(43,127,168,.30); }
 .breathing-label { margin: 4px 0 0; font-size: 22px; font-weight: 900; color: var(--deep); }
 .breathing-count { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+
+.shift-editor { margin-top: 10px; display: grid; gap: 8px; }
+.shift-editor summary { font-weight: 800; color: var(--deep); cursor: pointer; }
+.shift-editor label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.shift-editor input { border: 1px solid var(--line); border-radius: 9px; padding: 8px; font: inherit; background: var(--paper-2); }
+.shift-editor button { justify-self: start; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 800; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -883,7 +889,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.11.0</span>
+        <span class="app-version">v3.11.1</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -980,6 +986,13 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
             <option value="15:00">15:00まで</option>
           </select>
         </div>
+        <details class="shift-editor"><summary>シフトを編集</summary>
+          <label>月・木 終わり <input type="time" id="shiftMonThuEnd" value="12:30"></label>
+          <label>火・水・金 終わり <input type="time" id="shiftOtherEnd" value="15:00"></label>
+          <label>休憩の時刻 <input type="text" id="shiftBreaks" value="11:00, 14:00" placeholder="例：10:45, 11:45, 14:00"></label>
+          <label>昼休憩 <input type="time" id="shiftLunchStart" value="12:00">〜<input type="time" id="shiftLunchEnd" value="13:00"></label>
+          <button type="button" id="saveShift">シフトを保存</button>
+        </details>
         <p class="workday-override-help" id="todayWorkHelp">月・木は通常12:30まで。午後も仕事の日は14:00／15:00までから選べます。火・水・金は通常15:00までで、早退は14:00までです。</p>
       </div>
       <div id="scheduleBody" hidden>
@@ -1459,7 +1472,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.11.0';
+const APP_VERSION = 'v3.11.1';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -1714,6 +1727,23 @@ function normalizeWorkOverrides(value) {
   });
   return result;
 }
+function shiftSettings() {
+  const shift = state?.settings?.shift || {};
+  const parse = (value, fallback) => {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(String(value || ''));
+    return match ? Number(match[1]) * 60 + Number(match[2]) : fallback;
+  };
+  const breaks = Array.isArray(shift.breaks) && shift.breaks.length
+    ? shift.breaks.map((b) => parse(b, null)).filter((b) => b !== null)
+    : [11 * 60, 14 * 60];
+  return {
+    monThuEnd: parse(shift.monThuEnd, 12 * 60 + 30),
+    otherEnd: parse(shift.otherEnd, 15 * 60),
+    lunchStart: parse(shift.lunchStart, 12 * 60),
+    lunchEnd: parse(shift.lunchEnd, 13 * 60),
+    breaks: breaks.length ? breaks : [11 * 60, 14 * 60]
+  };
+}
 function getWorkWindowForDate(date = new Date()) {
   const day = date.getDay();
   if (day === 0 || day === 6 || isJapaneseHoliday(date)) return null;
@@ -1724,8 +1754,9 @@ function getWorkWindowForDate(date = new Date()) {
     const [hour, minute] = String(override.end || '15:00').split(':').map(Number);
     return { start: 10 * 60, end: hour * 60 + minute };
   }
-  if (day === 1 || day === 4) return { start: 10 * 60, end: 12 * 60 + 30 };
-  return { start: 10 * 60, end: 15 * 60 };
+  const shift = shiftSettings();
+  if (day === 1 || day === 4) return { start: 10 * 60, end: shift.monThuEnd };
+  return { start: 10 * 60, end: shift.otherEnd };
 }
 function formatScheduleMinutes(minutes, step = 30) {
   const normalized = Math.max(0, Math.min(24 * 60, Math.round(minutes / step) * step));
@@ -1764,7 +1795,7 @@ function generateSchedule(count, date = new Date()) {
   }
   const work = getWorkWindowForDate(date);
   if (work) {
-    const breaks = work.end > 13 * 60 ? [11 * 60, 14 * 60] : [11 * 60];
+    const breaks = shiftSettings().breaks.filter((b) => b > work.start && b < work.end);
     for (let i = 0; i < minutesList.length; i += 1) {
       const minutes = minutesList[i];
       if (minutes > work.start && minutes < work.end && minutes !== 12 * 60 + 30) {
@@ -1876,7 +1907,7 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
-      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: Math.max(1, clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100)), baselineCigarettes: Math.max(1, clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100)), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), purchaseHistory: normalizePurchaseHistory(saved.settings?.purchaseHistory), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt), lastBackupAt: typeof saved.settings?.lastBackupAt === 'string' ? saved.settings.lastBackupAt : null, backupSnoozeUntil: typeof saved.settings?.backupSnoozeUntil === 'string' ? saved.settings.backupSnoozeUntil : null, backupReminder: saved.settings?.backupReminder !== false, lastPlace: typeof saved.settings?.lastPlace === 'string' ? saved.settings.lastPlace : '', lastTrigger: typeof saved.settings?.lastTrigger === 'string' ? saved.settings.lastTrigger : '', fontScale: [1,1.1,1.2,1.3,1.4].includes(saved.settings?.fontScale) ? saved.settings.fontScale : 1.2 },
+      settings: { goal: clampGoal(saved.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(saved.settings?.contexts), packPrice: clampPositive(saved.settings?.packPrice, DEFAULT_PACK_PRICE), packSize: Math.max(1, clampPositive(saved.settings?.packSize, DEFAULT_PACK_SIZE, 100)), baselineCigarettes: Math.max(1, clampPositive(saved.settings?.baselineCigarettes, DEFAULT_BASELINE_CIGARETTES, 100)), plan: normalizePlan(saved.settings?.plan), reward: normalizeReward(saved.settings?.reward), purchaseHistory: normalizePurchaseHistory(saved.settings?.purchaseHistory), wakeHour: normalizeHour(saved.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(saved.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(saved.settings?.workOverrides), schedule: normalizeSchedule(saved.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(saved.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(saved.settings?.actualPackCheckedAt), lastBackupAt: typeof saved.settings?.lastBackupAt === 'string' ? saved.settings.lastBackupAt : null, backupSnoozeUntil: typeof saved.settings?.backupSnoozeUntil === 'string' ? saved.settings.backupSnoozeUntil : null, backupReminder: saved.settings?.backupReminder !== false, lastPlace: typeof saved.settings?.lastPlace === 'string' ? saved.settings.lastPlace : '', lastTrigger: typeof saved.settings?.lastTrigger === 'string' ? saved.settings.lastTrigger : '', fontScale: [1,1.1,1.2,1.3,1.4].includes(saved.settings?.fontScale) ? saved.settings.fontScale : 1.2, shift: saved.settings?.shift && typeof saved.settings.shift === 'object' ? saved.settings.shift : null },
       days: normalizeDays(saved.days),
       gameStats: normalizeGameStats(saved.gameStats),
       lastOpenedDate: saved.lastOpenedDate || dateKey()
@@ -2292,11 +2323,19 @@ function renderTodayWorkOverride() {
   const defaultWindow = getWorkWindowForDate(new Date());
   const currentEnd = override.mode === 'off' ? '定休' : override.mode === 'morning' ? '12:30' : override.mode === 'afternoon' ? (override.end || '15:00') : defaultWindow ? formatScheduleMinutes(defaultWindow.end) : '定休';
   todayWorkCurrent.textContent = currentEnd === '定休' ? '今日の勤務：公休' : `今日の勤務：10:00〜${currentEnd}`;
+  const shift = shiftSettings();
+  const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const workWindow = getWorkWindowForDate();
+  const breakText = workWindow ? shift.breaks.filter((b) => b > workWindow.start && b < workWindow.end).map(fmt).join('・') : '';
   document.getElementById('todayShiftSummary').textContent = currentEnd === '定休'
     ? '土日祝は作業所Bは公休です。'
-    : currentEnd === '12:30'
-      ? '休憩 11:00 ／ 昼食 12:00〜12:30、食べて帰る'
-      : '休憩 11:00・14:00 ／ 昼休憩 12:00〜13:00';
+    : `休憩 ${breakText || 'なし'} ／ 昼休憩 ${fmt(shift.lunchStart)}〜${fmt(shift.lunchEnd)}`;
+  const shiftState = state.settings.shift || {};
+  document.getElementById('shiftMonThuEnd').value = shiftState.monThuEnd || '12:30';
+  document.getElementById('shiftOtherEnd').value = shiftState.otherEnd || '15:00';
+  document.getElementById('shiftBreaks').value = (shiftState.breaks || ['11:00', '14:00']).join(', ');
+  document.getElementById('shiftLunchStart').value = shiftState.lunchStart || '12:00';
+  document.getElementById('shiftLunchEnd').value = shiftState.lunchEnd || '13:00';
   todayWorkHelp.textContent = override.mode === 'default' ? '変更がある日だけ選ぶと、今日の目安に反映されます。' : override.mode === 'morning' ? '今日は午前のみとして、午後の作業所B休憩を目安から外しています。' : override.mode === 'afternoon' ? `今日は${override.end || '15:00'}まで仕事として目安を組み立てています。` : '今日は作業所B休みとして目安を組み立てています。';
 }
 function saveTodayWorkOverride() {
@@ -3812,6 +3851,23 @@ scheduleToggle.addEventListener('click', () => {
   scheduleToggle.setAttribute('aria-expanded', String(opening));
   scheduleToggle.textContent = opening ? '閉じる' : '開く';
 });
+
+document.getElementById('saveShift').addEventListener('click', () => {
+  const breaks = document.getElementById('shiftBreaks').value.split(/[,、\s]+/).map((v) => v.trim()).filter((v) => /^\d{1,2}:\d{2}$/.test(v));
+  state.settings.shift = {
+    monThuEnd: document.getElementById('shiftMonThuEnd').value || '12:30',
+    otherEnd: document.getElementById('shiftOtherEnd').value || '15:00',
+    breaks: breaks.length ? breaks : ['11:00', '14:00'],
+    lunchStart: document.getElementById('shiftLunchStart').value || '12:00',
+    lunchEnd: document.getElementById('shiftLunchEnd').value || '13:00'
+  };
+  saveState();
+  state.settings.schedule.items = generateSchedule(state.settings.schedule.count || state.settings.goal || DEFAULT_GOAL, new Date());
+  saveState();
+  render();
+  showToast('シフトを保存しました');
+});
+
 todayWorkMode.addEventListener('change', () => {
   todayWorkEnd.hidden = todayWorkMode.value !== 'afternoon';
   saveTodayWorkOverride();
@@ -4032,7 +4088,7 @@ async function importBackup(event) {
     localStorage.removeItem(STORAGE_KEY + '-import-check');
     const parsed = JSON.parse(savedText);
     state = {
-      settings: { goal: clampGoal(parsed.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(parsed.settings?.contexts), packPrice: clampPositive(parsed.settings?.packPrice, 0), packSize: Math.max(1, clampPositive(parsed.settings?.packSize, 20, 100)), baselineCigarettes: Math.max(1, clampPositive(parsed.settings?.baselineCigarettes, 20, 100)), plan: normalizePlan(parsed.settings?.plan), reward: normalizeReward(parsed.settings?.reward), purchaseHistory: normalizePurchaseHistory(parsed.settings?.purchaseHistory), wakeHour: normalizeHour(parsed.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(parsed.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(parsed.settings?.workOverrides), schedule: normalizeSchedule(parsed.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(parsed.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(parsed.settings?.actualPackCheckedAt), lastBackupAt: typeof parsed.settings?.lastBackupAt === 'string' ? parsed.settings.lastBackupAt : null, backupSnoozeUntil: typeof parsed.settings?.backupSnoozeUntil === 'string' ? parsed.settings.backupSnoozeUntil : null, backupReminder: parsed.settings?.backupReminder !== false, lastPlace: typeof parsed.settings?.lastPlace === 'string' ? parsed.settings.lastPlace : '', lastTrigger: typeof parsed.settings?.lastTrigger === 'string' ? parsed.settings.lastTrigger : '', fontScale: [1,1.1,1.2,1.3,1.4].includes(parsed.settings?.fontScale) ? parsed.settings.fontScale : 1.2 },
+      settings: { goal: clampGoal(parsed.settings?.goal), baseline: BASELINE, contexts: normalizeContexts(parsed.settings?.contexts), packPrice: clampPositive(parsed.settings?.packPrice, 0), packSize: Math.max(1, clampPositive(parsed.settings?.packSize, 20, 100)), baselineCigarettes: Math.max(1, clampPositive(parsed.settings?.baselineCigarettes, 20, 100)), plan: normalizePlan(parsed.settings?.plan), reward: normalizeReward(parsed.settings?.reward), purchaseHistory: normalizePurchaseHistory(parsed.settings?.purchaseHistory), wakeHour: normalizeHour(parsed.settings?.wakeHour, null, 6, 10), sleepHour: normalizeHour(parsed.settings?.sleepHour, null, 20, 24), workOverrides: normalizeWorkOverrides(parsed.settings?.workOverrides), schedule: normalizeSchedule(parsed.settings?.schedule), actualPackRemaining: normalizeActualPackRemaining(parsed.settings?.actualPackRemaining), actualPackCheckedAt: normalizeActualPackCheckedAt(parsed.settings?.actualPackCheckedAt), lastBackupAt: typeof parsed.settings?.lastBackupAt === 'string' ? parsed.settings.lastBackupAt : null, backupSnoozeUntil: typeof parsed.settings?.backupSnoozeUntil === 'string' ? parsed.settings.backupSnoozeUntil : null, backupReminder: parsed.settings?.backupReminder !== false, lastPlace: typeof parsed.settings?.lastPlace === 'string' ? parsed.settings.lastPlace : '', lastTrigger: typeof parsed.settings?.lastTrigger === 'string' ? parsed.settings.lastTrigger : '', fontScale: [1,1.1,1.2,1.3,1.4].includes(parsed.settings?.fontScale) ? parsed.settings.fontScale : 1.2, shift: parsed.settings?.shift && typeof parsed.settings.shift === 'object' ? parsed.settings.shift : null },
       days,
       gameStats: candidate.gameStats,
       lastOpenedDate: candidate.lastOpenedDate
