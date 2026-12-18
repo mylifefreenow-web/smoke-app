@@ -889,7 +889,7 @@ h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: .04em; }
         <h1>smoke-app</h1>
       </div>
       <div class="apphead-right">
-        <span class="app-version">v3.12.3</span>
+        <span class="app-version">v3.12.4</span>
         <div class="apphead-btns">
           <button type="button" class="head-btn refresh-btn" id="refreshButton" aria-label="最新版に更新" title="最新版に更新（記録は消えません）"><span class="refresh-ico" aria-hidden="true">⟳</span>更新</button>
           <a class="head-btn gear-btn" href="#settings" data-single-view="settings" aria-label="設定" title="設定">⚙️</a>
@@ -1472,7 +1472,7 @@ const DEFAULT_SCHEDULE = [
 ].map(([time, category]) => ({ time, category }));
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
-const APP_VERSION = 'v3.12.3';
+const APP_VERSION = 'v3.12.4';
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
 const PLACES = ['自宅', '作業所B', '外出先', 'その他'];
@@ -4048,7 +4048,7 @@ async function saveFileChoosingPlace(filename, content, type) {
 async function exportJson() {
   saveState();
   const filename = `smoke-ticket-backup-${dateKey()}.json`;
-  const content = JSON.stringify(state, null, 2);
+  const content = JSON.stringify({ ...state, app: 'smoke-ticket', backupFormat: 1, exportedAt: new Date().toISOString() }, null, 2);
   try {
     const how = await saveFileChoosingPlace(filename, content, 'application/json');
     state.settings.lastBackupAt = new Date().toISOString();
@@ -4073,9 +4073,25 @@ async function importBackup(event) {
   if (!file) return;
   try {
     const imported = JSON.parse(await file.text());
-    if (!imported || typeof imported !== 'object' || Array.isArray(imported)
-      || !imported.settings || typeof imported.settings !== 'object' || Array.isArray(imported.settings)) {
+    if (!imported || typeof imported !== 'object' || Array.isArray(imported)) {
       throw new Error('invalid backup');
+    }
+    // 別アプリ（MY LIFE / 買い物メモ等）のバックアップは受け付けない。
+    // 新しいSMOKEバックアップには app:'smoke-ticket' が入る。マーカーの無い
+    // 古いSMOKEバックアップは、SMOKE固有の設定キーの組み合わせで見分ける。
+    const marker = imported.app || imported.format;
+    if (marker && marker !== 'smoke-ticket') throw new Error('wrong app backup');
+    if (!imported.settings || typeof imported.settings !== 'object' || Array.isArray(imported.settings)
+      || !imported.days || typeof imported.days !== 'object' || Array.isArray(imported.days)) {
+      throw new Error(marker === 'smoke-ticket' ? 'invalid backup' : 'wrong app backup');
+    }
+    if (marker !== 'smoke-ticket') {
+      const s = imported.settings;
+      const smokeKeys = ['goal', 'contexts', 'packPrice', 'packSize', 'baselineCigarettes', 'purchaseHistory', 'plan']
+        .filter((key) => Object.prototype.hasOwnProperty.call(s, key)).length;
+      if (!Object.prototype.hasOwnProperty.call(s, 'goal') || smokeKeys < 3) {
+        throw new Error('wrong app backup');
+      }
     }
     const days = normalizeDays(imported.days, true);
     if (!days) throw new Error('invalid backup days');
@@ -4102,8 +4118,13 @@ async function importBackup(event) {
     render(); renderSettings();
     showBackupNotice('復元しました', 'バックアップを復元しました。');
   } catch (error) {
-    backupStatus.textContent = 'バックアップを復元できませんでした。今の記録はそのままです。JSONファイルを確認してください。';
-    showBackupNotice('復元できませんでした', '今の記録はそのままです。JSONファイルを確認して、もう一度お試しください。');
+    if (error?.message === 'wrong app backup') {
+      backupStatus.textContent = 'これはSMOKE TICKETのファイルではありません。今の記録はそのままです。';
+      showBackupNotice('復元できませんでした', 'これはSMOKE TICKETのファイルではありません。今の記録はそのままです。SMOKE TICKETのバックアップファイルを選んでください。');
+    } else {
+      backupStatus.textContent = 'バックアップを復元できませんでした。今の記録はそのままです。JSONファイルを確認してください。';
+      showBackupNotice('復元できませんでした', '今の記録はそのままです。JSONファイルを確認して、もう一度お試しください。');
+    }
   }
   input.value = '';
 }
