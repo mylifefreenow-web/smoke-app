@@ -756,8 +756,8 @@ h2 { margin: 4px 0 0; color: var(--ink); font-size: 22px; font-weight: 700; lett
 .bottom-nav .nav-icon { color: inherit; }
 .bottom-nav small { color: inherit; font-size: 16px; }
 .update-popup-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px; background: rgba(24,43,37,.35); backdrop-filter: blur(4px); }
-.update-popup { width: min(100%, 360px); padding: 24px 20px 20px; border-radius: 16px; background: var(--paper-2); color: var(--deep-text); text-align: center; box-shadow: var(--shadow); }
-.update-popup b { display: block; font-size: 19px; }
+.update-popup { width: min(100%, 280px); padding: 10px 16px; border-radius: 16px; background: var(--paper-2); color: var(--deep-text); text-align: center; box-shadow: var(--shadow); }
+.update-popup b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .update-popup p { margin: 9px 0 16px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
 .update-popup button { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--blue); font-size: 16px; font-weight: 700; cursor: pointer; }
 .update-spin { display: block; font-size: 30px; animation: update-spin 1s linear infinite; }
@@ -857,7 +857,7 @@ h2 { margin: 4px 0 0; color: var(--ink); font-size: 22px; font-weight: 700; lett
 
 /* Ver pill, same as MY LIFE */
 .update-popup.version-only { background: var(--paper-2); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif; font-weight: 700; }
-.update-popup.version-only b { font-size: 24px; margin: 0; white-space: pre-line; line-height: 1.5; }
+.update-popup.version-only b { font-size: 16px; font-weight: 600; margin: 0; white-space: pre-line; line-height: 1.4; }
 
 .cheer-banner { margin-bottom: 12px; padding: 12px 16px; border: 0; border-radius: 16px; background: var(--soft-warm-bg); }
 .cheer-banner p { margin: 0; color: var(--brown-text); font-size: 16px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
@@ -1063,7 +1063,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke-app</h1>
-        <span class="app-version">v3.12.12</span>
+        <span class="app-version">v3.12.13</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1664,7 +1664,7 @@ const DEFAULT_SCHEDULE = [
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
 /* v3.12.12: 3アプリ共通スタイル統一（カード角丸16・枠線なし・ヘッダー折り返し防止・シート掴みバー・トースト完了1秒/取り消し3秒・更新表示・監査進み具合バー） */
-const APP_VERSION = 'v3.12.12';
+const APP_VERSION = 'v3.12.13';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4761,7 +4761,7 @@ async function runSmokeAudit(){
   const h1El=document.querySelector(".apphead h1"),h1Cs=h1El?getComputedStyle(h1El):null,headEl=document.querySelector(".apphead");
   sadd("共通 ヘッダー題28px太字・折り返しなし",!!h1Cs&&h1Cs.fontSize==="28px"&&h1Cs.fontWeight==="700"&&h1Cs.whiteSpace==="nowrap"&&!!headEl&&getComputedStyle(headEl).flexWrap==="nowrap","h1 "+(h1Cs?h1Cs.fontSize+"/"+h1Cs.fontWeight+"/"+h1Cs.whiteSpace:"なし")+" header flex-wrap="+(headEl?getComputedStyle(headEl).flexWrap:"なし"));
   const headBtnAll=[...document.querySelectorAll(".apphead .head-btn")];
-  sadd("共通 ヘッダーボタン白ピル・44px・nowrap",headBtnAll.length===3&&headBtnAll.every(el=>{const cs=getComputedStyle(el);return cs.whiteSpace==="nowrap"&&cs.fontSize==="16px"&&cs.height==="44px"&&cs.borderTopLeftRadius==="999px"}),headBtnAll.map(el=>el.textContent.trim()).join("/")+" "+headBtnAll.length+"件");
+  sadd("共通 ヘッダーボタン白ピル・44px・nowrap",headBtnAll.length===3&&headBtnAll.every(el=>{const cs=getComputedStyle(el);return cs.whiteSpace==="nowrap"&&cs.fontSize==="16px"&&parseFloat(cs.height)>=44&&parseFloat(cs.borderTopLeftRadius)>=22}),headBtnAll.map(el=>{const cs=getComputedStyle(el);return el.textContent.trim()+" 高さ"+cs.height+" 角丸"+cs.borderTopLeftRadius+" 文字"+cs.fontSize}).join(" / ")+" "+headBtnAll.length+"件（角丸は実機で高さの半分に丸められるため22px以上をピルと判定）");
   sadd("共通 主ボタン薄グレー＋青文字・シート掴みバー",styleText.includes("background: var(--fill); color: var(--blue)")&&styleText.includes(".install-sheet::before")&&styleText.includes("border-radius: 20px 20px 0 0"),"primary fill/blue・sheet角丸20+掴みバー");
   sadd("共通 更新表示文言",occ("アップデート中です")>=2&&occ("更新完了")>=3,"開始/完了の文言が実コードにある");
   sadd("共通 トースト黒ピル・完了1秒/取り消し3秒",styleText.includes("border-radius: 999px; background: var(--deep-2); color: var(--toast-ink)")&&occ("? 3000 : 1000")>=2,"タブバーの上・黒ピル・時間分岐あり");
