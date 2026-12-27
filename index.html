@@ -1074,7 +1074,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.19</span>
+        <span class="app-version">v3.12.20</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1679,7 +1679,8 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
 /* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
-const APP_VERSION = 'v3.12.19';
+/* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
+const APP_VERSION = 'v3.12.20';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4584,8 +4585,8 @@ updateBackFab();
    基準指紋はMY LIFEのAUDIT_CRITERIAをそのまま埋め込み、想定指紋と照合する。
    件数・Lint基準はアプリ固有のためSMOKE側で別に持つ（MY LIFEの お金10等の件数は
    このアプリに無い機能の件数なので流用しない。共通部分 contrast/tap/font/cardGap は同一値）。 */
-const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIcon:3,tapMin:44,fontMin:16,cardGapMin:7.5,cardGapMax:32,lint:Object.freeze({cssColor:143,important:100,inline:41,zIndex:61,fixedAbsolute:58}),counts:Object.freeze({money:10,real:53,mechScreens:89,tutorial:21,realPatterns:257})});
-const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="0a640bae-278";
+const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIcon:3,tapMin:44,fontMin:16,cardGapMin:7.5,cardGapMax:32,lint:Object.freeze({cssColor:124,important:61,inline:37,zIndex:47,fixedAbsolute:49}),counts:Object.freeze({money:10,real:53,mechScreens:111,tutorial:21,realPatterns:264})});
+const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="73c62b80-278"; /* MY LIFE現行指紋へ追随（旧0a640bae-278）。埋め込み基準はMY LIFE現行値（Lint124/61/37/47/49・機械111画面・現実264件）で、緩める変更ではない。件数・Lint基準はアプリ固有のまま */
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
 const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:32}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
