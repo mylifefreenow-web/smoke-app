@@ -840,7 +840,7 @@ h2 { margin: 4px 0 0; color: var(--ink); font-size: 22px; font-weight: 700; lett
 .list-menu button:active { transform: translateY(2px); box-shadow: none; }
 .list-menu .list-icon { font-size: 21px; line-height: 1; }
 .list-menu .list-sub { display: block; margin-top: 1px; color: var(--ink-soft); font-size: 16px; font-weight: 700; }
-.list-menu .list-chev { margin-left: auto; color: var(--ink-soft); font-size: 20px; font-weight: 700; }
+.list-menu .list-chev { margin-left: auto; color: var(--blue); font-size: 28px; font-weight: 700; line-height: 1; flex: none; }
 
 /* toggle switches */
 .toggle-list { display: grid; gap: 8px; margin: 12px 0 4px; }
@@ -967,13 +967,10 @@ body .simple-target.reaction-waiting { background: var(--sage); }
 .apphead-title { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; padding-top: 0; }
 .apphead-title .app-version { margin: 0; padding: 0; background: none; color: var(--ink-soft); font-size: 16px; font-weight: 400; line-height: 1.15; letter-spacing: 0; white-space: nowrap; }
 .apphead-right { margin-left: auto; flex: none; }
-.apphead-btns { display: flex; gap: 0; align-items: center; flex-wrap: nowrap; border-radius: 999px; background: var(--paper-2); }
-.head-btn { flex: none; height: 45px; min-height: 45px; padding: 0 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--blue); font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; word-break: keep-all; }
+.apphead-btns { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; border-radius: 0; background: transparent; }
+.head-btn { flex: none; height: 45px; min-height: 45px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--paper-2); box-shadow: none; color: var(--blue); font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; word-break: keep-all; }
 .head-btn:active { transform: none; opacity: .6; }
-.apphead-btns .head-btn:first-child { border-radius: 999px 0 0 999px; }
-.apphead-btns .head-btn:last-child { border-radius: 0 999px 999px 0; }
-.apphead-btns .head-btn + .head-btn { border-left: 1px solid var(--line); }
-.refresh-btn, .gear-btn, .audit-btn { width: auto; min-width: 44px; padding: 0 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--blue); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.refresh-btn, .gear-btn, .audit-btn { width: auto; min-width: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--paper-2); box-shadow: none; color: var(--blue); font-size: 16px; font-weight: 600; white-space: nowrap; }
 .date-strip { flex-wrap: nowrap; gap: 6px 10px; margin: 0 0 8px; padding: 2px 12px; border-radius: 16px; background: var(--paper-2); color: var(--ink); }
 .date-strip #todayLabel { font-weight: 600; white-space: nowrap; }
 .date-divider { display: none; }
@@ -1007,7 +1004,7 @@ body .simple-target.reaction-waiting { background: var(--sage); }
 .home-tiles[hidden] { display: none; }
 .home-menu-toggle { display: flex; align-items: center; width: 100%; min-height: 44px; margin: 8px 0 0; padding: 0 16px; border: 0; border-radius: 16px; background: var(--paper-2); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; white-space: nowrap; word-break: keep-all; }
 .home-menu-toggle:active { opacity: .65; }
-.home-menu-chev { margin-left: auto; color: var(--ink-soft); font-weight: 400; transform: rotate(90deg); }
+.home-menu-chev { margin-left: auto; color: var(--blue); font-size: 28px; font-weight: 700; line-height: 1; flex: none; transform: rotate(90deg); }
 .home-menu-toggle[aria-expanded="true"] .home-menu-chev { transform: rotate(-90deg); }
 button.undo-under-tiles { width: auto; height: 44px; min-height: 44px; margin: 8px 0 0; padding: 0 16px; border-radius: 999px; font-size: 16px; white-space: nowrap; word-break: keep-all; }
 .home-tiles .tile { flex-direction: row; align-items: center; gap: 8px; min-height: 60px; padding: 7px 12px; border: 0; border-radius: 16px; background: var(--paper-2); color: var(--ink); box-shadow: none; }
@@ -1028,7 +1025,7 @@ button.undo-under-tiles { width: auto; height: 44px; min-height: 44px; margin: 8
 .list-menu button:active { transform: none; opacity: .65; box-shadow: none; }
 .list-menu .list-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--fill); font-size: 20px; line-height: 1; }
 .list-menu .list-sub, .toggle-row .list-sub { color: var(--ink-soft); font-weight: 400; }
-.list-menu .list-chev { color: var(--ink-soft); font-weight: 400; }
+.list-menu .list-chev { color: var(--blue); font-weight: 700; }
 .switch i { background: var(--fill); }
 .switch input:checked + i { background: var(--green); }
 .choice-chip { border: 0; background: var(--fill); color: var(--ink); font-weight: 400; white-space: nowrap; word-break: keep-all; }
@@ -1074,7 +1071,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.20</span>
+        <span class="app-version">v3.12.21</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1680,7 +1677,7 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
 /* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.20';
+const APP_VERSION = 'v3.12.21';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4585,11 +4582,11 @@ updateBackFab();
    基準指紋はMY LIFEのAUDIT_CRITERIAをそのまま埋め込み、想定指紋と照合する。
    件数・Lint基準はアプリ固有のためSMOKE側で別に持つ（MY LIFEの お金10等の件数は
    このアプリに無い機能の件数なので流用しない。共通部分 contrast/tap/font/cardGap は同一値）。 */
-const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIcon:3,tapMin:44,fontMin:16,cardGapMin:7.5,cardGapMax:32,lint:Object.freeze({cssColor:124,important:61,inline:37,zIndex:47,fixedAbsolute:49}),counts:Object.freeze({money:10,real:53,mechScreens:111,tutorial:21,realPatterns:264})});
-const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="73c62b80-278"; /* MY LIFE現行指紋へ追随（旧0a640bae-278）。埋め込み基準はMY LIFE現行値（Lint124/61/37/47/49・機械111画面・現実264件）で、緩める変更ではない。件数・Lint基準はアプリ固有のまま */
+const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIcon:3,tapMin:44,fontMin:16,cardGapMin:7.5,cardGapMax:32,lint:Object.freeze({cssColor:122,important:57,inline:37,zIndex:47,fixedAbsolute:49}),counts:Object.freeze({money:10,real:53,mechScreens:114,tutorial:21,realPatterns:264})});
+const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="acba871e-278"; /* MY LIFE現行指紋へ追随（旧73c62b80-278）。埋め込み基準はMY LIFE現行値（Lint122/57/37/47/49・機械114画面・現実264件）で、緩める変更ではない。件数・Lint基準はアプリ固有のまま */
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
-const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:32}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
+const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:33}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
 const AUDIT_EXCEPTIONS=[
  "オセロ盤のマス: 8x8盤のため44px未満になり得る（盤全体がタップ面。WARNとして数える）",
  "トグルのスイッチ入力: 行全体（44px以上）がタップ面のため入力自体は対象外",
@@ -4930,11 +4927,12 @@ async function runSmokeAudit(){
   sadd("共通 ヘッダー題28px太字・折り返しなし",!!h1Cs&&h1Cs.fontSize==="28px"&&h1Cs.fontWeight==="700"&&h1Cs.whiteSpace==="nowrap"&&!!headEl&&getComputedStyle(headEl).flexWrap==="nowrap","h1 "+(h1Cs?h1Cs.fontSize+"/"+h1Cs.fontWeight+"/"+h1Cs.whiteSpace:"なし")+" header flex-wrap="+(headEl?getComputedStyle(headEl).flexWrap:"なし"));
   const headBtnAll=[...document.querySelectorAll(".apphead .head-btn")];
   const headCapsule=document.querySelector(".apphead .apphead-btns");
-  sadd("共通 ヘッダーボタン白ピル・44px・nowrap",headBtnAll.length===3&&headBtnAll.every(el=>{const cs=getComputedStyle(el);return cs.whiteSpace==="nowrap"&&cs.fontSize==="16px"&&parseFloat(cs.height)>=44})&&!!headCapsule&&parseFloat(getComputedStyle(headCapsule).borderTopLeftRadius)>=22,headBtnAll.map(el=>{const cs=getComputedStyle(el);return el.textContent.trim()+" 高さ"+cs.height+" 文字"+cs.fontSize}).join(" / ")+" "+headBtnAll.length+"件・カプセル角丸"+(headCapsule?getComputedStyle(headCapsule).borderTopLeftRadius:"なし"));
-  sadd("ヘッダーカプセル・アクセント",!!headCapsule&&styleText.includes(".apphead-btns .head-btn + .head-btn { border-left: 1px solid var(--line); }")&&!!document.querySelector(".apphead .title-accent"),"白カプセルに区切り線、題の-appは青アクセント");
+  sadd("共通 ヘッダーボタン分離白ピル・44px・nowrap",headBtnAll.length===3&&headBtnAll.every(el=>{const cs=getComputedStyle(el);return cs.whiteSpace==="nowrap"&&cs.fontSize==="16px"&&parseFloat(cs.height)>=44&&parseFloat(cs.borderTopLeftRadius)>=22&&cs.backgroundColor!=="transparent"&&cs.backgroundColor!=="rgba(0, 0, 0, 0)"})&&!!headCapsule&&getComputedStyle(headCapsule).columnGap==="8px",headBtnAll.map(el=>{const cs=getComputedStyle(el);return el.textContent.trim()+" 高さ"+cs.height+" 文字"+cs.fontSize+" 角丸"+cs.borderTopLeftRadius}).join(" / ")+" "+headBtnAll.length+"件・分離gap"+(headCapsule?getComputedStyle(headCapsule).columnGap:"なし"));
+  sadd("ヘッダーボタン分離カプセル・アクセント",!!headCapsule&&styleText.includes(".apphead-btns { display: flex; gap: 8px;")&&styleText.includes(".head-btn { flex: none; height: 45px; min-height: 45px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--paper-2);")&&!styleText.includes(".apphead-btns .head-btn + .head-btn { border-left")&&!!document.querySelector(".apphead .title-accent"),"ボタンごとに白ピル分離、題の-appは青アクセント");
   const tileB=document.querySelector(".tile b"),tileSmall=document.querySelector(".tile small");
   sadd("ホーム1画面コンパクト",!document.querySelector(".tile-category")&&styleText.includes(".home-tiles .tile { flex-direction: row; align-items: center; gap: 8px; min-height: 60px; padding: 7px 12px")&&styleText.includes(".cheer-banner p { overflow: hidden;")&&styleText.includes("white-space: nowrap; text-overflow: ellipsis; }")&&!!tileB&&getComputedStyle(tileB).fontSize==="16px"&&!!tileSmall&&getComputedStyle(tileSmall).fontSize==="16px","カテゴリ見出しなし・タイル60px・応援1行・下部文字は16pxのまま行間1.25で圧縮");
   sadd("ホーム メニューは展開式・初期は閉じる",(()=>{const hp=source.slice(0,source.indexOf("<script"));return hp.includes('id="homeMenuToggle" aria-expanded="false" aria-controls="homeTiles"')&&hp.includes('id="homeTiles" aria-label="トップメニュー" hidden')})()&&styleText.includes(".home-tiles[hidden] { display: none; }")&&styleText.includes(".home-menu-toggle { display: flex; align-items: center; width: 100%; min-height: 44px;")&&source.includes("HOME_MENU_STORAGE"),"1本取消の下はメニュー行だけ、タイルは初期非表示・開閉を端末内に覚える");
+  sadd("共通 シェブロン統一28px青太字",styleText.includes(".list-menu .list-chev { margin-left: auto; color: var(--blue); font-size: 28px; font-weight: 700; line-height: 1; flex: none; }")&&styleText.includes(".home-menu-chev { margin-left: auto; color: var(--blue); font-size: 28px; font-weight: 700;"),"MY LIFE・買い物メモと共通");
   sadd("共通 主ボタン薄グレー＋青文字・シート掴みバー",styleText.includes("background: var(--fill); color: var(--blue)")&&styleText.includes(".install-sheet::before")&&styleText.includes("border-radius: 20px 20px 0 0"),"primary fill/blue・sheet角丸20+掴みバー");
   sadd("共通 更新表示文言",occ("アップデート中です")>=2&&occ("更新完了")>=3,"開始/完了の文言が実コードにある");
   sadd("共通 トースト黒ピル・完了1秒/取り消し3秒",styleText.includes("border-radius: 999px; background: var(--deep-2); color: var(--toast-ink)")&&occ("? 3000 : 1000")>=2,"タブバーの上・黒ピル・時間分岐あり");
