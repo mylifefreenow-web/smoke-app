@@ -1077,7 +1077,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.25</span>
+        <span class="app-version">v3.12.26</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1680,10 +1680,10 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
 /* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
-/* v3.12.25: my-data自動バックアップを外した（周期・時刻の設定と自動送信を削除。今すぐバックアップと復元は手動で残す）。監査の実動作3件を自動なしの確認へ差し替え、件数・基準指紋は不変。実機は未確認 */
+/* v3.12.26: my-data自動バックアップを外した（周期・時刻の設定と自動送信を削除。今すぐバックアップと復元は手動で残す）。監査の実動作3件を自動なしの確認へ差し替え、件数・基準指紋は不変。実機は未確認 */
 /* v3.12.22: LINE風の左スワイプ操作を記録履歴（今日・日別詳細）に追加（灰色の時刻と赤の削除の大きなボタン。削除は確認付きのまま）。静的検査1件追加で件数基準33→34、基準指紋は不変。実機の感触は未確認 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.25';
+const APP_VERSION = 'v3.12.26';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -2367,7 +2367,7 @@ let swipeOpenKey = null;
 let swipeStartPos = null;
 function swipeStart(ev) { const t = ev.touches && ev.touches[0]; if (t) swipeStartPos = { x: t.clientX, y: t.clientY, at: Date.now(), el: ev.currentTarget, base: ev.currentTarget && ev.currentTarget.classList.contains("swipe-open") ? -164 : 0 }; }
 function swipeMove(ev) { const st = swipeStartPos, t = ev.touches && ev.touches[0]; if (!st || !t || !st.el) return; const dx = t.clientX - st.x, dy = t.clientY - st.y; if (Math.abs(dx) > 4 && Math.abs(dx) > Math.abs(dy)) { st.el.style.transition = "none"; const raw = (st.base || 0) + dx; const r = raw < -164 ? -164 + (raw + 164) * .35 : raw > 0 ? raw * .45 : raw; st.el.style.transform = "translateX(" + r + "px)"; } }
-function swipeEnd(ev, key) { const st = swipeStartPos; swipeStartPos = null; const t = ev.changedTouches && ev.changedTouches[0]; if (!st || !t) return; const dx = t.clientX - st.x, vel = dx / Math.max(1, Date.now() - (st.at || Date.now())); const willOpen = dx < 0 && (Math.abs(dx) >= 40 || vel < -.35) && Math.abs(t.clientY - st.y) < 60; if (st.el) { st.el.style.transition = ""; st.el.style.transform = willOpen ? "translateX(-164px)" : ""; } if (willOpen) { swipeOpenKey = key; setTimeout(() => { render(); if (currentDayDetailKey && !dayDetailModal.hidden) openDayDetail(currentDayDetailKey); }, 300); } else if (st.el) setTimeout(() => { if (st.el.isConnected) render(); }, 300); }
+function swipeEnd(ev, key) { const st = swipeStartPos; swipeStartPos = null; const t = ev.changedTouches && ev.changedTouches[0]; if (!st || !t) return; const dx = t.clientX - st.x, vel = dx / Math.max(1, Date.now() - (st.at || Date.now())); const willOpen = dx < 0 && (Math.abs(dx) >= 40 || vel < -.35) && Math.abs(t.clientY - st.y) < 60; if (st.el) { st.el.style.transition = ""; st.el.style.transform = willOpen ? "translateX(-164px)" : ""; } if (willOpen) { swipeOpenKey = key; setTimeout(() => { render(); if (currentDayDetailKey && !dayDetailModal.hidden) openDayDetail(currentDayDetailKey); }, 300); } else { swipeOpenKey = null; if (st.el) setTimeout(() => { if (st.el.isConnected) render(); }, 300); } }
 function swipeCancel() { const st = swipeStartPos; swipeStartPos = null; if (st && st.el) { st.el.style.transition = ""; st.el.style.transform = ""; } }
 function renderHistory(today) {
   if (!today.used.length) {
