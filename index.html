@@ -1004,6 +1004,11 @@ body .simple-target.reaction-waiting { background: var(--sage); }
 .hero-side { gap: 4px; }
 .hero-last-gap { max-width: 112px; color: var(--ink-soft); font-weight: 400; line-height: 1.25; }
 .home-tiles { gap: 12px; margin-top: 8px; }
+.home-tiles[hidden] { display: none; }
+.home-menu-toggle { display: flex; align-items: center; width: 100%; min-height: 44px; margin: 8px 0 0; padding: 0 16px; border: 0; border-radius: 16px; background: var(--paper-2); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; white-space: nowrap; word-break: keep-all; }
+.home-menu-toggle:active { opacity: .65; }
+.home-menu-chev { margin-left: auto; color: var(--ink-soft); font-weight: 400; transform: rotate(90deg); }
+.home-menu-toggle[aria-expanded="true"] .home-menu-chev { transform: rotate(-90deg); }
 button.undo-under-tiles { width: auto; height: 44px; min-height: 44px; margin: 8px 0 0; padding: 0 16px; border-radius: 999px; font-size: 16px; white-space: nowrap; word-break: keep-all; }
 .home-tiles .tile { flex-direction: row; align-items: center; gap: 8px; min-height: 60px; padding: 7px 12px; border: 0; border-radius: 16px; background: var(--paper-2); color: var(--ink); box-shadow: none; }
 .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1069,7 +1074,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.17</span>
+        <span class="app-version">v3.12.18</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1106,9 +1111,8 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
       <section class="cheer-banner" id="cheerBanner" hidden><p id="cheerText"></p></section>
     </section>
     <button class="secondary-button undo-under-tiles" id="undoButton" disabled>1本取消</button>
-
-
-    <nav class="home-tiles" aria-label="トップメニュー">
+    <button type="button" class="home-menu-toggle" id="homeMenuToggle" aria-expanded="false" aria-controls="homeTiles"><span>メニュー</span><span class="home-menu-chev" aria-hidden="true">›</span></button>
+    <nav class="home-tiles" id="homeTiles" aria-label="トップメニュー" hidden>
       <button type="button" class="tile tile-guide" data-open-page="guide"><span class="tile-icon" aria-hidden="true">🕐</span><span class="tile-text"><b>目安と箱</b><small id="tileGuide">次の目安と箱</small></span></button>
       <button type="button" class="tile tile-craving" id="tileCraving"><span class="tile-icon" aria-hidden="true">🌿</span><span class="tile-text"><b>吸いたい時</b><small id="tileResisted">我慢 合計—回</small></span></button>
       <button type="button" class="tile tile-week" data-open-page="week"><span class="tile-icon" aria-hidden="true">📅</span><span class="tile-text"><b>今週の振り返り</b><small id="tileWeek">直近7日 —本</small></span></button>
@@ -1673,7 +1677,8 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.15: ホーム圧縮（バックアップ1行・応援を残数カード内へ・取消を残数直下へ・タイル横長・重複導線と権利表記を整理・改行切れ対策）。基準は不変 */
 /* v3.12.16: my-data自動フルバックアップ（非公開repo my-data の backup/smoke/latest.json へ、開いた時に24時間以上たっていたら自動送信。鍵は端末内だけに保存し本体に含めない。復元は通常の復元経路を通す。周期（毎日・3日ごと・毎週・手動のみ）と時刻の設定付き。実動作検査6件追加で件数基準37→43、基準指紋は不変） */
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
-const APP_VERSION = 'v3.12.17';
+/* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
+const APP_VERSION = 'v3.12.18';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -3180,7 +3185,7 @@ document.querySelectorAll('[data-scroll-target]').forEach((tile) => {
 
 // ---- Dedicated pages: top stays short, each card opens its own page ----
 const PAGE_GROUPS = {
-  home: ['topbar','date-strip','backup-banner','hero-card','undo-under-tiles','home-tiles'],
+  home: ['topbar','date-strip','backup-banner','hero-card','undo-under-tiles','home-menu-toggle','home-tiles'],
   guide: ['topbar','page-bar','schedule-card','pace-card'],
   week: ['topbar','page-bar','weekly-card','smoke-clock-card','abstinence-card'],
   money: ['topbar','page-bar','data-section'],
@@ -3197,6 +3202,7 @@ function showPage(page) {
     if (el.classList.contains('modal-backdrop') || el.classList.contains('bottom-nav')) return;
     el.hidden = !visible.some((cls) => el.classList.contains(cls));
   });
+  applyHomeMenu();
   const bar = document.getElementById('pageBar');
   bar.hidden = currentPage === 'home';
   document.getElementById('pageTitle').textContent = PAGE_TITLES[currentPage] || '';
@@ -3214,6 +3220,25 @@ function showPage(page) {
 document.querySelectorAll('[data-open-page]').forEach((tile) => {
   tile.addEventListener('click', () => showPage(tile.dataset.openPage));
 });
+
+// ---- Home menu below undo: collapsed by default, remembered on this device ----
+const HOME_MENU_STORAGE = STORAGE_KEY + '-home-menu-open';
+function readHomeMenuOpen() {
+  try { return localStorage.getItem(HOME_MENU_STORAGE) === '1'; } catch { return false; }
+}
+let homeMenuIsOpen = readHomeMenuOpen();
+function applyHomeMenu() {
+  const toggle = document.getElementById('homeMenuToggle');
+  const tiles = document.getElementById('homeTiles');
+  if (toggle) toggle.setAttribute('aria-expanded', String(homeMenuIsOpen));
+  if (tiles) tiles.hidden = !(currentPage === 'home' && homeMenuIsOpen);
+}
+function setHomeMenuOpen(open) {
+  homeMenuIsOpen = Boolean(open);
+  try { localStorage.setItem(HOME_MENU_STORAGE, homeMenuIsOpen ? '1' : '0'); } catch {}
+  applyHomeMenu();
+}
+document.getElementById('homeMenuToggle').addEventListener('click', () => setHomeMenuOpen(!homeMenuIsOpen));
 document.getElementById('pageBack').addEventListener('click', () => { if (currentPage === 'analysis' && analysisItem) showAnalysisItem(null); else if (currentPage === 'money' && openItemId) showItem(null); else showPage('home');
 showItem(null); });
 
@@ -4557,7 +4582,7 @@ const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIco
 const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="0a640bae-278";
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
-const SMOKE_AUDIT_COUNTS=Object.freeze({real:43,mechScreens:29,static:30}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30 */
+const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:31}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45 */
 const AUDIT_EXCEPTIONS=[
  "オセロ盤のマス: 8x8盤のため44px未満になり得る（盤全体がタップ面。WARNとして数える）",
  "トグルのスイッチ入力: 行全体（44px以上）がタップ面のため入力自体は対象外",
@@ -4800,7 +4825,7 @@ function auditCheckScreen(name,results,warns){
   const hr=head.getBoundingClientRect();
   if(hr.height>150)fails.push("ヘッダーが縦に伸びている "+Math.round(hr.height)+"px");
  }
- if(name==="ホーム"&&window.innerHeight>=850){
+ if(name.startsWith("ホーム")&&window.innerHeight>=850){
   const reward=root.querySelector(".tile-reward");
   if(reward&&nav&&auditVisible(reward)&&auditVisible(nav)){
    const rr=reward.getBoundingClientRect(),nr2=nav.getBoundingClientRect();
@@ -4902,6 +4927,7 @@ async function runSmokeAudit(){
   sadd("ヘッダーカプセル・アクセント",!!headCapsule&&styleText.includes(".apphead-btns .head-btn + .head-btn { border-left: 1px solid var(--line); }")&&!!document.querySelector(".apphead .title-accent"),"白カプセルに区切り線、題の-appは青アクセント");
   const tileB=document.querySelector(".tile b"),tileSmall=document.querySelector(".tile small");
   sadd("ホーム1画面コンパクト",!document.querySelector(".tile-category")&&styleText.includes(".home-tiles .tile { flex-direction: row; align-items: center; gap: 8px; min-height: 60px; padding: 7px 12px")&&styleText.includes(".cheer-banner p { overflow: hidden;")&&styleText.includes("white-space: nowrap; text-overflow: ellipsis; }")&&!!tileB&&getComputedStyle(tileB).fontSize==="16px"&&!!tileSmall&&getComputedStyle(tileSmall).fontSize==="16px","カテゴリ見出しなし・タイル60px・応援1行・下部文字は16pxのまま行間1.25で圧縮");
+  sadd("ホーム メニューは展開式・初期は閉じる",(()=>{const hp=source.slice(0,source.indexOf("<script"));return hp.includes('id="homeMenuToggle" aria-expanded="false" aria-controls="homeTiles"')&&hp.includes('id="homeTiles" aria-label="トップメニュー" hidden')})()&&styleText.includes(".home-tiles[hidden] { display: none; }")&&styleText.includes(".home-menu-toggle { display: flex; align-items: center; width: 100%; min-height: 44px;")&&source.includes("HOME_MENU_STORAGE"),"1本取消の下はメニュー行だけ、タイルは初期非表示・開閉を端末内に覚える");
   sadd("共通 主ボタン薄グレー＋青文字・シート掴みバー",styleText.includes("background: var(--fill); color: var(--blue)")&&styleText.includes(".install-sheet::before")&&styleText.includes("border-radius: 20px 20px 0 0"),"primary fill/blue・sheet角丸20+掴みバー");
   sadd("共通 更新表示文言",occ("アップデート中です")>=2&&occ("更新完了")>=3,"開始/完了の文言が実コードにある");
   sadd("共通 トースト黒ピル・完了1秒/取り消し3秒",styleText.includes("border-radius: 999px; background: var(--deep-2); color: var(--toast-ink)")&&occ("? 3000 : 1000")>=2,"タブバーの上・黒ピル・時間分岐あり");
@@ -4918,6 +4944,7 @@ async function runSmokeAudit(){
   };
   const screens=[
    ["ホーム",()=>{showSettingsView(false);hideSheets();showPage("home")}],
+   ["ホーム メニュー展開",()=>{showSettingsView(false);hideSheets();showPage("home");document.getElementById("homeTiles").hidden=false;document.getElementById("homeMenuToggle").setAttribute("aria-expanded","true")}],
    ["目安と箱",()=>{showSettingsView(false);hideSheets();showPage("guide")}],
    ["今週の振り返り",()=>{showSettingsView(false);hideSheets();showPage("week")}],
    ["お金と購入",()=>{showSettingsView(false);hideSheets();showPage("money")}],
@@ -5064,6 +5091,21 @@ async function runSmokeAudit(){
    if(__prevAt===null)localStorage.removeItem(CLOUD_AT_STORAGE);else localStorage.setItem(CLOUD_AT_STORAGE,__prevAt);
   }
   hideSheets();
+  /* ホーム展開式: 初期は閉じる・開閉を覚える（監査前の状態へ戻す） */
+  {
+   const __prevMenu=(()=>{try{return localStorage.getItem(HOME_MENU_STORAGE)}catch(e){return null}})();
+   showSettingsView(false);showPage("home");
+   try{localStorage.removeItem(HOME_MENU_STORAGE)}catch(e){}
+   homeMenuIsOpen=readHomeMenuOpen();applyHomeMenu();
+   const __toggle=document.getElementById("homeMenuToggle"),__tiles=document.getElementById("homeTiles");
+   add("ホーム メニューは初期は閉じている",__tiles.hidden===true&&__toggle.getAttribute("aria-expanded")==="false","");
+   __toggle.click();
+   const __opened=!__tiles.hidden&&__toggle.getAttribute("aria-expanded")==="true"&&localStorage.getItem(HOME_MENU_STORAGE)==="1";
+   __toggle.click();
+   add("ホーム メニューの開閉を覚える",__opened&&__tiles.hidden===true&&__toggle.getAttribute("aria-expanded")==="false"&&localStorage.getItem(HOME_MENU_STORAGE)==="0","");
+   try{if(__prevMenu===null)localStorage.removeItem(HOME_MENU_STORAGE);else localStorage.setItem(HOME_MENU_STORAGE,__prevMenu)}catch(e){}
+   homeMenuIsOpen=readHomeMenuOpen();applyHomeMenu();
+  }
   /* 自動更新 */
   const savedNewVer=__newVer,savedStub=__reloadStub,savedCount=__reloadCount;
   __reloadStub=true;__reloadCount=0;__newVer="v9.9.9";
