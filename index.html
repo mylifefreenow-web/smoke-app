@@ -169,6 +169,12 @@ h2 { margin: 4px 0 0; color: var(--ink); font-size: 22px; font-weight: 700; lett
 .history-card { min-height: 68px; padding: 4px 16px; border: 0; border-radius: 16px; background: var(--paper-2); }
 .empty-state { margin: 15px 0; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
 .history-row { display: flex; align-items: center; justify-content: space-between; min-height: 43px; border-bottom: 1px solid rgba(217,224,216,.7); font-size: 16px; }
+.swipe-wrap { display: grid; overflow: hidden; border-radius: 14px; }
+.swipe-actions { grid-area: 1/1; justify-self: end; display: flex; gap: 6px; padding: 4px; box-sizing: border-box; }
+.swipe-act { width: 76px; min-height: 44px; border: 0; border-radius: 14px; color: var(--toast-ink); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.swipe-act.gray { background: var(--sage); } .swipe-act.red { background: var(--red); }
+.swipe-front { grid-area: 1/1; position: relative; transition: transform .18s; background: var(--paper); }
+.swipe-front.swipe-open { transform: translateX(-164px); }
 .history-row:last-child { border-bottom: 0; }
 .history-time { color: var(--deep-text); font-family: -apple-system, sans-serif; font-weight: 700; }
 .history-label { flex: 1; color: var(--ink-soft); text-align: right; }
@@ -1071,7 +1077,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.21</span>
+        <span class="app-version">v3.12.22</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1676,8 +1682,9 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
 /* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
+/* v3.12.22: LINE風の左スワイプ操作を記録履歴（今日・日別詳細）に追加（灰色の時刻と赤の削除の大きなボタン。削除は確認付きのまま）。静的検査1件追加で件数基準33→34、基準指紋は不変。実機の感触は未確認 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.21';
+const APP_VERSION = 'v3.12.22';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -2357,6 +2364,12 @@ function recordLabel(item) {
   const { place, trigger } = migratePlaceTrigger(item);
   return `${place}・${trigger}`;
 }
+let swipeOpenKey = null;
+let swipeStartPos = null;
+function swipeStart(ev) { const t = ev.touches && ev.touches[0]; if (t) swipeStartPos = { x: t.clientX, y: t.clientY, el: ev.currentTarget }; }
+function swipeMove(ev) { const st = swipeStartPos, t = ev.touches && ev.touches[0]; if (!st || !t || !st.el) return; const dx = t.clientX - st.x, dy = t.clientY - st.y; if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) { st.el.style.transition = "none"; st.el.style.transform = "translateX(" + Math.max(-164, Math.min(0, dx)) + "px)"; } }
+function swipeEnd(ev, key) { const st = swipeStartPos; swipeStartPos = null; const t = ev.changedTouches && ev.changedTouches[0]; if (!st || !t) return; if (st.el) { st.el.style.transition = ""; st.el.style.transform = ""; } if (t.clientX - st.x < -56 && Math.abs(t.clientY - st.y) < 50) { swipeOpenKey = key; render(); if (currentDayDetailKey && !dayDetailModal.hidden) openDayDetail(currentDayDetailKey); } }
+function swipeCancel() { const st = swipeStartPos; swipeStartPos = null; if (st && st.el) { st.el.style.transition = ""; st.el.style.transform = ""; } }
 function renderHistory(today) {
   if (!today.used.length) {
     historyList.innerHTML = '<p class="empty-state">まだ記録はありません。最初の1本を記録するとここに表示されます。</p>';
@@ -2366,7 +2379,8 @@ function renderHistory(today) {
   historyList.innerHTML = sorted.map((item, index) => {
     const time = new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
     const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">場所</button><button class="history-record-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${dateKey()}" data-id="${item.id}">削除</button></span>`;
-    return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最新の記録' : 'チケットを使用'}</span>${action}</div>`;
+    const swipeKey = 'hist:' + dateKey() + ':' + item.id;
+    return `<div class="swipe-wrap"><div class="swipe-actions"><button class="swipe-act gray history-record-edit" type="button" data-day-key="${dateKey()}" data-id="${item.id}">時刻</button><button class="swipe-act red history-record-delete" type="button" data-day-key="${dateKey()}" data-id="${item.id}">削除</button></div><div class="history-row swipe-front${swipeOpenKey === swipeKey ? ' swipe-open' : ''}" ontouchstart="swipeStart(event)" ontouchmove="swipeMove(event)" ontouchend="swipeEnd(event,'${swipeKey}')" ontouchcancel="swipeCancel()"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最新の記録' : 'チケットを使用'}</span>${action}</div></div>`;
   }).join('');
 }
 
@@ -2940,7 +2954,8 @@ function openDayDetail(key) {
     ? used.map((item, index) => {
       const time = new Date(item.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
       const action = `<span class="history-actions"><button class="history-context-edit" type="button" data-day-key="${key}" data-id="${item.id}">場所</button><button class="history-record-edit" type="button" data-day-key="${key}" data-id="${item.id}">時刻</button><button class="history-record-delete" type="button" data-day-key="${key}" data-id="${item.id}">削除</button></span>`;
-      return `<div class="history-row"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最後の記録' : 'チケットを使用'}</span>${action}</div>`;
+      const swipeKey = 'hist:' + key + ':' + item.id;
+      return `<div class="swipe-wrap"><div class="swipe-actions"><button class="swipe-act gray history-record-edit" type="button" data-day-key="${key}" data-id="${item.id}">時刻</button><button class="swipe-act red history-record-delete" type="button" data-day-key="${key}" data-id="${item.id}">削除</button></div><div class="history-row swipe-front${swipeOpenKey === swipeKey ? ' swipe-open' : ''}" ontouchstart="swipeStart(event)" ontouchmove="swipeMove(event)" ontouchend="swipeEnd(event,'${swipeKey}')" ontouchcancel="swipeCancel()"><span class="history-time">${time}</span><span class="history-label">${escapeHTML(recordLabel(item))} · ${index === 0 ? '最後の記録' : 'チケットを使用'}</span>${action}</div></div>`;
     }).join('')
     : '<p class="empty-state">この日の喫煙記録はありません。</p>';
   dayDetailModal.hidden = false;
@@ -4586,7 +4601,7 @@ const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIco
 const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="acba871e-278"; /* MY LIFE現行指紋へ追随（旧73c62b80-278）。埋め込み基準はMY LIFE現行値（Lint122/57/37/47/49・機械114画面・現実264件）で、緩める変更ではない。件数・Lint基準はアプリ固有のまま */
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
-const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:33}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
+const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:34}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
 const AUDIT_EXCEPTIONS=[
  "オセロ盤のマス: 8x8盤のため44px未満になり得る（盤全体がタップ面。WARNとして数える）",
  "トグルのスイッチ入力: 行全体（44px以上）がタップ面のため入力自体は対象外",
@@ -4938,6 +4953,7 @@ async function runSmokeAudit(){
   sadd("共通 トースト黒ピル・完了1秒/取り消し3秒",styleText.includes("border-radius: 999px; background: var(--deep-2); color: var(--toast-ink)")&&occ("? 3000 : 1000")>=2,"タブバーの上・黒ピル・時間分岐あり");
   sadd("共通 監査進み具合バー",!!document.getElementById("auditProgress")&&!!document.getElementById("auditProgressBar")&&occ("setAuditProgress")>=5,"検査中に進み具合を表示");
   sadd("my-dataバックアップ容量表示",source.includes("CLOUD_SIZE_STORAGE")&&source.includes("cloudBackupSizeLabel(bytes)")&&source.includes("my-data最終送信："),"完了表示と設定の最終送信日時に容量を出す");
+  sadd("共通 左スワイプ操作（灰色/赤ボタン）",styleText.includes(".swipe-act.red { background: var(--red); }")&&styleText.includes(".swipe-act.gray { background: var(--sage); }")&&source.includes("swipeOpenKey"),"MY LIFE・買い物メモと共通、削除は確認付き");
   sections.push({title:"静的検査",rows:stat});
   __progPct=Math.max(__progPct,25);setAuditProgress(__progPct);
 
