@@ -1074,7 +1074,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.18</span>
+        <span class="app-version">v3.12.19</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1678,7 +1678,8 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.16: my-data自動フルバックアップ（非公開repo my-data の backup/smoke/latest.json へ、開いた時に24時間以上たっていたら自動送信。鍵は端末内だけに保存し本体に含めない。復元は通常の復元経路を通す。周期（毎日・3日ごと・毎週・手動のみ）と時刻の設定付き。実動作検査6件追加で件数基準37→43、基準指紋は不変） */
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
-const APP_VERSION = 'v3.12.18';
+/* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
+const APP_VERSION = 'v3.12.19';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4381,6 +4382,9 @@ function cloudBackupCycleDays() { try { const v = Number(localStorage.getItem(CL
 function cloudBackupHour() { try { const raw = localStorage.getItem(CLOUD_HOUR_STORAGE); const v = Number(raw); return raw !== null && Number.isInteger(v) && v >= 0 && v <= 23 ? v : 9; } catch { return 9; } }
 const CLOUD_KEY_STORAGE = STORAGE_KEY + '-backup-key';
 const CLOUD_AT_STORAGE = STORAGE_KEY + '-cloud-backup-at';
+const CLOUD_SIZE_STORAGE = STORAGE_KEY + '-cloud-backup-bytes';
+function cloudBackupBytes(text) { try { return new TextEncoder().encode(text).length; } catch { return unescape(encodeURIComponent(text)).length; } }
+function cloudBackupSizeLabel(bytes) { const n = Number(bytes); if (!isFinite(n) || n <= 0) return ''; if (n < 1024) return Math.round(n) + 'B'; if (n < 1024 * 1024) return '約' + Math.round(n / 1024) + 'KB'; return '約' + (n / 1024 / 1024).toFixed(1) + 'MB'; }
 let _cloudBackupBusy = false;
 function cloudBackupKey() { try { return (localStorage.getItem(CLOUD_KEY_STORAGE) || '').trim(); } catch { return ''; } }
 function cloudBackupDue(now) {
@@ -4421,7 +4425,8 @@ function renderCloudBackupStatus() {
     if (cycleEl) cycleEl.value = String(cloudBackupCycleDays());
     if (hourEl) { if (!hourEl.options.length) { for (let i = 0; i < 24; i++) { const o = document.createElement('option'); o.value = String(i); o.textContent = i + '時'; hourEl.appendChild(o); } } hourEl.value = String(cloudBackupHour()); }
     const at = localStorage.getItem(CLOUD_AT_STORAGE);
-    status.textContent = 'my-data最終送信：' + (at ? new Date(at).toLocaleString('ja-JP') : 'まだありません');
+    const sizeLabel = cloudBackupSizeLabel(localStorage.getItem(CLOUD_SIZE_STORAGE));
+    status.textContent = 'my-data最終送信：' + (at ? new Date(at).toLocaleString('ja-JP') : 'まだありません') + (sizeLabel ? '（' + sizeLabel + '）' : '');
   } catch {}
 }
 function saveCloudKey() {
@@ -4444,16 +4449,17 @@ async function cloudBackupNow(manual) {
   _cloudBackupBusy = true;
   try {
     saveState();
-    const text = cloudBackupText();
+    const text = cloudBackupText(); const bytes = cloudBackupBytes(text);
     if (text.includes(key)) throw new Error('鍵が含まれているため中止しました');
     const put = async () => { const cur = await cloudGh('GET'); const body = { message: 'SMOKE backup ' + new Date().toISOString(), content: cloudB64Enc(text) }; if (cur && !cur.missing && cur.sha) body.sha = cur.sha; return cloudGh('PUT', body); };
     try { await put(); } catch (e) { await put(); } /* sha競合などの時は取り直して1回だけ再試行 */
     const at = new Date().toISOString();
-    try { localStorage.setItem(CLOUD_AT_STORAGE, at); } catch {}
+    try { localStorage.setItem(CLOUD_AT_STORAGE, at); localStorage.setItem(CLOUD_SIZE_STORAGE, String(bytes)); } catch {}
     state.settings.lastBackupAt = at;
     state.settings.backupSnoozeUntil = null;
     saveState(); renderBackupBanner(); renderCloudBackupStatus();
-    if (manual && status) status.textContent = 'my-dataへバックアップしました。';
+    showToast('my-dataへバックアップしました（' + cloudBackupSizeLabel(bytes) + '）');
+    if (manual && status) status.textContent = 'my-dataへバックアップしました（' + cloudBackupSizeLabel(bytes) + '）。';
     return true;
   } catch (e) {
     if (manual && status) status.textContent = 'バックアップできませんでした。今の記録はそのままです。';
@@ -4582,7 +4588,7 @@ const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIco
 const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="0a640bae-278";
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
-const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:31}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45 */
+const SMOKE_AUDIT_COUNTS=Object.freeze({real:45,mechScreens:30,static:32}); /* v3.12.16: my-data検査6件追加で37→43。v3.12.17: ホーム1画面・ヘッダーカプセル検査2件追加で静的28→30。v3.12.18: ホーム展開式の検査で静的30→31・機械29→30・実動作43→45。v3.12.19: バックアップ容量表示の静的検査1件追加で静的31→32 */
 const AUDIT_EXCEPTIONS=[
  "オセロ盤のマス: 8x8盤のため44px未満になり得る（盤全体がタップ面。WARNとして数える）",
  "トグルのスイッチ入力: 行全体（44px以上）がタップ面のため入力自体は対象外",
@@ -4932,6 +4938,7 @@ async function runSmokeAudit(){
   sadd("共通 更新表示文言",occ("アップデート中です")>=2&&occ("更新完了")>=3,"開始/完了の文言が実コードにある");
   sadd("共通 トースト黒ピル・完了1秒/取り消し3秒",styleText.includes("border-radius: 999px; background: var(--deep-2); color: var(--toast-ink)")&&occ("? 3000 : 1000")>=2,"タブバーの上・黒ピル・時間分岐あり");
   sadd("共通 監査進み具合バー",!!document.getElementById("auditProgress")&&!!document.getElementById("auditProgressBar")&&occ("setAuditProgress")>=5,"検査中に進み具合を表示");
+  sadd("my-dataバックアップ容量表示",source.includes("CLOUD_SIZE_STORAGE")&&source.includes("cloudBackupSizeLabel(bytes)")&&source.includes("my-data最終送信："),"完了表示と設定の最終送信日時に容量を出す");
   sections.push({title:"静的検査",rows:stat});
   __progPct=Math.max(__progPct,25);setAuditProgress(__progPct);
 
@@ -5059,18 +5066,19 @@ async function runSmokeAudit(){
   /* my-data自動バックアップ: fetch差し替えで送信内容・失敗時・期限・復元拒否を確認（実送信はしない） */
   {
    const __origFetch=window.fetch;
-   const __prevKey=localStorage.getItem(CLOUD_KEY_STORAGE),__prevAt=localStorage.getItem(CLOUD_AT_STORAGE);
-   localStorage.setItem(CLOUD_KEY_STORAGE,"audit-cloud-key");localStorage.removeItem(CLOUD_AT_STORAGE);
+   const __prevKey=localStorage.getItem(CLOUD_KEY_STORAGE),__prevAt=localStorage.getItem(CLOUD_AT_STORAGE),__prevSize=localStorage.getItem(CLOUD_SIZE_STORAGE);
+   localStorage.setItem(CLOUD_KEY_STORAGE,"audit-cloud-key");localStorage.removeItem(CLOUD_AT_STORAGE);localStorage.removeItem(CLOUD_SIZE_STORAGE);
    const __calls=[];
    window.fetch=async(url,opts)=>{__calls.push({url:String(url),opts});return opts&&opts.method==="PUT"?{ok:true,status:200,json:async()=>({content:{sha:"x"}})}:{ok:false,status:404,json:async()=>({})}};
    const __okSend=await cloudBackupNow(false);
    const __put=__calls.find(c=>c.opts&&c.opts.method==="PUT");
    const __sent=__put?cloudB64Dec(JSON.parse(__put.opts.body).content):"";
-   add("my-dataへフルバックアップを送り鍵を含めない",__okSend&&__put&&__put.url.includes("my-data/contents/backup/smoke/latest.json")&&__sent.includes("smoke-ticket")&&!__sent.includes("audit-cloud-key"),__put?__put.url:"");
-   const __beforeFail=JSON.stringify(state.days);const __atBefore=localStorage.getItem(CLOUD_AT_STORAGE);
+   renderCloudBackupStatus();
+   add("my-dataへフルバックアップを送り鍵を含めず容量を記録する",__okSend&&__put&&__put.url.includes("my-data/contents/backup/smoke/latest.json")&&__sent.includes("smoke-ticket")&&!__sent.includes("audit-cloud-key")&&Number(localStorage.getItem(CLOUD_SIZE_STORAGE))===cloudBackupBytes(__sent)&&cloudBackupBytes(__sent)>0&&document.getElementById("cloudBackupStatus").textContent.includes("（"+cloudBackupSizeLabel(cloudBackupBytes(__sent))+"）")&&cloudBackupSizeLabel(512)==="512B"&&cloudBackupSizeLabel(36*1024)==="約36KB"&&cloudBackupSizeLabel(2*1024*1024)==="約2.0MB",__put?__put.url+" 容量="+cloudBackupSizeLabel(cloudBackupBytes(__sent)):"");
+   const __beforeFail=JSON.stringify(state.days);const __atBefore=localStorage.getItem(CLOUD_AT_STORAGE);const __sizeBefore=localStorage.getItem(CLOUD_SIZE_STORAGE);
    window.fetch=async()=>{throw new Error("audit offline")};
    const __okFail=await cloudBackupNow(false);
-   add("my-data送信失敗でも記録と最終送信日時が壊れない",__okFail===false&&JSON.stringify(state.days)===__beforeFail&&localStorage.getItem(CLOUD_AT_STORAGE)===__atBefore,"");
+   add("my-data送信失敗でも記録と最終送信日時・容量が壊れない",__okFail===false&&JSON.stringify(state.days)===__beforeFail&&localStorage.getItem(CLOUD_AT_STORAGE)===__atBefore&&localStorage.getItem(CLOUD_SIZE_STORAGE)===__sizeBefore,"");
    localStorage.setItem(CLOUD_CYCLE_STORAGE,"1");localStorage.setItem(CLOUD_HOUR_STORAGE,"0");
    localStorage.setItem(CLOUD_AT_STORAGE,new Date(Date.now()-25*3600*1000).toISOString());
    const __dueOld=cloudBackupDue();
@@ -5089,6 +5097,7 @@ async function runSmokeAudit(){
    window.fetch=__origFetch;
    if(__prevKey===null)localStorage.removeItem(CLOUD_KEY_STORAGE);else localStorage.setItem(CLOUD_KEY_STORAGE,__prevKey);
    if(__prevAt===null)localStorage.removeItem(CLOUD_AT_STORAGE);else localStorage.setItem(CLOUD_AT_STORAGE,__prevAt);
+   if(__prevSize===null)localStorage.removeItem(CLOUD_SIZE_STORAGE);else localStorage.setItem(CLOUD_SIZE_STORAGE,__prevSize);
   }
   hideSheets();
   /* ホーム展開式: 初期は閉じる・開閉を覚える（監査前の状態へ戻す） */
