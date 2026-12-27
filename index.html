@@ -1068,7 +1068,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke-app</h1>
-        <span class="app-version">v3.12.15</span>
+        <span class="app-version">v3.12.16</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1612,13 +1612,23 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
         <label class="secondary-button file-button">バックアップを復元<input id="importBackup" type="file" accept="application/json,.json"></label>
       </div>
       <p class="settings-status" id="backupStatus" role="status"></p>
-      <p class="footer-note">記録はこのiPhoneの中だけに保存されます<br><span class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</span></p>
+      <p>my-data自動バックアップ：連携の鍵があると、非公開リポジトリmy-dataへ、選んだ周期と時刻に自動でフルバックアップを送ります。鍵はこの端末の中だけに保存され、バックアップ本体には含まれません。</p>
+      <div class="form-field"><label for="cloudBackupCycle">周期</label><div class="input-with-unit"><select id="cloudBackupCycle" aria-label="自動バックアップの周期"><option value="1">毎日</option><option value="3">3日ごと</option><option value="7">毎週</option><option value="0">手動のみ</option></select></div></div>
+      <div class="form-field"><label for="cloudBackupHour">時刻</label><div class="input-with-unit"><select id="cloudBackupHour" aria-label="自動バックアップの時刻"></select></div></div>
+      <div class="form-field"><label for="cloudBackupKey">連携の鍵</label><div class="input-with-unit"><input id="cloudBackupKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></div></div>
+      <div class="settings-actions">
+        <button class="secondary-button" id="saveCloudKey">鍵を保存</button>
+        <button class="secondary-button" id="cloudBackupNow">my-dataへ今すぐバックアップ</button>
+        <button class="secondary-button" id="cloudRestore">my-dataから復元</button>
+      </div>
+      <p class="settings-status" id="cloudBackupStatus" role="status"></p>
+      <p class="footer-note">記録はこのiPhoneの中に保存されます。鍵を設定した場合だけ、自分の非公開リポジトリmy-dataへバックアップを送ります<br><span class="rights-note">このアプリの肖像権・掲載権はMarioに帰属します。スクリーンショット、転載、二次利用は禁止です。</span></p>
     </section>
 
 
     <section class="notice-card">
       <strong>記録について</strong>
-      <p>設定値と喫煙履歴はこのiPhoneのブラウザ内に保存されます。アカウントや外部データベースには送信しません。バックアップ機能で自分のファイルに保管できます。</p>
+      <p>設定値と喫煙履歴はこのiPhoneのブラウザ内に保存されます。鍵を設定した場合だけ、自分の非公開リポジトリmy-dataへバックアップを送ります。バックアップ機能で自分のファイルにも保管できます。</p>
     </section>
   </main></div>
 <script>
@@ -1663,7 +1673,8 @@ const DEFAULT_SCHEDULE = [
 const SCHEDULE_COUNTS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
 const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDate: new Date().toISOString().slice(0, 10) };
 /* v3.12.15: ホーム圧縮（バックアップ1行・応援を残数カード内へ・取消を残数直下へ・タイル横長・重複導線と権利表記を整理・改行切れ対策）。基準は不変 */
-const APP_VERSION = 'v3.12.15';
+/* v3.12.16: my-data自動フルバックアップ（非公開repo my-data の backup/smoke/latest.json へ、開いた時に24時間以上たっていたら自動送信。鍵は端末内だけに保存し本体に含めない。復元は通常の復元経路を通す。周期（毎日・3日ごと・毎週・手動のみ）と時刻の設定付き。実動作検査6件追加で件数基準37→43、基準指紋は不変） */
+const APP_VERSION = 'v3.12.16';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4147,6 +4158,7 @@ function renderSettings() {
   planStatus.textContent = state.settings.plan.enabled ? `段階目標が有効です。今日の目標は${planGoalFor(dateKey())}本です。` : '';
   const recordCount = Object.values(state.days).reduce((sum, day) => sum + day.used.length, 0);
   storageStatus.textContent = `保存中の記録：${Object.keys(state.days).length}日分・${recordCount}本（3年分まで）`;
+  renderCloudBackupStatus();
   renderPurchaseLog();
   renderSettingsPreview();
   renderTimeChoices();
@@ -4332,6 +4344,125 @@ purchaseList.addEventListener('click', (event) => { const button = event.target.
 $('#savePlan').addEventListener('click', savePlan);
 $('#exportJson').addEventListener('click', exportJson);
 $('#importBackup').addEventListener('change', importBackup);
+
+/* my-data自動フルバックアップ: 非公開repo my-data の backup/smoke/latest.json へ上書き保存する。
+   過去分はGitHub側の履歴に残る。鍵は本体データとは別のキーで端末内だけに保存し、
+   バックアップ本体には含めない。開いた時に前回送信から24時間以上たっていたら自動で送る。
+   失敗しても本体データは壊さない。 */
+const CLOUD_BACKUP_PATH = 'backup/smoke/latest.json';
+const CLOUD_CYCLE_STORAGE = STORAGE_KEY + '-cloud-backup-cycle-days';
+const CLOUD_HOUR_STORAGE = STORAGE_KEY + '-cloud-backup-hour';
+/* 周期は1=毎日/3=3日ごと/7=毎週/0=手動のみ（既定1）、時刻は0〜23時（既定9時）。本体データとは別に端末内へ保存 */
+function cloudBackupCycleDays() { try { const v = Number(localStorage.getItem(CLOUD_CYCLE_STORAGE)); return [0, 1, 3, 7].includes(v) && localStorage.getItem(CLOUD_CYCLE_STORAGE) !== null ? v : 1; } catch { return 1; } }
+function cloudBackupHour() { try { const raw = localStorage.getItem(CLOUD_HOUR_STORAGE); const v = Number(raw); return raw !== null && Number.isInteger(v) && v >= 0 && v <= 23 ? v : 9; } catch { return 9; } }
+const CLOUD_KEY_STORAGE = STORAGE_KEY + '-backup-key';
+const CLOUD_AT_STORAGE = STORAGE_KEY + '-cloud-backup-at';
+let _cloudBackupBusy = false;
+function cloudBackupKey() { try { return (localStorage.getItem(CLOUD_KEY_STORAGE) || '').trim(); } catch { return ''; } }
+function cloudBackupDue(now) {
+  const cycle = cloudBackupCycleDays();
+  if (!cycle) return false;
+  const t = new Date(now || Date.now());
+  const hour = cloudBackupHour();
+  let last = 0;
+  try { last = Date.parse(localStorage.getItem(CLOUD_AT_STORAGE) || ''); } catch {}
+  if (!last || isNaN(last)) { const at = new Date(t); at.setHours(hour, 0, 0, 0); return t >= at; }
+  const next = new Date(last);
+  next.setDate(next.getDate() + cycle);
+  next.setHours(hour, 0, 0, 0);
+  return t >= next;
+}
+function setCloudBackupCycle(v) { const n = [0, 1, 3, 7].includes(Number(v)) ? Number(v) : 1; try { localStorage.setItem(CLOUD_CYCLE_STORAGE, String(n)); } catch {} const status = document.getElementById('cloudBackupStatus'); if (status) status.textContent = n ? '自動バックアップの周期を保存しました。' : '自動バックアップは手動のみにしました。'; renderCloudBackupStatus(); if (cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); }
+function setCloudBackupHour(v) { const n = Number(v); const hour = Number.isInteger(n) && n >= 0 && n <= 23 ? n : 9; try { localStorage.setItem(CLOUD_HOUR_STORAGE, String(hour)); } catch {} const status = document.getElementById('cloudBackupStatus'); if (status) status.textContent = '自動バックアップの時刻を保存しました。'; renderCloudBackupStatus(); if (cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); }
+function cloudB64Enc(t) { return btoa(unescape(encodeURIComponent(t))); }
+function cloudB64Dec(t) { return decodeURIComponent(escape(atob(String(t || '').replace(/\n/g, '')))); }
+function cloudBackupText() { return JSON.stringify({ ...state, app: 'smoke-ticket', backupFormat: 1, exportedAt: new Date().toISOString() }, null, 2); }
+async function cloudGh(method, obj) {
+  const key = cloudBackupKey();
+  if (!key) return null;
+  const r = await fetch('https://api.github.com/repos/mylifefreenow-web/my-data/contents/' + CLOUD_BACKUP_PATH, { method, headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: obj ? JSON.stringify(obj) : undefined });
+  if (r.status === 404) return { missing: true };
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || r.status);
+  return j;
+}
+function renderCloudBackupStatus() {
+  try {
+    const input = document.getElementById('cloudBackupKey');
+    const status = document.getElementById('cloudBackupStatus');
+    if (!input || !status) return;
+    if (document.activeElement !== input) input.value = cloudBackupKey();
+    const cycleEl = document.getElementById('cloudBackupCycle');
+    const hourEl = document.getElementById('cloudBackupHour');
+    if (cycleEl) cycleEl.value = String(cloudBackupCycleDays());
+    if (hourEl) { if (!hourEl.options.length) { for (let i = 0; i < 24; i++) { const o = document.createElement('option'); o.value = String(i); o.textContent = i + '時'; hourEl.appendChild(o); } } hourEl.value = String(cloudBackupHour()); }
+    const at = localStorage.getItem(CLOUD_AT_STORAGE);
+    status.textContent = 'my-data最終送信：' + (at ? new Date(at).toLocaleString('ja-JP') : 'まだありません');
+  } catch {}
+}
+function saveCloudKey() {
+  const input = document.getElementById('cloudBackupKey');
+  const status = document.getElementById('cloudBackupStatus');
+  if (!input) return;
+  const value = input.value.trim();
+  const current = cloudBackupKey();
+  if (current && value && value !== current) { if (status) status.textContent = '保存済みの鍵は上書きできません。空にして保存で消してから入れてください。'; renderCloudBackupStatus(); return; }
+  try { if (value) localStorage.setItem(CLOUD_KEY_STORAGE, value); else localStorage.removeItem(CLOUD_KEY_STORAGE); } catch {}
+  if (status) status.textContent = value ? '鍵を保存しました。' : '鍵を消しました。';
+  renderCloudBackupStatus();
+  if (value && cloudBackupDue()) cloudBackupNow(false);
+}
+async function cloudBackupNow(manual) {
+  if (_cloudBackupBusy) return false;
+  const key = cloudBackupKey();
+  const status = document.getElementById('cloudBackupStatus');
+  if (!key) { if (manual && status) status.textContent = '連携の鍵がありません。先に鍵を保存してください。'; return false; }
+  _cloudBackupBusy = true;
+  try {
+    saveState();
+    const text = cloudBackupText();
+    if (text.includes(key)) throw new Error('鍵が含まれているため中止しました');
+    const put = async () => { const cur = await cloudGh('GET'); const body = { message: 'SMOKE backup ' + new Date().toISOString(), content: cloudB64Enc(text) }; if (cur && !cur.missing && cur.sha) body.sha = cur.sha; return cloudGh('PUT', body); };
+    try { await put(); } catch (e) { await put(); } /* sha競合などの時は取り直して1回だけ再試行 */
+    const at = new Date().toISOString();
+    try { localStorage.setItem(CLOUD_AT_STORAGE, at); } catch {}
+    state.settings.lastBackupAt = at;
+    state.settings.backupSnoozeUntil = null;
+    saveState(); renderBackupBanner(); renderCloudBackupStatus();
+    if (manual && status) status.textContent = 'my-dataへバックアップしました。';
+    return true;
+  } catch (e) {
+    if (manual && status) status.textContent = 'バックアップできませんでした。今の記録はそのままです。';
+    return false;
+  } finally { _cloudBackupBusy = false; }
+}
+async function cloudRestore() {
+  if (_cloudBackupBusy) return;
+  const status = document.getElementById('cloudBackupStatus');
+  if (!cloudBackupKey()) { if (status) status.textContent = '連携の鍵がありません。先に鍵を保存してください。'; return; }
+  _cloudBackupBusy = true;
+  try {
+    const j = await cloudGh('GET');
+    if (!j || j.missing) { if (status) status.textContent = 'my-dataにバックアップがありません。'; return; }
+    const text = cloudB64Dec(j.content);
+    let parsed = null;
+    try { parsed = JSON.parse(text); } catch {}
+    if (!parsed || parsed.app !== 'smoke-ticket') { if (status) status.textContent = 'これはSMOKE TICKETのバックアップではありません。今の記録はそのままです。'; return; }
+    if (!smokeConfirm('my-dataのバックアップで復元します。今の記録と置き換えます。よろしいですか？')) return;
+    _cloudBackupBusy = false;
+    await importBackup({ target: { files: [{ text: async () => text }], value: '' } }); /* 検証は通常の復元経路を通す */
+  } catch (e) {
+    if (status) status.textContent = '復元できませんでした。今の記録はそのままです。';
+  } finally { _cloudBackupBusy = false; }
+}
+document.getElementById('saveCloudKey').addEventListener('click', saveCloudKey);
+document.getElementById('cloudBackupNow').addEventListener('click', () => cloudBackupNow(true));
+document.getElementById('cloudRestore').addEventListener('click', cloudRestore);
+document.getElementById('cloudBackupCycle').addEventListener('change', (e) => setCloudBackupCycle(e.target.value));
+document.getElementById('cloudBackupHour').addEventListener('change', (e) => setCloudBackupHour(e.target.value));
+setTimeout(() => { try { if (!__auditRunning && cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); } catch {} }, 8000);
+setInterval(() => { try { if (!__auditRunning && cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); } catch {} }, 60000); /* 開いたまま時刻が来ても送る */
+
 document.addEventListener('click', (event) => {
   const link = event.target.closest('[data-single-view="settings"]');
   if (link) renderSettings();
@@ -4427,7 +4558,7 @@ const AUDIT_CRITERIA=Object.freeze({contrastText:4.5,contrastLarge:3,contrastIco
 const AUDIT_CRITERIA_FINGERPRINT_EXPECTED="0a640bae-278";
 function auditCriteriaFingerprint(c){const t=JSON.stringify(c||AUDIT_CRITERIA);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")+"-"+t.length}
 const SMOKE_AUDIT_LINT=Object.freeze({important:25,inline:9,cssColor:159});
-const SMOKE_AUDIT_COUNTS=Object.freeze({real:37,mechScreens:29,static:28});
+const SMOKE_AUDIT_COUNTS=Object.freeze({real:43,mechScreens:29,static:28}); /* v3.12.16: my-data検査6件追加で37→43 */
 const AUDIT_EXCEPTIONS=[
  "オセロ盤のマス: 8x8盤のため44px未満になり得る（盤全体がタップ面。WARNとして数える）",
  "トグルのスイッチ入力: 行全体（44px以上）がタップ面のため入力自体は対象外",
@@ -4887,6 +5018,41 @@ async function runSmokeAudit(){
   const beforeBadDays=JSON.stringify(state.days);
   await importBackup(fakeFile(JSON.stringify({app:"smoke-ticket",settings:{goal:5},days:{[today]:{goal:5,used:[{timestamp:"x"}]}}})));
   add("復元 不正な記録は拒否し不変",JSON.stringify(state.days)===beforeBadDays,"");
+
+  /* my-data自動バックアップ: fetch差し替えで送信内容・失敗時・期限・復元拒否を確認（実送信はしない） */
+  {
+   const __origFetch=window.fetch;
+   const __prevKey=localStorage.getItem(CLOUD_KEY_STORAGE),__prevAt=localStorage.getItem(CLOUD_AT_STORAGE);
+   localStorage.setItem(CLOUD_KEY_STORAGE,"audit-cloud-key");localStorage.removeItem(CLOUD_AT_STORAGE);
+   const __calls=[];
+   window.fetch=async(url,opts)=>{__calls.push({url:String(url),opts});return opts&&opts.method==="PUT"?{ok:true,status:200,json:async()=>({content:{sha:"x"}})}:{ok:false,status:404,json:async()=>({})}};
+   const __okSend=await cloudBackupNow(false);
+   const __put=__calls.find(c=>c.opts&&c.opts.method==="PUT");
+   const __sent=__put?cloudB64Dec(JSON.parse(__put.opts.body).content):"";
+   add("my-dataへフルバックアップを送り鍵を含めない",__okSend&&__put&&__put.url.includes("my-data/contents/backup/smoke/latest.json")&&__sent.includes("smoke-ticket")&&!__sent.includes("audit-cloud-key"),__put?__put.url:"");
+   const __beforeFail=JSON.stringify(state.days);const __atBefore=localStorage.getItem(CLOUD_AT_STORAGE);
+   window.fetch=async()=>{throw new Error("audit offline")};
+   const __okFail=await cloudBackupNow(false);
+   add("my-data送信失敗でも記録と最終送信日時が壊れない",__okFail===false&&JSON.stringify(state.days)===__beforeFail&&localStorage.getItem(CLOUD_AT_STORAGE)===__atBefore,"");
+   localStorage.setItem(CLOUD_CYCLE_STORAGE,"1");localStorage.setItem(CLOUD_HOUR_STORAGE,"0");
+   localStorage.setItem(CLOUD_AT_STORAGE,new Date(Date.now()-25*3600*1000).toISOString());
+   const __dueOld=cloudBackupDue();
+   localStorage.setItem(CLOUD_AT_STORAGE,new Date().toISOString());
+   add("my-data自動バックアップは周期を過ぎると期限になる",__dueOld===true&&cloudBackupDue()===false,"");
+   localStorage.setItem(CLOUD_CYCLE_STORAGE,"0");localStorage.removeItem(CLOUD_AT_STORAGE);
+   add("my-data自動バックアップは手動のみでは期限にならない",cloudBackupDue()===false,"");
+   localStorage.setItem(CLOUD_CYCLE_STORAGE,"1");localStorage.setItem(CLOUD_HOUR_STORAGE,"9");
+   localStorage.setItem(CLOUD_AT_STORAGE,new Date("2026-01-14T10:00:00").toISOString());
+   add("my-data自動バックアップは選んだ時刻前は送らず時刻で期限になる",cloudBackupDue(new Date("2026-01-15T08:59:00").getTime())===false&&cloudBackupDue(new Date("2026-01-15T09:00:00").getTime())===true,"");
+   localStorage.removeItem(CLOUD_CYCLE_STORAGE);localStorage.removeItem(CLOUD_HOUR_STORAGE);
+   const __beforeRestore=JSON.stringify(state.days);
+   window.fetch=async()=>({ok:true,status:200,json:async()=>({content:cloudB64Enc(JSON.stringify({app:"my-life",settings:{},days:{}})),sha:"y"})});
+   await cloudRestore();
+   add("my-data復元で別アプリの内容は止まり記録が変わらない",JSON.stringify(state.days)===__beforeRestore,document.getElementById("cloudBackupStatus").textContent);
+   window.fetch=__origFetch;
+   if(__prevKey===null)localStorage.removeItem(CLOUD_KEY_STORAGE);else localStorage.setItem(CLOUD_KEY_STORAGE,__prevKey);
+   if(__prevAt===null)localStorage.removeItem(CLOUD_AT_STORAGE);else localStorage.setItem(CLOUD_AT_STORAGE,__prevAt);
+  }
   hideSheets();
   /* 自動更新 */
   const savedNewVer=__newVer,savedStub=__reloadStub,savedCount=__reloadCount;
