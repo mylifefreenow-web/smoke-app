@@ -1077,7 +1077,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
     <header class="topbar apphead">
       <div class="apphead-title">
         <h1>smoke<span class="title-accent">-app</span></h1>
-        <span class="app-version">v3.12.22</span>
+        <span class="app-version">v3.12.23</span>
       </div>
       <div class="apphead-right">
         <div class="apphead-btns">
@@ -1617,9 +1617,7 @@ section:not(.hero-card), .audit-card, .history-card, .chart-card, .calendar-card
         <label class="secondary-button file-button">バックアップを復元<input id="importBackup" type="file" accept="application/json,.json"></label>
       </div>
       <p class="settings-status" id="backupStatus" role="status"></p>
-      <p>my-data自動バックアップ：連携の鍵があると、非公開リポジトリmy-dataへ、選んだ周期と時刻に自動でフルバックアップを送ります。鍵はこの端末の中だけに保存され、バックアップ本体には含まれません。</p>
-      <div class="form-field"><label for="cloudBackupCycle">周期</label><div class="input-with-unit"><select id="cloudBackupCycle" aria-label="自動バックアップの周期"><option value="1">毎日</option><option value="3">3日ごと</option><option value="7">毎週</option><option value="0">手動のみ</option></select></div></div>
-      <div class="form-field"><label for="cloudBackupHour">時刻</label><div class="input-with-unit"><select id="cloudBackupHour" aria-label="自動バックアップの時刻"></select></div></div>
+      <p>my-dataバックアップ（手動）：連携の鍵があると、非公開リポジトリmy-dataへ「今すぐバックアップ」でフルバックアップを送れます。自動では送りません。鍵はこの端末の中だけに保存され、バックアップ本体には含まれません。</p>
       <div class="form-field"><label for="cloudBackupKey">連携の鍵</label><div class="input-with-unit"><input id="cloudBackupKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></div></div>
       <div class="settings-actions">
         <button class="secondary-button" id="saveCloudKey">鍵を保存</button>
@@ -1682,9 +1680,10 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.17: ホームを1画面に（カテゴリ見出し削除・応援1行・タップ案内を残数見出しへ統合・タイル60px/行間1.25/アイコン28px・ヘッダーをカプセル型ボタン＋アクセント色で低く・下タブ圧縮）。下部文字は16px未満にせず行間と余白で詰めた（ルール1・基準指紋は不変、静的検査2件追加で件数基準28→30） */
 /* v3.12.18: ホームの「1本取消」より下（タイル7件）を展開式にし、初期は閉じた状態。開閉は端末内（本体データとは別キー）に覚える。監査は閉じた状態と展開した状態の両方を測り、静的1件・機械1画面・実動作2件を追加（件数基準 静的30→31・機械29→30・実動作43→45、基準指紋は不変） */
 /* v3.12.19: my-dataバックアップの容量表示（完了表示と設定の最終送信日時＋容量）。静的検査1件追加で件数基準 静的31→32、基準指紋は不変 */
+/* v3.12.23: my-data自動バックアップを外した（周期・時刻の設定と自動送信を削除。今すぐバックアップと復元は手動で残す）。監査の実動作3件を自動なしの確認へ差し替え、件数・基準指紋は不変。実機は未確認 */
 /* v3.12.22: LINE風の左スワイプ操作を記録履歴（今日・日別詳細）に追加（灰色の時刻と赤の削除の大きなボタン。削除は確認付きのまま）。静的検査1件追加で件数基準33→34、基準指紋は不変。実機の感触は未確認 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.22';
+const APP_VERSION = 'v3.12.23';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -4388,11 +4387,6 @@ $('#importBackup').addEventListener('change', importBackup);
    バックアップ本体には含めない。開いた時に前回送信から24時間以上たっていたら自動で送る。
    失敗しても本体データは壊さない。 */
 const CLOUD_BACKUP_PATH = 'backup/smoke/latest.json';
-const CLOUD_CYCLE_STORAGE = STORAGE_KEY + '-cloud-backup-cycle-days';
-const CLOUD_HOUR_STORAGE = STORAGE_KEY + '-cloud-backup-hour';
-/* 周期は1=毎日/3=3日ごと/7=毎週/0=手動のみ（既定1）、時刻は0〜23時（既定9時）。本体データとは別に端末内へ保存 */
-function cloudBackupCycleDays() { try { const v = Number(localStorage.getItem(CLOUD_CYCLE_STORAGE)); return [0, 1, 3, 7].includes(v) && localStorage.getItem(CLOUD_CYCLE_STORAGE) !== null ? v : 1; } catch { return 1; } }
-function cloudBackupHour() { try { const raw = localStorage.getItem(CLOUD_HOUR_STORAGE); const v = Number(raw); return raw !== null && Number.isInteger(v) && v >= 0 && v <= 23 ? v : 9; } catch { return 9; } }
 const CLOUD_KEY_STORAGE = STORAGE_KEY + '-backup-key';
 const CLOUD_AT_STORAGE = STORAGE_KEY + '-cloud-backup-at';
 const CLOUD_SIZE_STORAGE = STORAGE_KEY + '-cloud-backup-bytes';
@@ -4400,21 +4394,6 @@ function cloudBackupBytes(text) { try { return new TextEncoder().encode(text).le
 function cloudBackupSizeLabel(bytes) { const n = Number(bytes); if (!isFinite(n) || n <= 0) return ''; if (n < 1024) return Math.round(n) + 'B'; if (n < 1024 * 1024) return '約' + Math.round(n / 1024) + 'KB'; return '約' + (n / 1024 / 1024).toFixed(1) + 'MB'; }
 let _cloudBackupBusy = false;
 function cloudBackupKey() { try { return (localStorage.getItem(CLOUD_KEY_STORAGE) || '').trim(); } catch { return ''; } }
-function cloudBackupDue(now) {
-  const cycle = cloudBackupCycleDays();
-  if (!cycle) return false;
-  const t = new Date(now || Date.now());
-  const hour = cloudBackupHour();
-  let last = 0;
-  try { last = Date.parse(localStorage.getItem(CLOUD_AT_STORAGE) || ''); } catch {}
-  if (!last || isNaN(last)) { const at = new Date(t); at.setHours(hour, 0, 0, 0); return t >= at; }
-  const next = new Date(last);
-  next.setDate(next.getDate() + cycle);
-  next.setHours(hour, 0, 0, 0);
-  return t >= next;
-}
-function setCloudBackupCycle(v) { const n = [0, 1, 3, 7].includes(Number(v)) ? Number(v) : 1; try { localStorage.setItem(CLOUD_CYCLE_STORAGE, String(n)); } catch {} const status = document.getElementById('cloudBackupStatus'); if (status) status.textContent = n ? '自動バックアップの周期を保存しました。' : '自動バックアップは手動のみにしました。'; renderCloudBackupStatus(); if (cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); }
-function setCloudBackupHour(v) { const n = Number(v); const hour = Number.isInteger(n) && n >= 0 && n <= 23 ? n : 9; try { localStorage.setItem(CLOUD_HOUR_STORAGE, String(hour)); } catch {} const status = document.getElementById('cloudBackupStatus'); if (status) status.textContent = '自動バックアップの時刻を保存しました。'; renderCloudBackupStatus(); if (cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); }
 function cloudB64Enc(t) { return btoa(unescape(encodeURIComponent(t))); }
 function cloudB64Dec(t) { return decodeURIComponent(escape(atob(String(t || '').replace(/\n/g, '')))); }
 function cloudBackupText() { return JSON.stringify({ ...state, app: 'smoke-ticket', backupFormat: 1, exportedAt: new Date().toISOString() }, null, 2); }
@@ -4433,10 +4412,6 @@ function renderCloudBackupStatus() {
     const status = document.getElementById('cloudBackupStatus');
     if (!input || !status) return;
     if (document.activeElement !== input) input.value = cloudBackupKey();
-    const cycleEl = document.getElementById('cloudBackupCycle');
-    const hourEl = document.getElementById('cloudBackupHour');
-    if (cycleEl) cycleEl.value = String(cloudBackupCycleDays());
-    if (hourEl) { if (!hourEl.options.length) { for (let i = 0; i < 24; i++) { const o = document.createElement('option'); o.value = String(i); o.textContent = i + '時'; hourEl.appendChild(o); } } hourEl.value = String(cloudBackupHour()); }
     const at = localStorage.getItem(CLOUD_AT_STORAGE);
     const sizeLabel = cloudBackupSizeLabel(localStorage.getItem(CLOUD_SIZE_STORAGE));
     status.textContent = 'my-data最終送信：' + (at ? new Date(at).toLocaleString('ja-JP') : 'まだありません') + (sizeLabel ? '（' + sizeLabel + '）' : '');
@@ -4452,7 +4427,6 @@ function saveCloudKey() {
   try { if (value) localStorage.setItem(CLOUD_KEY_STORAGE, value); else localStorage.removeItem(CLOUD_KEY_STORAGE); } catch {}
   if (status) status.textContent = value ? '鍵を保存しました。' : '鍵を消しました。';
   renderCloudBackupStatus();
-  if (value && cloudBackupDue()) cloudBackupNow(false);
 }
 async function cloudBackupNow(manual) {
   if (_cloudBackupBusy) return false;
@@ -4501,10 +4475,6 @@ async function cloudRestore() {
 document.getElementById('saveCloudKey').addEventListener('click', saveCloudKey);
 document.getElementById('cloudBackupNow').addEventListener('click', () => cloudBackupNow(true));
 document.getElementById('cloudRestore').addEventListener('click', cloudRestore);
-document.getElementById('cloudBackupCycle').addEventListener('change', (e) => setCloudBackupCycle(e.target.value));
-document.getElementById('cloudBackupHour').addEventListener('change', (e) => setCloudBackupHour(e.target.value));
-setTimeout(() => { try { if (!__auditRunning && cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); } catch {} }, 8000);
-setInterval(() => { try { if (!__auditRunning && cloudBackupKey() && cloudBackupDue()) cloudBackupNow(false); } catch {} }, 60000); /* 開いたまま時刻が来ても送る */
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('[data-single-view="settings"]');
@@ -5078,7 +5048,7 @@ async function runSmokeAudit(){
   await importBackup(fakeFile(JSON.stringify({app:"smoke-ticket",settings:{goal:5},days:{[today]:{goal:5,used:[{timestamp:"x"}]}}})));
   add("復元 不正な記録は拒否し不変",JSON.stringify(state.days)===beforeBadDays,"");
 
-  /* my-data自動バックアップ: fetch差し替えで送信内容・失敗時・期限・復元拒否を確認（実送信はしない） */
+  /* my-data手動バックアップ: fetch差し替えで送信内容・失敗時・自動なし・復元拒否を確認（実送信はしない） */
   {
    const __origFetch=window.fetch;
    const __prevKey=localStorage.getItem(CLOUD_KEY_STORAGE),__prevAt=localStorage.getItem(CLOUD_AT_STORAGE),__prevSize=localStorage.getItem(CLOUD_SIZE_STORAGE);
@@ -5094,17 +5064,9 @@ async function runSmokeAudit(){
    window.fetch=async()=>{throw new Error("audit offline")};
    const __okFail=await cloudBackupNow(false);
    add("my-data送信失敗でも記録と最終送信日時・容量が壊れない",__okFail===false&&JSON.stringify(state.days)===__beforeFail&&localStorage.getItem(CLOUD_AT_STORAGE)===__atBefore&&localStorage.getItem(CLOUD_SIZE_STORAGE)===__sizeBefore,"");
-   localStorage.setItem(CLOUD_CYCLE_STORAGE,"1");localStorage.setItem(CLOUD_HOUR_STORAGE,"0");
-   localStorage.setItem(CLOUD_AT_STORAGE,new Date(Date.now()-25*3600*1000).toISOString());
-   const __dueOld=cloudBackupDue();
-   localStorage.setItem(CLOUD_AT_STORAGE,new Date().toISOString());
-   add("my-data自動バックアップは周期を過ぎると期限になる",__dueOld===true&&cloudBackupDue()===false,"");
-   localStorage.setItem(CLOUD_CYCLE_STORAGE,"0");localStorage.removeItem(CLOUD_AT_STORAGE);
-   add("my-data自動バックアップは手動のみでは期限にならない",cloudBackupDue()===false,"");
-   localStorage.setItem(CLOUD_CYCLE_STORAGE,"1");localStorage.setItem(CLOUD_HOUR_STORAGE,"9");
-   localStorage.setItem(CLOUD_AT_STORAGE,new Date("2026-01-14T10:00:00").toISOString());
-   add("my-data自動バックアップは選んだ時刻前は送らず時刻で期限になる",cloudBackupDue(new Date("2026-01-15T08:59:00").getTime())===false&&cloudBackupDue(new Date("2026-01-15T09:00:00").getTime())===true,"");
-   localStorage.removeItem(CLOUD_CYCLE_STORAGE);localStorage.removeItem(CLOUD_HOUR_STORAGE);
+   add("my-data自動バックアップの周期設定はない",!document.getElementById("cloudBackupCycle"),"手動のみ");
+   add("my-data自動バックアップの時刻設定はない",!document.getElementById("cloudBackupHour"),"手動のみ");
+   add("my-data自動送信の期限判定はない",typeof cloudBackupDue==="undefined","自動では送らない");
    const __beforeRestore=JSON.stringify(state.days);
    window.fetch=async()=>({ok:true,status:200,json:async()=>({content:cloudB64Enc(JSON.stringify({app:"my-life",settings:{},days:{}})),sha:"y"})});
    await cloudRestore();
