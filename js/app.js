@@ -1,3 +1,4 @@
+const SWIPE_W=164;
 
 const DEFAULT_GOAL = 10;
 const BASELINE = 20;
@@ -704,9 +705,9 @@ function recordLabel(item) {
 }
 let swipeOpenKey = null;
 let swipeStartPos = null;
-function swipeStart(ev) { const t = ev.touches && ev.touches[0]; if (t) swipeStartPos = { x: t.clientX, y: t.clientY, at: Date.now(), el: ev.currentTarget, base: ev.currentTarget && ev.currentTarget.classList.contains("swipe-open") ? -164 : 0 }; }
-function swipeMove(ev) { const st = swipeStartPos, t = ev.touches && ev.touches[0]; if (!st || !t || !st.el) return; const dx = t.clientX - st.x, dy = t.clientY - st.y; if (Math.abs(dx) > 4 && Math.abs(dx) > Math.abs(dy)) { st.el.style.transition = "none"; const raw = (st.base || 0) + dx; const r = raw < -164 ? -164 + (raw + 164) * .35 : raw > 0 ? raw * .45 : raw; st.el.style.transform = "translateX(" + r + "px)"; } }
-function swipeEnd(ev, key) { const st = swipeStartPos; swipeStartPos = null; const t = ev.changedTouches && ev.changedTouches[0]; if (!st || !t) return; const dx = t.clientX - st.x, vel = dx / Math.max(1, Date.now() - (st.at || Date.now())); const willOpen = dx < 0 && (Math.abs(dx) >= 40 || vel < -.35) && Math.abs(t.clientY - st.y) < 60; if (st.el) { st.el.style.transition = ""; st.el.style.transform = willOpen ? "translateX(-164px)" : ""; } if (willOpen) { swipeOpenKey = key; setTimeout(() => { render(); if (currentDayDetailKey && !dayDetailModal.hidden) openDayDetail(currentDayDetailKey); }, 300); } else { swipeOpenKey = null; if (st.el) setTimeout(() => { if (st.el.isConnected) render(); }, 300); } }
+function swipeStart(ev) { const t = ev.touches && ev.touches[0]; if (t) swipeStartPos = { x: t.clientX, y: t.clientY, at: Date.now(), el: ev.currentTarget, base: ev.currentTarget && ev.currentTarget.classList.contains("swipe-open") ? -SWIPE_W : 0 }; }
+function swipeMove(ev) { const st = swipeStartPos, t = ev.touches && ev.touches[0]; if (!st || !t || !st.el) return; const dx = t.clientX - st.x, dy = t.clientY - st.y; if (Math.abs(dx) > 4 && Math.abs(dx) > Math.abs(dy)) { st.el.style.transition = "none"; const raw = (st.base || 0) + dx; const r = raw < -SWIPE_W ? -SWIPE_W + (raw + SWIPE_W) * .35 : raw > 0 ? raw * .45 : raw; st.el.style.transform = "translateX(" + r + "px)"; } }
+function swipeEnd(ev, key) { const st = swipeStartPos; swipeStartPos = null; const t = ev.changedTouches && ev.changedTouches[0]; if (!st || !t) return; const dx = t.clientX - st.x, vel = dx / Math.max(1, Date.now() - (st.at || Date.now())); const willOpen = dx < 0 && (Math.abs(dx) >= 40 || vel < -.35) && Math.abs(t.clientY - st.y) < 60; if (st.el) { st.el.style.transition = ""; st.el.style.transform = willOpen ? "translateX(-SWIPE_Wpx)" : ""; } if (willOpen) { swipeOpenKey = key; setTimeout(() => { render(); if (currentDayDetailKey && !dayDetailModal.hidden) openDayDetail(currentDayDetailKey); }, 300); } else { swipeOpenKey = null; if (st.el) setTimeout(() => { if (st.el.isConnected) render(); }, 300); } }
 function swipeCancel() { const st = swipeStartPos; swipeStartPos = null; if (st && st.el) { st.el.style.transition = ""; st.el.style.transform = ""; } }
 function renderHistory(today) {
   if (!today.used.length) {
