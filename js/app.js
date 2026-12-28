@@ -23,7 +23,7 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.26: my-data自動バックアップを外した（周期・時刻の設定と自動送信を削除。今すぐバックアップと復元は手動で残す）。監査の実動作3件を自動なしの確認へ差し替え、件数・基準指紋は不変。実機は未確認 */
 /* v3.12.22: LINE風の左スワイプ操作を記録履歴（今日・日別詳細）に追加（灰色の時刻と赤の削除の大きなボタン。削除は確認付きのまま）。静的検査1件追加で件数基準33→34、基準指紋は不変。実機の感触は未確認 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.26';
+const APP_VERSION = 'v3.12.30';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -3201,11 +3201,10 @@ async function runSmokeAudit(){
   const sadd=(name,ok,detail)=>stat.push({name,ok:!!ok,detail:detail||""});
   let source="",sourceNote="";
   try{
-   const r=await fetch(location.pathname+"?audit="+Date.now(),{cache:"no-store"});
-   source=await r.text();sourceNote="取得版から検査";
+   const parts=[];for(const u of [location.pathname,"css/base.css","js/app.js"]){const r=await fetch(u+"?audit="+Date.now(),{cache:"no-store"});parts.push(await r.text())}source=parts.join("\n");window.__smokeCss=parts[1]||"";sourceNote="取得版から検査（index+css+js）";
   }catch(e){source="";sourceNote="取得失敗: "+(e&&e.message||e)}
   sadd("公開ファイル取得",source.length>10000,sourceNote+" "+source.length+"文字");
-  const styleText=source?[...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join("\n"):"";
+  const styleText=window.__smokeCss||"";
   const smallFonts=[...styleText.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(m=>parseFloat(m[1])<AUDIT_CRITERIA.fontMin);
   const smallShort=[...styleText.matchAll(/font:\s*\d{3}\s+(\d+(?:\.\d+)?)px/g)].filter(m=>parseFloat(m[1])<AUDIT_CRITERIA.fontMin);
   sadd("静的 文字16px未満なし",smallFonts.length+smallShort.length===0,(smallFonts.length+smallShort.length)+"件");
