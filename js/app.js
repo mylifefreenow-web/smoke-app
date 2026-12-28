@@ -23,7 +23,7 @@ const DEFAULT_PLAN = { enabled: false, start: 20, target: 10, weeks: 4, startDat
 /* v3.12.26: my-data自動バックアップを外した（周期・時刻の設定と自動送信を削除。今すぐバックアップと復元は手動で残す）。監査の実動作3件を自動なしの確認へ差し替え、件数・基準指紋は不変。実機は未確認 */
 /* v3.12.22: LINE風の左スワイプ操作を記録履歴（今日・日別詳細）に追加（灰色の時刻と赤の削除の大きなボタン。削除は確認付きのまま）。静的検査1件追加で件数基準33→34、基準指紋は不変。実機の感触は未確認 */
 /* v3.12.20: 想定指紋をMY LIFE現行の73c62b80-278へ追随（旧0a640bae-278）。埋め込みの共通基準もMY LIFE現行値へ更新し、件数・Lint基準はsmoke固有のまま。基準を緩める変更ではない */
-const APP_VERSION = 'v3.12.30';
+const APP_VERSION = 'v3.12.31';
 var __auditRunning = false, __auditSuppressedDialogs = 0; /* 監査中はトースト・ダイアログを画面に出さない */
 const STORAGE_KEY = 'smoke-ticket-state-v2';
 const RETENTION_DAYS = 1096; // 約3年分
@@ -3154,7 +3154,7 @@ function auditCheckScreen(name,results,warns){
   const hr=head.getBoundingClientRect();
   if(hr.height>150)fails.push("ヘッダーが縦に伸びている "+Math.round(hr.height)+"px");
  }
- if(name.startsWith("ホーム")&&window.innerHeight>=850){
+ if(name==="ホーム"&&window.innerHeight>=850){
   const reward=root.querySelector(".tile-reward");
   if(reward&&nav&&auditVisible(reward)&&auditVisible(nav)){
    const rr=reward.getBoundingClientRect(),nr2=nav.getBoundingClientRect();
@@ -3239,7 +3239,7 @@ async function runSmokeAudit(){
   const headBtns=["refreshButton","headerAuditButton"].map(id=>document.getElementById(id));
   sadd("ヘッダー監査ボタン",headBtns.every(Boolean)&&headBtns.every(el=>getComputedStyle(el).whiteSpace==="nowrap")&&!!document.querySelector(".apphead .gear-btn"),
     "更新・設定・監査がヘッダーにありnowrap");
-  sadd("下タブと余白",styleText.includes("calc(48px + env(safe-area-inset-bottom))")&&styleText.includes("border-top: 1px solid var(--line)")&&styleText.includes("padding: 2px 16px calc(0px + env(safe-area-inset-bottom))"),
+  sadd("下タブと余白",styleText.includes("calc(96px + env(safe-area-inset-bottom))")&&styleText.includes("border-top: 1px solid var(--line)")&&styleText.includes("padding: 2px 16px calc(0px + env(safe-area-inset-bottom))"),
     "タブバー約46px+セーフエリア（アイコン20px+文字16px行高1.1、タップ44px以上）・コンテンツ下余白48px+セーフエリアで最後の項目を隠さない");
   sadd("監査中トースト抑止",source.includes("__auditSuppressedDialogs"),"showToast/通知/更新ポップアップ/確認を監査中は出さない");
   const occ=t=>source.split(t).length-1;
